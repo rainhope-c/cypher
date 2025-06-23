@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Cypher.iml" filepath="$PROJECT_DIR$/.idea/Cypher.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Cypher/Cypher.iml" filepath="$PROJECT_DIR$/Cypher/Cypher.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/cypher.iml" filepath="$PROJECT_DIR$/.idea/cypher.iml" />
     </modules>
   </component>
 </project>
