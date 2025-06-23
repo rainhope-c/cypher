@@ -1,39 +1,30 @@
-# Cypher
+# 舆情热点关注站（EchoInsight）
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+## 📌 项目简介
+舆情热点关注站是一个集数据采集、热点发现、关键词追踪、情感分析和可视化展示为一体的舆情监测平台。项目通过对多平台（如新闻网站、社交媒体等）的文本数据进行分析，帮助用户快速洞察当前热点话题及其演变趋势，适用于公共管理、企业品牌监控、事件研判等多个场景。
 
-#### 软件架构
-软件架构说明
+---
 
+## 🎯 核心功能
 
-#### 安装教程
+1. **热点展示**  
+   - 基于高频词生成词云图  
+   - 展示当前热度最高的话题
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+2. **关键词搜索**  
+   - 输入关键词检索相关话题、热贴、热评  
+   - 展示关键词下的词云、评论和数据量统计
 
-#### 使用说明
+3. **事件时间轴**  
+   - 聚合相似内容为一类事件  
+   - 绘制事件的演化时间线
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+4. **话题分类与情感分析**  
+   - 自动划分话题类型  
+   - 提取用户情绪倾向（正向、中性、负向）  
+   - 展示词云图、时间分布图等可视化内容
 
-#### 参与贡献
+5. **重要头条同步**  
+   - 实时获取并展示学习强国平台的重要新闻
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+---
