@@ -1,10 +1,10 @@
 //1.定义路由组件
 import {createRouter,createWebHashHistory} from "vue-router";
-import Home from "@/components/Home.vue";
-import Search from "@/components/Search.vue"
-import TimeLine from "@/components/TimeLine.vue";
-import HeadLine from "@/components/HeadLine.vue";
-import Analysis from "@/components/Analysis.vue";
+import Home from "@/views/Home.vue";
+import Search from "@/views/Search.vue"
+import TimeLine from "@/views/TimeLine.vue";
+import HeadLine from "@/views/HeadLine.vue";
+import Analysis from "@/views/Analysis.vue";
 
 //2.定义路由
 const routes = [
