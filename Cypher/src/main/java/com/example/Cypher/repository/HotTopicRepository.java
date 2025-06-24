@@ -8,7 +8,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-
 public interface HotTopicRepository extends JpaRepository<HotTopic,Long>{
     List<HotTopic> findByKeywordContain(String keyword);
     HotTopic findBySourceUrl(String sourceUrl);

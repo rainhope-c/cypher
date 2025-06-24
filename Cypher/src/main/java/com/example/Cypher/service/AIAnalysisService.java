@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
+@Service
 public class AIAnalysisService {
     @Value("${ai.model.api.url}")
     private String aiApiUrl;
@@ -58,26 +59,34 @@ public class AIAnalysisService {
 
     private AIAnalysisResult parseAIResponse(JsonNode jsonResponse) {
         AIAnalysisResult result = new AIAnalysisResult();
-        if (jsonResponse != null && "success".equals(jsonResponse.get("status").asText())) {
+        try {
             JsonNode resultsNode = jsonResponse.get("results");
+
             if (resultsNode != null) {
-                // 示例：解析情感
                 if (resultsNode.has("sentiment")) {
-                    //result.setSentiment(resultsNode.get("sentiment").asText());
+                    result.setSentiment(resultsNode.get("sentiment").asText());
                 }
-                // 示例：解析摘要
                 if (resultsNode.has("summary")) {
-                    //result.setSummary(resultsNode.get("summary").asText());
+                    result.setSummary(resultsNode.get("summary").asText());
                 }
-                // 示例：解析关键词 (假设是JSON数组)
                 if (resultsNode.has("keywords") && resultsNode.get("keywords").isArray()) {
                     resultsNode.get("keywords").forEach(keywordNode -> {
-                        //result.addKeyword(keywordNode.asText());
+                        result.addKeyword(keywordNode.asText());
                     });
                 }
-                // 根据你的大模型实际返回结构，继续解析其他字段，例如实体、主题等
             }
+        } catch (Exception e) {
+            System.err.println("解析失败：" + e.getMessage());
         }
         return result;
+    }
+
+    //ai测试方法
+    public void testAnalysis() {
+        String demoText = "人工智能的发展对社会影响巨大。";
+        anlyzeText(demoText).subscribe(result -> {
+            System.out.println("AI 分析完成！");
+            System.out.println(result);
+        });
     }
 }
