@@ -9,11 +9,17 @@ import ElementPlus from 'element-plus';
 import 'element-plus/dist/index.css';
 
 //axios
+import axios from "axios";
 
 //echarts
+import Echarts from 'vue-echarts'
+import "echarts"
 
 //Store 状态管理
+import store from './store/index.js'
+import router from "@/routers/index.js";
 
+const app = createApp(App)
+app.component('e-charts',Echarts).use(router).use(ElementPlus).use(store).mount('#app');
 
-
-createApp(App).use(ElementPlus).mount('#app');
+app.config.globalProperties.$http= axios

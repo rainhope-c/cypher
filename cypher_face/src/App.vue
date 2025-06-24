@@ -1,9 +1,11 @@
+<script setup>
+
+</script>
+
 <template>
-  <el-button type=success @click="handleClick" round>Default</el-button>
+  <RouterView></RouterView>
 </template>
 
-<script setup>
-const handleClick = () => {
-  alert('响应点击');
-};
-</script>
+<style>
+
+</style>
