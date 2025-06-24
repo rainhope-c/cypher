@@ -9,7 +9,6 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
 import org.springframework.context.annotation.Bean;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication(exclude = {
@@ -17,7 +16,6 @@ import org.springframework.scheduling.annotation.EnableAsync;
 		HibernateJpaAutoConfiguration.class
 }) //暂时忽略数据库内容
 @EnableAsync
-@EnableJpaRepositories("com.example.Cypher.repository")
 @EntityScan("com.example.Cypher.model")
 
 public class CypherApplication {

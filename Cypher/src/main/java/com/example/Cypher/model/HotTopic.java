@@ -1,18 +1,17 @@
 package com.example.Cypher.model;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
 @Data
-@Entity
-@Table(name = "hot_topics")
+@Document
 public class HotTopic {      //热点事件类，在之后的开发中可以将爬虫到的信息及整理出的数据放在这里面
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
     private String title; // 热点标题
     private String keyword; // 关联关键词
     private Long viewCount; // 浏览量/热度
@@ -31,8 +30,8 @@ public class HotTopic {      //热点事件类，在之后的开发中可以将�
         this.summary = summary;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
     public String getKeyword() { return keyword; }
