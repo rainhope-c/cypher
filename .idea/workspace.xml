@@ -5,15 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/controller/SpiderController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/SpiderRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/HotTopicService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/HotTopic.java" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/HotTopic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,6 +94,7 @@
       <updated>1750644104610</updated>
       <workItem from="1750644106060" duration="2466000" />
       <workItem from="1750646598848" duration="1450000" />
+      <workItem from="1750726508743" duration="5833000" />
     </task>
     <servers />
   </component>
