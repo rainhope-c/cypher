@@ -10,14 +10,24 @@ import java.util.ArrayList;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AIAnalysisResult {
-    private String summary;//摘要
+    private String sentiment;
+    private String summary;
     private List<String> keywords = new ArrayList<>();
 
+    public void setSentiment(String sentiment) {
+        this.sentiment = sentiment;
+    }
+
+    public void setSummary(String summary) {
+        this.summary = summary;
+    }
+
     public void addKeyword(String keyword) {
-        if (this.keywords == null) {
-            this.keywords = new ArrayList<>();
-        }
         this.keywords.add(keyword);
     }
 
+    @Override
+    public String toString() {
+        return "情感: " + sentiment + "\n摘要: " + summary + "\n关键词: " + keywords;
+    }
 }

@@ -27,7 +27,7 @@ public class HotTopicService {
 
     // 根据关键词查询热点数据
     public List<HotTopic> getHotTopicsByKeyword(String keyword) {
-        return hotTopicRepository.findByKeywordContain(keyword);
+        return hotTopicRepository.findByKeywordContaining(keyword);
     }
 
     // 获取所有热点数据（分页）
@@ -36,11 +36,11 @@ public class HotTopicService {
     }
 
     // 其他CRUD操作...
-    public Optional<HotTopic> getHotTopicById(Long id) {
+    public Optional<HotTopic> getHotTopicById(String id) {
         return hotTopicRepository.findById(id);
     }
 
-    public void deleteHotTopic(Long id) {
+    public void deleteHotTopic(String id) {
         hotTopicRepository.deleteById(id);
     }
 }
