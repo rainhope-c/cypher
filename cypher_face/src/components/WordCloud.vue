@@ -57,7 +57,7 @@ onMounted(() => {
 </script>
 
 <template>
-<div ref="wordCloudChart" style="height: 300px; width: 100%"></div>
+<div ref="wordCloudChart" style="width: 100%"></div>
 </template>
 
 <style scoped>

@@ -43,7 +43,7 @@
 
         <el-card class="stat-card">
           <div class="stat-title">相关词云</div>
-          <div class="wordcloud-chart" ref="wordCloudChart"></div>
+          <word-cloud style="height: 150px"/>
         </el-card>
       </div>
     </div>
@@ -113,39 +113,6 @@
           </div>
         </el-tab-pane>
 
-        <el-tab-pane label="热门评论" name="comments">
-          <div class="comment-list">
-            <div v-for="comment in hotComments" :key="comment.id" class="comment-item">
-              <div class="comment-header">
-                <el-avatar :size="40" :src="comment.avatar" />
-                <div class="comment-user">
-                  <span class="username">{{ comment.author }}</span>
-                  <span class="reply-to" v-if="comment.replyTo">回复 @{{ comment.replyTo }}</span>
-                </div>
-                <div class="comment-time">{{ comment.time }}</div>
-              </div>
-              <div class="comment-content">
-                {{ comment.content }}
-              </div>
-              <div class="comment-footer">
-                <el-button type="text" size="small">
-                  <el-icon><Star /></el-icon> {{ comment.likes }}
-                </el-button>
-                <el-button type="text" size="small">
-                  <el-icon><ChatDotRound /></el-icon> 回复
-                </el-button>
-              </div>
-            </div>
-          </div>
-          <div class="pagination">
-            <el-pagination
-                v-model:current-page="commentPage"
-                :page-size="commentPageSize"
-                layout="prev, pager, next"
-                :total="commentTotal"
-                @current-change="handleCommentPageChange" />
-          </div>
-        </el-tab-pane>
 
         <el-tab-pane label="统计图" name="charts">
           <div class="chart-row">
@@ -176,7 +143,7 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import * as echarts from 'echarts'
-//import 'echarts-wordcloud'
+import 'echarts-wordcloud'
 import {
   Search,
   View,
@@ -184,6 +151,7 @@ import {
   Star,
   Clock
 } from '@element-plus/icons-vue'
+import WordCloud from "@/components/WordCloud.vue";
 
 // 搜索关键词
 const searchKeyword = ref('人工智能')

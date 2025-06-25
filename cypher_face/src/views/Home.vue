@@ -84,15 +84,16 @@ onBeforeUnmount(() => {
         <a href="#" class="ticker-more">更多 ></a>
       </div>
       <div class="ticker-container">
+        <Transition name="fade-slide" mode="out-in">
         <div
             class="ticker-item"
-            :class="position"
-            v-for="({item, position}) in displayedItems"
-            :key="position"
+            :key="currentIndex"
         >
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.content }}</p>
+          <img :src="newsItems[currentIndex].image" alt="新闻图片" class="news-image" />
+          <h3>{{ newsItems[currentIndex].title }}</h3>
+          <p>{{ newsItems[currentIndex].content }}</p>
         </div>
+        </Transition>
       </div>
       <div class="ticker-indicators">
         <div
@@ -110,7 +111,7 @@ onBeforeUnmount(() => {
 <style scoped>
 /* 样式保持不变，与之前相同 */
 .ticker-wrapper {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 40px;
 }
@@ -118,7 +119,7 @@ onBeforeUnmount(() => {
 .news-ticker {
   background-color: white;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -151,8 +152,9 @@ onBeforeUnmount(() => {
 
 .ticker-container {
   position: relative;
-  height: 160px;
+  height: 690px;
   overflow: hidden;
+  padding: 0;
 }
 
 .ticker-item {
@@ -163,7 +165,7 @@ onBeforeUnmount(() => {
 }
 
 .ticker-item.prev {
-  transform: translateY(-160px);
+  transform: translateY(-690px);
   opacity: 0.5;
 }
 
@@ -173,7 +175,7 @@ onBeforeUnmount(() => {
 }
 
 .ticker-item.next {
-  transform: translateY(160px);
+  transform: translateY(690px);
   opacity: 0.5;
 }
 
@@ -187,6 +189,32 @@ onBeforeUnmount(() => {
   font-size: 15px;
   color: #646464;
   line-height: 1.6;
+}
+
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.4s ease;
+  position: absolute;
+  width: 100%;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+.news-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain; /* 保证图片完整显示，不裁剪 */
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 8px;
 }
 
 .ticker-indicators {
@@ -232,4 +260,5 @@ onBeforeUnmount(() => {
     transform: translateY(200px);
   }
 }
+
 </style>

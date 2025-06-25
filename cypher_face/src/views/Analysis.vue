@@ -44,7 +44,7 @@
             <el-tag type="info">关键词提取</el-tag>
           </div>
         </template>
-        <word-cloud />
+        <word-cloud style="height: 300px"/>
       </el-card>
 
       <!-- 情感分析 -->
@@ -114,6 +114,7 @@
 import WordCloud from '@/components/WordCloud.vue'
 import { ref, onMounted, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
+import {View,Refresh,ChatDotRound} from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
 
 // 模拟数据
@@ -134,9 +135,9 @@ const contentType = ref('posts')
 
 // 模拟情感数据
 const sentimentData = ref([
-  { value: 65, name: '正面' },
-  { value: 25, name: '负面' },
-  { value: 10, name: '中性' }
+  { value: 65, name: '正面', itemStyle: { color: '#67C23A' } },
+  { value: 25, name: '负面', itemStyle: { color: '#F56C6C' } },
+  { value: 10, name: '中性', itemStyle: { color: '#909399' } }
 ])
 
 // 模拟趋势数据
@@ -212,11 +213,7 @@ const initCharts = () => {
         labelLine: {
           show: false
         },
-        data: [
-          { value: 65, name: '正面', itemStyle: { color: '#67C23A' } },
-          { value: 25, name: '负面', itemStyle: { color: '#F56C6C' } },
-          { value: 10, name: '中性', itemStyle: { color: '#909399' } }
-        ]
+        data: sentimentData.value
       }
     ]
   })
@@ -443,7 +440,4 @@ window.addEventListener('resize', function() {
   gap: 10px;
 }
 
-.stats .el-icon {
-  margin-right: 2px;
-}
 </style>
