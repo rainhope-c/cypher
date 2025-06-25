@@ -26,9 +26,9 @@ public class CypherApplication {
 	}
 
 	@Bean
-	public CommandLineRunner testAI(AIAnalysisService aiService) {
+	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
-			aiService.testAnalysis();  // 调用刚写的 test 方法
+			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
 	}
 }

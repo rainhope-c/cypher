@@ -14,7 +14,7 @@ public class HotspotController {
     @GetMapping("/list")
     public List<HotTopic> getHotTopics() {
         return Arrays.asList(
-                //new HotTopic("武汉大学食堂砍人事件",114514,"杀人了","武汉大学C3宿舍群")
+
         );
     }
 }
