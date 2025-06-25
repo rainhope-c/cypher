@@ -368,7 +368,7 @@ window.addEventListener('resize', function() {
 }
 
 .analysis-card {
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .card-header {
