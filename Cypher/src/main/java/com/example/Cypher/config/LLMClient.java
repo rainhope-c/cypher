@@ -20,8 +20,8 @@ public class LLMClient {
         this.apiKey = apiKey;
 
         // 调试用：打印 API Key，但不要打印完整 Key 以防泄露
-        System.out.println("LLMClient initialized with API Key (prefix): " + (apiKey != null && apiKey.length() > 5 ? apiKey.substring(0, 5) + "..." : apiKey));
-        System.out.println("LLMClient initialized with API URL: " + apiUrl);
+        //System.out.println("LLMClient initialized with API Key (prefix): " + (apiKey != null && apiKey.length() > 5 ? apiKey.substring(0, 5) + "..." : apiKey));
+        //System.out.println("LLMClient initialized with API URL: " + apiUrl);
     }
 
     public String chat(String prompt) {
@@ -35,14 +35,20 @@ public class LLMClient {
                 Map.of("role", "user", "content", prompt)
         ));
 
+        try {
+            com.fasterxml.jackson.databind.ObjectMapper objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            String jsonBody = objectMapper.writeValueAsString(body);
+            System.out.println("DeepSeek API Actual JSON Body: " + jsonBody);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            System.err.println("Error serializing body to JSON: " + e.getMessage());
+        }
+
+        System.out.println("DeepSeek API Request Body: " + body);
+
         HttpEntity<Map<String, Object>> req = new HttpEntity<>(body, headers);
         ResponseEntity<Map> resp = null;
         try {
             resp = rest.exchange(apiUrl, HttpMethod.POST, req, Map.class);
-
-            // 调试用：打印响应信息
-            System.out.println("Received response status: " + resp.getStatusCode());
-            System.out.println("Received response body: " + resp.getBody());
 
             List<Map<String, Object>> choices = (List<Map<String, Object>>) resp.getBody().get("choices");
             if (choices != null && !choices.isEmpty()) {
