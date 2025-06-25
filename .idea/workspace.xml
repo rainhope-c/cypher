@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/config/LLMClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/config/LLMClient.java" afterDir="false" />
-    </list>
+    <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -91,7 +88,7 @@
       <workItem from="1750644106060" duration="2466000" />
       <workItem from="1750646598848" duration="1450000" />
       <workItem from="1750726508743" duration="6201000" />
-      <workItem from="1750813045183" duration="4905000" />
+      <workItem from="1750813045183" duration="5496000" />
     </task>
     <servers />
   </component>

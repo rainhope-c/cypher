@@ -65,7 +65,7 @@ public class LLMClient {
             throw new RuntimeException("调用 DeepSeek API 失败：400 Bad Request", e);
         } catch (Exception e) {
             System.err.println("调用 DeepSeek API 时发生错误: " + e.getMessage());
-            e.printStackTrace(); // 打印完整的堆栈跟踪以获取更多详细信息
+            e.printStackTrace(); // 打印完整的堆栈跟踪以获取更多详
             throw new RuntimeException("调用 DeepSeek API 失败", e);
         }
     }
