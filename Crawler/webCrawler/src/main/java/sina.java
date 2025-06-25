@@ -11,37 +11,22 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 public class sina {
-    public static News getDetails(String link) throws IOException {
+    public static News getDetails(String link,String htmltext) throws IOException {
+
         String dateOfNews = "";
         String sourceOfNews = "";
         String titleOfNews = "";
         String linkOfNews=link;
-        String keywordOfNews;
-        String summaryOfNews;
+
         List<News> newsList = new ArrayList<>();
-        WebDriver driver = null;
-        // 使用 WebDriver Manager 自动下载并设置 ChromeDriver
-        WebDriverManager.chromedriver().setup();
 
-        // 设置 Chrome 浏览器选项
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless");  // 设置无界面浏览模式
-
-        // 启动 Chrome 浏览器
-        driver = new ChromeDriver(options);
-        driver.get(link);
-        try{
-            Thread.sleep(2000);
-
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
-        String htmltext = driver.getPageSource();
-        driver.quit();
         //jsoup
         Document doc2= Jsoup.parse(htmltext);
         Element article1 = doc2.getElementsByTag("article").first();
@@ -62,7 +47,7 @@ public class sina {
                 if (time != null) {
                     dateOfNews=time.text();
                 }
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text());
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text(),linkOfNews);
             }
 
         }
@@ -89,24 +74,33 @@ public class sina {
             }
             Element content=article2.getElementById("article");
             if(content!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text());
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text(),linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content2.text());
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content2.text(),linkOfNews);
             }
 
         }
         return null;
     }
 
-
-
-    public static void main(String[] args) throws IOException {
-        String url = "https://news.sina.com.cn/";
+    public static List<News> getSinaNews(String url) throws IOException {
+        System.out.println(url);
         List<News> newsList = new ArrayList<>();
+
+
+        WebDriver driver = null;
+        // 使用 WebDriver Manager 自动下载并设置 ChromeDriver
+        WebDriverManager.chromedriver().setup();
+        // 设置 Chrome 浏览器选项
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless");  // 设置无界面浏览模式
+        // 启动 Chrome 浏览器
+        driver = new ChromeDriver(options);
+
         //热榜
-       /* try {
+        try {
             // 1. 发送请求并获取页面内容
             Document doc = Jsoup.connect(url)
                     .userAgent("Mozilla/5.0")
@@ -129,8 +123,16 @@ public class sina {
                     Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
                     String title = linkElement.text(); // 新闻标题
                     String link = linkElement.absUrl("href"); // 新闻链接
-                    if(getDetails(link)!=null){
+                    driver.get(link);
+                    try{
+                        Thread.sleep(2000);
 
+                    }catch(InterruptedException e){
+                        e.printStackTrace();
+                    }
+                    String htmltext = driver.getPageSource();
+                    if(getDetails(link,htmltext)!=null){
+                        newsList.add(getDetails(link,htmltext));
                     }
                 }
             } else {
@@ -139,7 +141,7 @@ public class sina {
 
         } catch (Exception e) {
             e.printStackTrace();
-        }*/
+        }
 
         //输出要闻
         try{
@@ -162,8 +164,16 @@ public class sina {
                     String title = linkElement.text(); // 新闻标题
                     String link = linkElement.absUrl("href"); // 新闻链接
 
-                    if(getDetails(link)!=null){
-                        newsList.add(getDetails(link));
+                    driver.get(link);
+                    try{
+                        Thread.sleep(2000);
+
+                    }catch(InterruptedException e){
+                        e.printStackTrace();
+                    }
+                    String htmltext = driver.getPageSource();
+                    if(getDetails(link,htmltext)!=null){
+                        newsList.add(getDetails(link,htmltext));
                     }
                 }
             } else {
@@ -173,7 +183,7 @@ public class sina {
             e.printStackTrace();
         }
         //其它新闻
-        /*try{
+        try{
             // 1. 发送请求并获取页面内容
             Document doc = Jsoup.connect(url)
                     .userAgent("Mozilla/5.0")
@@ -192,8 +202,16 @@ public class sina {
                     if(linkElement!=null){
                         String title = linkElement.text(); // 新闻标题
                         String link = linkElement.absUrl("href"); // 新闻链接
-                       if(getDetails(link)!=null){
+                        driver.get(link);
+                        try{
+                            Thread.sleep(2000);
 
+                        }catch(InterruptedException e){
+                            e.printStackTrace();
+                        }
+                        String htmltext = driver.getPageSource();
+                       if(getDetails(link,htmltext)!=null){
+                            newsList.add(getDetails(link,htmltext));
                        }
                     }
 
@@ -205,15 +223,48 @@ public class sina {
             }
         }catch (Exception e){
             e.printStackTrace();
-        }*/
-
-        // 使用 Jackson 将 List 转换为 JSON
-        ObjectMapper objectMapper = new ObjectMapper();
-
-        // 将数据写入 JSON 文件
-        objectMapper.writeValue(new File("news.json"), newsList);
-
-        System.out.println("新闻数据已保存为 news.json");
+        }
+        driver.quit();
+        return newsList;
     }
 
+    public static void main(String[] args) {
+        //获取不同时期的sina新闻
+        String startDate="2025-05-01";
+        String endDate="2025-05-30";
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try{
+            Date start = sdf.parse(startDate);
+            Date end = sdf.parse(endDate);
+
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(start);
+
+            while (!calendar.getTime().after(end)) {
+                // 获取当前日期的字符串格式 yyyyMMdd
+                String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
+
+                // 爬取上午的新闻
+                String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
+                List<News> newsList = getSinaNews(amUrl);
+                // 爬取下午的新闻
+                String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
+                List<News> newsList2 = getSinaNews(pmUrl);
+                //合并两个list
+                newsList.addAll(newsList2);
+
+                // 使用 Jackson 将 List 转换为 JSON
+                ObjectMapper objectMapper = new ObjectMapper();
+                // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
+                objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("sina"+dateStr+".json"), newsList);
+
+                // 将日期加一天
+                calendar.add(Calendar.DATE, 1);
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+    }
 }

@@ -3,11 +3,13 @@ public class News {
     private String source;
     private String date;
     private String content;
-    public News(String title, String source, String time, String content) {
+    private String url;
+    public News(String title, String source, String time, String content,String url) {
         this.title = title;
         this.source = source;
         this.date = time;
         this.content = content;
+        this.url = url;
     }
 
     // Getters and Setters
@@ -41,6 +43,12 @@ public class News {
 
     public void setDate(String date) {
         this.date = date;
+    }
+    public String getUrl() {
+        return url;
+    }
+    public void setUrl(String url) {
+        this.url = url;
     }
 }
 
