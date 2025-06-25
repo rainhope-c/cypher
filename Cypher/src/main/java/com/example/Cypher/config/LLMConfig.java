@@ -8,7 +8,7 @@ import org.springframework.web.client.RestTemplate;
 
 @Getter
 @Configuration
-@ConfigurationProperties(prefix = "llm.api")
+@ConfigurationProperties(prefix = "ai.model.api")
 public class LLMConfig {
     private String url;
     private String key;

@@ -18,6 +18,10 @@ public class LLMClient {
         this.rest = rest;
         this.apiUrl = apiUrl;
         this.apiKey = apiKey;
+
+        // 调试用：打印 API Key，但不要打印完整 Key 以防泄露
+        System.out.println("LLMClient initialized with API Key (prefix): " + (apiKey != null && apiKey.length() > 5 ? apiKey.substring(0, 5) + "..." : apiKey));
+        System.out.println("LLMClient initialized with API URL: " + apiUrl);
     }
 
     public String chat(String prompt) {
@@ -32,9 +36,31 @@ public class LLMClient {
         ));
 
         HttpEntity<Map<String, Object>> req = new HttpEntity<>(body, headers);
-        ResponseEntity<Map> resp = rest.exchange(apiUrl, HttpMethod.POST, req, Map.class);
+        ResponseEntity<Map> resp = null;
+        try {
+            resp = rest.exchange(apiUrl, HttpMethod.POST, req, Map.class);
 
-        List<Map<String, Object>> choices = (List<Map<String, Object>>) resp.getBody().get("choices");
-        return (String) ((Map) choices.get(0).get("message")).get("content");
+            // 调试用：打印响应信息
+            System.out.println("Received response status: " + resp.getStatusCode());
+            System.out.println("Received response body: " + resp.getBody());
+
+            List<Map<String, Object>> choices = (List<Map<String, Object>>) resp.getBody().get("choices");
+            if (choices != null && !choices.isEmpty()) {
+                Map<String, Object> firstChoice = (Map<String, Object>) choices.get(0);
+                Map<String, Object> message = (Map<String, Object>) firstChoice.get("message");
+                if (message != null) {
+                    return (String) message.get("content");
+                }
+            }
+            throw new RuntimeException("DeepSeek API 响应中未找到内容."); // 更清晰的错误信息
+        } catch (org.springframework.web.client.HttpClientErrorException.BadRequest e) {
+            // 捕获 400 Bad Request 错误，并打印详细的响应体，这通常包含 API 的具体错误信息
+            System.err.println("从 DeepSeek API 收到 400 错误： " + e.getStatusCode() + " - " + e.getResponseBodyAsString());
+            throw new RuntimeException("调用 DeepSeek API 失败：400 Bad Request", e);
+        } catch (Exception e) {
+            System.err.println("调用 DeepSeek API 时发生错误: " + e.getMessage());
+            e.printStackTrace(); // 打印完整的堆栈跟踪以获取更多详细信息
+            throw new RuntimeException("调用 DeepSeek API 失败", e);
+        }
     }
 }

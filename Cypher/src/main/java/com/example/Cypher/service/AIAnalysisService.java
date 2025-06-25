@@ -2,6 +2,7 @@ package com.example.Cypher.service;
 
 import com.example.Cypher.model.HotTopic; // 假设你需要分析的热点数据是 HotTopic
 import com.example.Cypher.model.AIAnalysisResult; // 新增的AI分析结果实体
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -43,7 +44,14 @@ public class AIAnalysisService {
     public Mono<AIAnalysisResult> anlyzeText(String text){
         ObjectNode requestBody = objectMapper.createObjectNode();
         requestBody.put("model", aiModelName);
-        requestBody.put("text", text);//根据大模型ai添加需要的参数
+        ArrayNode messages = objectMapper.createArrayNode();
+        ObjectNode userMessage = objectMapper.createObjectNode();
+        userMessage.put("role", "user");
+        userMessage.put("content", text);
+        messages.add(userMessage);
+
+        requestBody.set("messages", messages);
+
 
         return webClient.post()
                 .bodyValue(requestBody.toString())
@@ -60,19 +68,14 @@ public class AIAnalysisService {
     private AIAnalysisResult parseAIResponse(JsonNode jsonResponse) {
         AIAnalysisResult result = new AIAnalysisResult();
         try {
-            JsonNode resultsNode = jsonResponse.get("results");
+            JsonNode choices = jsonResponse.get("choices");
+            if (choices != null && choices.isArray() && !choices.isEmpty()) {
+                JsonNode message = choices.get(0).get("message");
+                if (message != null && message.has("content")) {
+                    String content = message.get("content").asText();
 
-            if (resultsNode != null) {
-                if (resultsNode.has("sentiment")) {
-                    result.setSentiment(resultsNode.get("sentiment").asText());
-                }
-                if (resultsNode.has("summary")) {
-                    result.setSummary(resultsNode.get("summary").asText());
-                }
-                if (resultsNode.has("keywords") && resultsNode.get("keywords").isArray()) {
-                    resultsNode.get("keywords").forEach(keywordNode -> {
-                        result.addKeyword(keywordNode.asText());
-                    });
+                    // 你可以做简单 NLP 处理提取关键词、情感等，或者先直接存内容
+                    result.setSummary(content);
                 }
             }
         } catch (Exception e) {

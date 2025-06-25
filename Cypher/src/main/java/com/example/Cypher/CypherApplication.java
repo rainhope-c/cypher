@@ -1,6 +1,7 @@
 package com.example.Cypher;
 
 import com.example.Cypher.service.AIAnalysisService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
