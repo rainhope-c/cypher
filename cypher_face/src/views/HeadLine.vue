@@ -29,9 +29,9 @@
           </div>
           <p class="desc">{{ item.desc }}</p>
           <div class="stats">
-            <span class="heat">{{ formatHeat(item.heat) }} 热度</span>
-            <span class="divider">·</span>
-            <span class="count">{{ item.count }} 讨论</span>
+
+
+
           </div>
         </div>
         <div class="trend" :class="getTrendClass(item.trend)">
@@ -59,8 +59,7 @@ const hotList = ref([
     id: 1,
     title: 'Vue 3.4 正式发布，性能提升显著',
     desc: 'Vue 3.4 "🏀 Slam Dunk" 版本带来了多项性能改进和新特性',
-    heat: 4523567,
-    count: 3245,
+
     tag: '科技',
     tagType: '',
     trend: 'up'
@@ -69,8 +68,7 @@ const hotList = ref([
     id: 2,
     title: '2025年互联网行业趋势预测报告',
     desc: '多位行业专家分析未来一年互联网行业可能的发展方向',
-    heat: 3892154,
-    count: 2876,
+
     tag: '商业',
     tagType: 'success',
     trend: 'up'
@@ -79,8 +77,7 @@ const hotList = ref([
     id: 3,
     title: '新质生产力发展白皮书正式发布',
     desc: '国家发改委发布最新产业发展指导文件，聚焦高质量发展',
-    heat: 3567892,
-    count: 2453,
+
     tag: '政策',
     tagType: 'warning',
     trend: 'new'
@@ -89,8 +86,7 @@ const hotList = ref([
     id: 4,
     title: 'TypeScript 5.0 新特性全面解析',
     desc: '微软TypeScript团队详细解读5.0版本的核心改进',
-    heat: 2984231,
-    count: 1876,
+
     tag: '技术',
     tagType: '',
     trend: 'down'
@@ -99,8 +95,7 @@ const hotList = ref([
     id: 5,
     title: '人工智能伦理问题引发全球热议',
     desc: '各国专家讨论AI发展中的伦理边界和监管框架',
-    heat: 2678456,
-    count: 1654,
+
     tag: '社会',
     tagType: 'danger',
     trend: 'up'
@@ -109,8 +104,7 @@ const hotList = ref([
     id: 6,
     title: 'WebAssembly 2.0 草案公布',
     desc: 'W3C公布WebAssembly新版本草案，性能再提升',
-    heat: 2456789,
-    count: 1432,
+
     tag: '技术',
     tagType: '',
     trend: 'up'
@@ -119,8 +113,7 @@ const hotList = ref([
     id: 7,
     title: '全国两会召开，聚焦数字经济',
     desc: '2025年全国两会正式开幕，数字经济成为热议话题',
-    heat: 2345678,
-    count: 1321,
+
     tag: '政治',
     tagType: 'info',
     trend: 'new'
@@ -129,8 +122,7 @@ const hotList = ref([
     id: 8,
     title: '新一代国产操作系统发布',
     desc: '国内科技企业联合推出自主可控操作系统',
-    heat: 2234567,
-    count: 1243,
+
     tag: '科技',
     tagType: '',
     trend: 'up'

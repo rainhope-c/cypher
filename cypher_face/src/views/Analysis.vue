@@ -41,7 +41,6 @@
         <template #header>
           <div class="card-header">
             <h3>热门词云</h3>
-            <el-tag type="info">关键词提取</el-tag>
           </div>
         </template>
         <word-cloud style="height: 300px"/>
@@ -53,7 +52,6 @@
           <template #header>
             <div class="card-header">
               <h3>情感分布</h3>
-              <el-tag type="info">情绪分析</el-tag>
             </div>
           </template>
           <SentimentChart :data="sentimentChartData" :height="250"/>
@@ -63,7 +61,6 @@
           <template #header>
             <div class="card-header">
               <h3>热度趋势</h3>
-              <el-tag type="info">时间分布</el-tag>
             </div>
           </template>
           <div ref="trendChart" class="chart-container" style="height: 250px;"></div>
@@ -75,12 +72,6 @@
         <template #header>
           <div class="card-header">
             <h3>热门内容</h3>
-            <div>
-              <el-radio-group v-model="contentType" size="small">
-                <el-radio-button label="posts">热帖</el-radio-button>
-                <el-radio-button label="comments">热评</el-radio-button>
-              </el-radio-group>
-            </div>
           </div>
         </template>
 
@@ -91,15 +82,12 @@
               <p>{{ item.content }}</p>
               <div class="content-footer">
                 <span class="author">
-                  <el-avatar :size="24" :src="item.avatar" />
                   {{ item.author }}
                 </span>
                 <span class="stats">
                   <el-tag :type="getSentimentLabel(item.sentiment).type">
                     {{ getSentimentLabel(item.sentiment).text }}
                   </el-tag>
-                  <el-icon><View /></el-icon> {{ item.views }}
-                  <el-icon><ChatDotRound /></el-icon> {{ item.comments }}
                 </span>
               </div>
             </div>
@@ -112,9 +100,9 @@
 
 <script setup>
 import WordCloud from '@/components/WordCloud.vue'
-import { ref, onMounted, watch, nextTick } from 'vue'
+import { ref, onMounted,  nextTick } from 'vue'
 import * as echarts from 'echarts'
-import {View,Refresh,ChatDotRound} from '@element-plus/icons-vue'
+import {Refresh} from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
 import {useSentimentData} from "@/composables/useSentimentData.js";
@@ -135,12 +123,14 @@ const getSentimentLabel = (score) => {
 }
 // 模拟数据
 const categories = ref([
-  { id: 'tech', name: '科技', count: 1254 },
-  { id: 'ent', name: '娱乐', count: 876 },
-  { id: 'sports', name: '体育', count: 653 },
-  { id: 'finance', name: '财经', count: 432 },
-  { id: 'edu', name: '教育', count: 321 },
-  { id: 'health', name: '健康', count: 287 }
+  { id: 'life', name: '民生', count: 1876 },
+  { id: 'policy', name: '时政', count: 1543 },
+  { id: 'finance', name: '财经', count: 1324 },
+  { id: 'tech', name: '科技', count: 1156 },
+  { id: 'ent', name: '文娱', count: 987 },
+  { id: 'disaster', name: '灾害', count: 654 },
+  { id: 'env', name: '环保', count: 543 },
+  { id: 'military', name: '军事', count: 432 }
 ])
 
 const activeCategory = ref('tech')
@@ -163,9 +153,6 @@ const hotContents = ref([
     title: '如何看待最新发布的深度学习框架？',
     content: '最新发布的深度学习框架在性能上有显著提升，特别是在大规模分布式训练方面...',
     author: 'AI研究员',
-    avatar: 'https://pic1.zhimg.com/80/v2-6f7b4e3b4a5e4a0e0e0e0e0e0e0e0e0_720w.jpg',
-    views: 1245,
-    comments: 86,
     sentiment: 0.8
   },
   {
@@ -173,9 +160,6 @@ const hotContents = ref([
     title: '机器学习在医疗领域的应用前景',
     content: '随着医疗数据的积累，机器学习在疾病诊断和药物研发方面展现出巨大潜力...',
     author: '医疗科技',
-    avatar: 'https://pic1.zhimg.com/80/v2-6f7b4e3b4a5e4a0e0e0e0e0e0e0e0e0_720w.jpg',
-    views: 987,
-    comments: 54,
     sentiment: 0.9
   }
 ])
@@ -187,7 +171,6 @@ const trendChart = ref(null)
 
 // 初始化图表
 const initCharts = () => {
-
 
   // 趋势图
   const trendLine = echarts.init(trendChart.value)
@@ -342,7 +325,7 @@ window.addEventListener('resize', function() {
 
 .card-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
 }
 

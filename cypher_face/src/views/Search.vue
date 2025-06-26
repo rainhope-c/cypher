@@ -57,10 +57,9 @@
               <div class="topic-content">
                 <h3>{{ topic.title }}</h3>
                 <p class="topic-desc">{{ topic.desc }}</p>
+              </div>
                 <div class="topic-footer">
                   <div class="topic-stats">
-                    <span><el-icon><View /></el-icon> {{ formatNumber(topic.views) }}</span>
-                    <span><el-icon><ChatDotRound /></el-icon> {{ formatNumber(topic.comments) }}</span>
                     <span><el-icon><Clock /></el-icon> {{ topic.time }}</span>
                   </div>
                   <el-tag
@@ -69,32 +68,21 @@
                     {{ getSentimentText(topic.sentiment) }}
                   </el-tag>
                 </div>
-              </div>
+
             </el-card>
           </div>
         </el-tab-pane>
 
         <el-tab-pane label="热门贴文" name="posts">
           <el-table :data="hotPosts" style="width: 100%">
-            <el-table-column width="60">
-              <template #default="{ row }">
-                <el-avatar :size="40" :src="row.avatar" />
-              </template>
-            </el-table-column>
-            <el-table-column prop="author" label="用户" width="120" />
+
+            <el-table-column prop="author" label="来源" width="120" />
             <el-table-column label="内容">
               <template #default="{ row }">
                 <div class="post-content">
                   <h4>{{ row.title }}</h4>
                   <p>{{ row.content }}</p>
                 </div>
-              </template>
-            </el-table-column>
-            <el-table-column prop="likes" label="点赞" width="80">
-              <template #default="{ row }">
-                <el-tag size="small">
-                  <el-icon><Star /></el-icon> {{ row.likes }}
-                </el-tag>
               </template>
             </el-table-column>
             <el-table-column prop="time" label="时间" width="120" />
@@ -142,9 +130,6 @@ import * as echarts from 'echarts'
 import 'echarts-wordcloud'
 import {
   Search,
-  View,
-  ChatDotRound,
-  Star,
   Clock
 } from '@element-plus/icons-vue'
 import WordCloud from "@/components/WordCloud.vue";
@@ -189,8 +174,6 @@ const hotTopics = ref([
     id: 1,
     title: '人工智能在医疗领域的应用前景',
     desc: '多位专家探讨AI如何改变传统医疗模式，提高诊断准确率',
-    views: 12543,
-    comments: 876,
     time: '2025.06.15',
     sentiment: 0.8
   },
@@ -198,8 +181,6 @@ const hotTopics = ref([
     id: 2,
     title: 'AI绘画是否算真正的艺术创作',
     desc: '关于AI生成内容版权和艺术价值的激烈讨论',
-    views: 9876,
-    comments: 1543,
     time: '2025.06.12',
     sentiment: 0.5
   },
@@ -207,8 +188,6 @@ const hotTopics = ref([
     id: 3,
     title: '自动驾驶技术最新突破',
     desc: '某公司宣布其自动驾驶系统达到L5级别',
-    views: 8765,
-    comments: 432,
     time: '2025.06.10',
     sentiment: 0.7
   }
@@ -219,28 +198,13 @@ const hotPosts = ref([
   {
     id: 1,
     author: 'AI研究员',
-    avatar: 'https://pic1.zhimg.com/80/v2-6f7b4e3b4a5e4a0e0e0e0e0e0e0e0e0_720w.jpg',
     title: '深度学习模型压缩技术分享',
     content: '最近在模型压缩方面有一些新的发现，特别是关于知识蒸馏的应用...',
-    likes: 245,
     time: '2025-06-15 14:30'
   },
-  // 更多数据...
+
 ])
 
-// 模拟热门评论数据
-const hotComments = ref([
-  {
-    id: 1,
-    author: '科技爱好者',
-    avatar: 'https://pic1.zhimg.com/80/v2-6f7b4e3b4a5e4a0e0e0e0e0e0e0e0e0_720w.jpg',
-    content: 'AI确实在医疗影像识别方面表现突出，但完全替代医生还需要很长时间',
-    likes: 124,
-    time: '2025-06-15 10:15',
-    replyTo: '医学专家'
-  },
-  // 更多数据...
-])
 
 
 
@@ -473,6 +437,9 @@ window.addEventListener('resize', function() {
 
 .topic-card {
   transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  height: 170px;
 }
 
 .topic-card:hover {
@@ -480,12 +447,22 @@ window.addEventListener('resize', function() {
 }
 
 .topic-content h3 {
+
   margin: 0 0 10px 0;
   font-size: 16px;
 }
 
+.topic-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+}
+
 .topic-desc {
-  margin: 0 0 15px 0;
+  flex-grow: 1;
+  overflow: hidden;
+  margin-bottom:  10px ;
   color: #606266;
   font-size: 14px;
   line-height: 1.5;
@@ -495,6 +472,9 @@ window.addEventListener('resize', function() {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: auto; /* 将footer "压" 到底部 */
+  font-size: 14px;
+  color: #999;
 }
 
 .topic-stats {
