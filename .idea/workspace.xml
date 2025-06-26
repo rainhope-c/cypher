@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="" />
+    <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/vite.config.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -85,10 +89,10 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1750644104610</updated>
-      <workItem from="1750644106060" duration="2466000" />
-      <workItem from="1750646598848" duration="1450000" />
-      <workItem from="1750726508743" duration="6201000" />
-      <workItem from="1750813045183" duration="5496000" />
+      <workItem from="1750644106060" duration="614000" />
+      <workItem from="1750647187603" duration="3739000" />
+      <workItem from="1750651057450" duration="177000" />
+      <workItem from="1750658709693" duration="86000" />
     </task>
     <servers />
   </component>

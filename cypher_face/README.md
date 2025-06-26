@@ -1,28 +1,25 @@
 # cypher_face
 
-This template should help get you started developing with Vue 3 in Vite.
+这个readme用来在项目合并前说明如何构建cypher项目的前端界面
 
-## Recommended IDE Setup
+## 推荐的 IDE 配置
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Intellij + Vite +Vue3
 
-## Customize configuration
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## 项目设置
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 开发环境下的编译和热重载
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+### 生产环境的编译和压缩
 
 ```sh
 npm run build
