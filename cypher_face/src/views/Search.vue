@@ -33,14 +33,10 @@
 
         <el-card class="stat-card">
           <div class="stat-title">情绪分布</div>
-          <div class="sentiment-chart" ref="sentimentChart"></div>
-          <div class="sentiment-legend">
-            <span><el-tag size="small" type="success">正面 {{ positivePercent }}%</el-tag></span>
-            <span><el-tag size="small" type="danger">负面 {{ negativePercent }}%</el-tag></span>
-            <span><el-tag size="small" type="info">中性 {{ neutralPercent }}%</el-tag></span>
+          <div class="sentiment-chart-wrapper">
+            <SentimentChart :data="sentimentChartData" :height="150" />
           </div>
         </el-card>
-
         <el-card class="stat-card">
           <div class="stat-title">相关词云</div>
           <word-cloud style="height: 150px"/>
@@ -68,7 +64,7 @@
                     <span><el-icon><Clock /></el-icon> {{ topic.time }}</span>
                   </div>
                   <el-tag
-                      :type="topic.sentiment > 0.6 ? 'success' : topic.sentiment < 0.4 ? 'danger' : 'info'"
+                      :type="getSentimentLabel(topic.sentiment).type"
                       size="small">
                     {{ getSentimentText(topic.sentiment) }}
                   </el-tag>
@@ -152,6 +148,24 @@ import {
   Clock
 } from '@element-plus/icons-vue'
 import WordCloud from "@/components/WordCloud.vue";
+import SentimentChart from "@/components/SentimentChart.vue";
+import {useSentimentData } from "@/composables/useSentimentData.js";
+
+const {
+  positivePercent,
+  negativePercent,
+  neutralPercent,
+  sentimentChartData,
+  updateSentimentData
+} = useSentimentData()
+
+updateSentimentData({ positive: 65, neutral: 15, negative: 20 })  // 可用实际 API 数据更新
+
+const getSentimentLabel = (score) => {
+  if (score > 0.6) return { text: '积极', type: 'success' }
+  if (score < 0.4) return { text: '消极', type: 'danger' }
+  return { text: '中性', type: 'info' }
+}
 
 // 搜索关键词
 const searchKeyword = ref('人工智能')
@@ -160,9 +174,6 @@ const activeTab = ref('topics')
 // 关键词概览数据
 const totalCount = ref(12543)
 const trend = ref(12.5)
-const positivePercent = ref(65)
-const negativePercent = ref(20)
-const neutralPercent = ref(15)
 
 // 分页数据
 const postPage = ref(1)
@@ -231,7 +242,6 @@ const hotComments = ref([
   // 更多数据...
 ])
 
-// 词云数据
 
 
 // 趋势数据
@@ -256,36 +266,6 @@ const sentimentTrendChart = ref(null)
 
 // 初始化图表
 const initCharts = () => {
-  // 情感分布饼图
-  const sentimentPie = echarts.init(sentimentChart.value)
-  sentimentPie.setOption({
-    series: [{
-      type: 'pie',
-      radius: ['60%', '80%'],
-      avoidLabelOverlap: false,
-      itemStyle: {
-        borderRadius: 10,
-        borderColor: '#fff',
-        borderWidth: 2
-      },
-      label: {
-        show: false
-      },
-      emphasis: {
-        label: {
-          show: true
-        }
-      },
-      data: [
-        { value: positivePercent.value, name: '正面', itemStyle: { color: '#67C23A' } },
-        { value: negativePercent.value, name: '负面', itemStyle: { color: '#F56C6C' } },
-        { value: neutralPercent.value, name: '中性', itemStyle: { color: '#909399' } }
-      ]
-    }]
-  })
-
-  // 词云图
-
 
   // 热度趋势图
   const trendLine = echarts.init(trendChart.value)
@@ -478,22 +458,6 @@ window.addEventListener('resize', function() {
   color: #909399;
 }
 
-.sentiment-chart {
-  height: 150px;
-  margin: 0 auto;
-}
-
-.wordcloud-chart {
-  height: 150px;
-}
-
-.sentiment-legend {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 10px;
-}
-
 .tab-container {
   background-color: #fff;
   border-radius: 4px;
@@ -554,53 +518,6 @@ window.addEventListener('resize', function() {
   line-height: 1.4;
 }
 
-.comment-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.comment-item {
-  padding: 15px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.comment-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.comment-user {
-  flex: 1;
-  margin-left: 10px;
-}
-
-.username {
-  font-weight: bold;
-}
-
-.reply-to {
-  font-size: 12px;
-  color: #909399;
-  margin-left: 5px;
-}
-
-.comment-time {
-  font-size: 12px;
-  color: #909399;
-}
-
-.comment-content {
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-
-.comment-footer {
-  display: flex;
-  justify-content: flex-end;
-}
-
 .chart-row {
   display: flex;
   gap: 20px;
@@ -619,4 +536,5 @@ window.addEventListener('resize', function() {
   display: flex;
   justify-content: center;
 }
+
 </style>

@@ -56,7 +56,7 @@
               <el-tag type="info">情绪分析</el-tag>
             </div>
           </template>
-          <div ref="sentimentChart" class="chart-container" style="height: 250px;"></div>
+          <SentimentChart :data="sentimentChartData" :height="250"/>
         </el-card>
 
         <el-card class="analysis-card half">
@@ -95,8 +95,8 @@
                   {{ item.author }}
                 </span>
                 <span class="stats">
-                  <el-tag size="small" :type="item.sentiment > 0 ? 'success' : 'danger'">
-                    {{ item.sentiment > 0 ? '正面' : '负面' }}
+                  <el-tag :type="getSentimentLabel(item.sentiment).type">
+                    {{ getSentimentLabel(item.sentiment).text }}
                   </el-tag>
                   <el-icon><View /></el-icon> {{ item.views }}
                   <el-icon><ChatDotRound /></el-icon> {{ item.comments }}
@@ -116,7 +116,23 @@ import { ref, onMounted, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import {View,Refresh,ChatDotRound} from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
+import SentimentChart from "@/components/SentimentChart.vue";
+import {useSentimentData} from "@/composables/useSentimentData.js";
 
+const {
+  sentimentChartData,
+  updateSentimentData
+} = useSentimentData()
+
+// 更新情绪数据（此为模拟值 - 应在 API 返回数据后调用）
+updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
+
+// 热门内容标签情绪处理
+const getSentimentLabel = (score) => {
+  if (score > 0.6) return { text: '积极', type: 'success' }
+  if (score < 0.4) return { text: '消极', type: 'danger' }
+  return { text: '中性', type: 'info' }
+}
 // 模拟数据
 const categories = ref([
   { id: 'tech', name: '科技', count: 1254 },
@@ -133,12 +149,6 @@ const lastUpdateTime = ref(new Date().toLocaleString())
 const contentType = ref('posts')
 
 
-// 模拟情感数据
-const sentimentData = ref([
-  { value: 65, name: '正面', itemStyle: { color: '#67C23A' } },
-  { value: 25, name: '负面', itemStyle: { color: '#F56C6C' } },
-  { value: 10, name: '中性', itemStyle: { color: '#909399' } }
-])
 
 // 模拟趋势数据
 const trendData = ref([
@@ -178,45 +188,6 @@ const trendChart = ref(null)
 // 初始化图表
 const initCharts = () => {
 
-  // 情感分析饼图
-  const sentimentPie = echarts.init(sentimentChart.value)
-  sentimentPie.setOption({
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      top: '5%',
-      left: 'center'
-    },
-    series: [
-      {
-        name: '情感分布',
-        type: 'pie',
-        radius: ['40%', '70%'],
-        avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 10,
-          borderColor: '#fff',
-          borderWidth: 2
-        },
-        label: {
-          show: false,
-          position: 'center'
-        },
-        emphasis: {
-          label: {
-            show: true,
-            fontSize: '18',
-            fontWeight: 'bold'
-          }
-        },
-        labelLine: {
-          show: false
-        },
-        data: sentimentData.value
-      }
-    ]
-  })
 
   // 趋势图
   const trendLine = echarts.init(trendChart.value)
@@ -339,6 +310,7 @@ window.addEventListener('resize', function() {
   width: 100%;
   padding: 10px 15px;
   text-align: left;
+  margin :0;
 }
 
 .analysis-content {
