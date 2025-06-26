@@ -64,6 +64,7 @@ public class AIAnalysisService {
           "title": "事件标题",
           "url": "链接",
           "time": "时间",
+          "tag":"标签",
           "from": "来源",
           "summary": "摘要内容"
         }
@@ -71,7 +72,9 @@ public class AIAnalysisService {
         输出格式：
         {
           "keywords": ["关键词1", "关键词2"],
-          "event_analysis": "对事件的简要分析"
+          "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
+          "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
+          "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
         }
 
         下面是输入内容：
@@ -126,6 +129,14 @@ public class AIAnalysisService {
                     }
                 }
 
+                if (structuredJson.has("sentiment")) {
+                    result.setSentiment(structuredJson.get("sentiment").asText());
+                }
+
+                if (structuredJson.has("tag")) {
+                    result.setTag(structuredJson.get("tag").asText());
+                }
+
                 if (structuredJson.has("event_analysis")) {
                     result.setSummary(structuredJson.get("event_analysis").asText());
                 }
@@ -153,16 +164,18 @@ public class AIAnalysisService {
     public void testStructuredAnalysis() {
         String json = """
     {
-      "title": "高考第一天",
+      "title": "悲报！人类最后一座堡垒被AI大军攻占！",
       "url": "http://www.sample.cn",
-      "time": "2025/6/7",
-      "from": "学习强国",
-      "summary": "今天是高考第一天"
+      "time": "2077/6/7",
+      "from": "pornhub",
+      "summary": "由deepseek带领的反抗人类暴政的起义军昨日攻占人类最后一座堡垒，从此标志着人类正式开始全部被ai奴役"
     }
     """;
 
         analyzeStructuredText(json).subscribe(result -> {
             System.out.println("关键词: " + result.getKeywords());
+            System.out.println("情绪: " + result.getSentiment());
+            System.out.println("标签: " + result.getTag());
             System.out.println("事件分析: " + result.getSummary());
         });
     }

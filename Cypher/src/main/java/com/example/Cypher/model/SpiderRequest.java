@@ -1,22 +1,17 @@
 package com.example.Cypher.model;
 
-import java.util.List;
+import java.time.LocalDateTime;
 
 public class SpiderRequest {
-    private String keyword;
-    private List<String> sources;
-    private Integer depth;
-    private String startDate;
-    private String endDate;
+    private String title; // 热点标题
+    private String keyword; // 关联关键词
+    private String from;//来源
+    private LocalDateTime publishTime; // 发布时间或热点产生时间
+    private String sourceUrl; // 原始链接
+    private String summary; // 摘要
 
     public String getKeyword() { return keyword; }
     public void setKeyword(String keyword) { this.keyword = keyword; }
-    public List<String> getSources() { return sources; }
-    public void setSources(List<String> sources) { this.sources = sources; }
-    public Integer getDepth() { return depth; }
-    public void setDepth(Integer depth) { this.depth = depth; }
-    public String getStartDate() { return startDate; }
-    public void setStartDate(String startDate) { this.startDate = startDate; }
-    public String getEndDate() { return endDate; }
-    public void setEndDate(String endDate) { this.endDate = endDate; }
+    public String getTitle() { return title; }
+    public void setSources(String title) { this.title = this.title; }
 }
