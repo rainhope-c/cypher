@@ -42,7 +42,12 @@ public class sina {
                 if (time != null) {
                     dateOfNews=time.text();
                 }
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text().substring(0,20),linkOfNews);
+                String body=content.text();
+                if(body.length()>20)
+                {
+                    body=body.substring(0,20);
+                }
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
@@ -107,7 +112,7 @@ public class sina {
 
             Document doc=Jsoup.parse(html);
 
-/*            // 热点新闻
+            // 热点新闻
             Element blkMainLi = doc.select("div.blk_main_li").first(); // 获取第一个符合该 class 的 div
 
             if (blkMainLi != null) {
@@ -203,7 +208,7 @@ public class sina {
 
             } else {
                 System.out.println("未找到符合的元素！");
-            }*/
+            }
                 //分类获取新闻
                 Elements listItems = doc.getElementsByClass("part_02 pt_8 clearfix");
             getEachNews(newsList, driver, listItems);
