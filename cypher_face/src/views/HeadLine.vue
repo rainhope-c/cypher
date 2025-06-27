@@ -2,7 +2,7 @@
   <div class="hot-search-container">
     <!-- 热搜标题区 -->
     <div class="hot-search-header">
-      <h2>热搜榜</h2>
+      <h2>学习强国头条</h2>
       <div class="header-actions">
         <span class="update-time">更新时间: {{ currentTime }}</span>
         <el-button size="small" type="text" @click="refresh">
@@ -44,7 +44,7 @@
 
     <!-- 查看更多 -->
     <div class="view-more">
-      <el-button type="text" @click="loadMore">查看更多热搜话题</el-button>
+      <el-button type="text" @click="loadMore">查看更多学习强国头条</el-button>
     </div>
   </div>
 </template>
@@ -169,7 +169,7 @@ const refresh = () => {
 
 // 加载更多
 const loadMore = () => {
-  console.log('加载更多热搜')
+  window.open('https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html', '_blank')
 }
 
 // 更新时间
