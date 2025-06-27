@@ -5,9 +5,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/News.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/sina.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Cypher.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher_face/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/.gitattributes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/mvnw" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/mvnw" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/mvnw.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/mvnw.cmd" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/config/LLMClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/config/LLMClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/config/LLMConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/config/LLMConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/controller/HotspotController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/controller/SpiderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/controller/SpiderController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/HotTopic.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/model/HotTopic.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/model/SpiderRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/model/SpiderRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/HotTopicService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/HotTopicService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cypher/src/test/java/com/example/Cypher/CypherApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/test/java/com/example/Cypher/CypherApplicationTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,6 +48,13 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 8
@@ -36,36 +67,59 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found": "找到数据库连接形参",
-    "Notification.DoNotAsk-DatabaseConfigFileWatcher.found": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Spring Boot.CypherApplication.executor": "Run",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.keymap",
-    "vue.rearranger.settings.migration": "true",
-    "应用程序.CypherApplication.executor": "Run"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;找到数据库连接形参&quot;,
+    &quot;Notification.DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.CypherApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.CypherApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;cyx&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/Projects/project/Cypher&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
+    &quot;应用程序.CypherApplication.executor&quot;: &quot;Run&quot;
   }
-}]]></component>
+}</component>
   <component name="RunAnythingCache">
     <option name="myCommands">
       <command value="热点事件" />
     </option>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.CypherApplication (1)">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="cypher" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="cypher" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CypherApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="cypher" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.Cypher.CypherApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CypherApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="22" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="Cypher" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.Cypher.CypherApplication" />
@@ -73,14 +127,10 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
-        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
-      </set>
-    </attachedChunks>
+    <list>
+      <item itemvalue="Spring Boot.CypherApplication (1)" />
+      <item itemvalue="Spring Boot.CypherApplication" />
+    </list>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="默认任务">
@@ -93,6 +143,13 @@
       <workItem from="1750647187603" duration="3739000" />
       <workItem from="1750651057450" duration="177000" />
       <workItem from="1750658709693" duration="86000" />
+      <workItem from="1750994269504" duration="65000" />
+      <workItem from="1750994342746" duration="152000" />
+      <workItem from="1750994496639" duration="26000" />
+      <workItem from="1750994531823" duration="254000" />
+      <workItem from="1750994787641" duration="53000" />
+      <workItem from="1750994846841" duration="24000" />
+      <workItem from="1750994879646" duration="689000" />
     </task>
     <servers />
   </component>
