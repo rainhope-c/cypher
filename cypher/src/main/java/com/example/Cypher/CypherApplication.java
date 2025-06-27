@@ -17,9 +17,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 public class CypherApplication implements CommandLineRunner {
 
 	public static void main(String[] args) {
-		//SpringApplication.run(CypherApplication.class, args);
-		MongoDBJsonImporter importer = new MongoDBJsonImporter();
-		importer.ImportJson();
+		SpringApplication.run(CypherApplication.class, args);
 	}
 
 	/*@Bean
@@ -35,7 +33,9 @@ public class CypherApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		boolean result = spiderService.runSpider();
-		System.out.println("启动自动爬虫任务：" + (result ? "成功" : "失败"));
+		//MongoDBJsonImporter importer = new MongoDBJsonImporter();
+		//importer.ImportJson();
+		//boolean result = spiderService.runSpider();
+		//System.out.println("启动自动爬虫任务：" + (result ? "成功" : "失败"));
 	}
 }
