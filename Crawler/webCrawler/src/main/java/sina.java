@@ -20,6 +20,7 @@ import java.util.List;
 public class sina {
     public static News getDetails(String link,String htmltext) throws IOException {
 
+        System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
         String titleOfNews = "";
@@ -47,7 +48,7 @@ public class sina {
                 if (time != null) {
                     dateOfNews=time.text();
                 }
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text(),linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text().substring(0,20),linkOfNews);
             }
 
         }
@@ -74,11 +75,11 @@ public class sina {
             }
             Element content=article2.getElementById("article");
             if(content!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text(),linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text().substring(0,20),linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content2.text(),linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,content2.text().substring(0,20),linkOfNews);
             }
 
         }
@@ -107,7 +108,7 @@ public class sina {
                     .timeout(5000)
                     .get();
 
-            // 2. 定位到包含热点新闻的 div
+            // 热点新闻
             Element blkMainLi = doc.select("div.blk_main_li").first(); // 获取第一个符合该 class 的 div
 
             if (blkMainLi != null) {
@@ -139,58 +140,38 @@ public class sina {
                 System.out.println("未找到符合的元素！");
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        //输出要闻
-        try{
-            // 1. 发送请求并获取页面内容
-            Document doc = Jsoup.connect(url)
-                    .userAgent("Mozilla/5.0")
-                    .timeout(5000)
-                    .get();
-            // 2. 定位到包含热点新闻的 div
+            // 要闻
             Element headline = doc.getElementById("syncad_1");
 
             if (headline != null) {
 
-                Elements listItems = headline.getElementsByTag("h1");
-                // 4. 遍历并提取标题和链接,但不输出最后一个
+                    Elements listItems = headline.getElementsByTag("h1");
+                    // 4. 遍历并提取标题和链接,但不输出最后一个
 
-                for (Element item : listItems) {
-                    // 获取每个新闻标题和链接
-                    Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
-                    String title = linkElement.text(); // 新闻标题
-                    String link = linkElement.absUrl("href"); // 新闻链接
+                    for (Element item : listItems) {
+                        // 获取每个新闻标题和链接
+                        Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
+                        String title = linkElement.text(); // 新闻标题
+                        String link = linkElement.absUrl("href"); // 新闻链接
 
-                    driver.get(link);
-                    try{
-                        Thread.sleep(2000);
+                        driver.get(link);
+                        try {
+                            Thread.sleep(2000);
 
-                    }catch(InterruptedException e){
-                        e.printStackTrace();
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        String htmltext = driver.getPageSource();
+                        if (getDetails(link, htmltext) != null) {
+                            newsList.add(getDetails(link, htmltext));
+                        }
+
                     }
-                    String htmltext = driver.getPageSource();
-                    if(getDetails(link,htmltext)!=null){
-                        newsList.add(getDetails(link,htmltext));
-                    }
+
                 }
-            } else {
-                System.out.println("未找到符合的元素！");
-            }
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-        //其它新闻
-        try{
-            // 1. 发送请求并获取页面内容
-            Document doc = Jsoup.connect(url)
-                    .userAgent("Mozilla/5.0")
-                    .timeout(5000)
-                    .get();
-            // 2. 定位到包含热点新闻的 div
-            Element headline = doc.getElementById("ad_entry_b2");
+
+            //其它
+             headline = doc.getElementById("ad_entry_b2");
 
             if (headline != null) {
 
@@ -210,9 +191,9 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                       if(getDetails(link,htmltext)!=null){
+                        if(getDetails(link,htmltext)!=null){
                             newsList.add(getDetails(link,htmltext));
-                       }
+                        }
                     }
 
 
@@ -221,9 +202,15 @@ public class sina {
             } else {
                 System.out.println("未找到符合的元素！");
             }
-        }catch (Exception e){
-            e.printStackTrace();
-        }
+
+
+
+
+
+        } catch (Exception e) {
+                e.printStackTrace();}
+
+
         driver.quit();
         return newsList;
     }
