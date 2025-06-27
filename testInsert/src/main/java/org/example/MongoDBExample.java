@@ -9,8 +9,8 @@ public class MongoDBExample {
     public static void main(String[] args) {
         // MongoDB 连接信息
         String mongoUri = "mongodb://admin:123456@8.148.74.44:27017/admin?authSource=admin";
-        String dbName = "testdb";
-        String collectionName = "testcollection";
+        String dbName = "cypher_db";
+        String collectionName = "test_collection";
 
         try (MongoClient mongoClient = MongoClients.create(mongoUri)) {
             // 获取数据库
