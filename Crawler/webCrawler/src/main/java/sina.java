@@ -12,21 +12,15 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 public class sina {
     public static News getDetails(String link,String htmltext) throws IOException {
-
         System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
         String titleOfNews = "";
         String linkOfNews=link;
-
-        List<News> newsList = new ArrayList<>();
 
         //jsoup
         Document doc2= Jsoup.parse(htmltext);
@@ -91,7 +85,7 @@ public class sina {
         List<News> newsList = new ArrayList<>();
 
 
-        WebDriver driver = null;
+        WebDriver driver;
         // 使用 WebDriver Manager 自动下载并设置 ChromeDriver
         WebDriverManager.chromedriver().setup();
         // 设置 Chrome 浏览器选项
@@ -102,13 +96,18 @@ public class sina {
 
         //热榜
         try {
-            // 1. 发送请求并获取页面内容
-            Document doc = Jsoup.connect(url)
-                    .userAgent("Mozilla/5.0")
-                    .timeout(5000)
-                    .get();
+            driver.get(url);
+            try{
+                Thread.sleep(2000);
 
-            // 热点新闻
+            }catch(InterruptedException e){
+                e.printStackTrace();
+            }
+            String html=driver.getPageSource();
+
+            Document doc=Jsoup.parse(html);
+
+/*            // 热点新闻
             Element blkMainLi = doc.select("div.blk_main_li").first(); // 获取第一个符合该 class 的 div
 
             if (blkMainLi != null) {
@@ -122,7 +121,6 @@ public class sina {
 
                     // 获取每个新闻标题和链接
                     Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
-                    String title = linkElement.text(); // 新闻标题
                     String link = linkElement.absUrl("href"); // 新闻链接
                     driver.get(link);
                     try{
@@ -132,9 +130,10 @@ public class sina {
                         e.printStackTrace();
                     }
                     String htmltext = driver.getPageSource();
-                    if(getDetails(link,htmltext)!=null){
-                        newsList.add(getDetails(link,htmltext));
-                    }
+                    News details = getDetails(link, htmltext);
+                            if (details != null) {
+                                newsList.add(details);
+                            }
                 }
             } else {
                 System.out.println("未找到符合的元素！");
@@ -151,7 +150,7 @@ public class sina {
                     for (Element item : listItems) {
                         // 获取每个新闻标题和链接
                         Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
-                        String title = linkElement.text(); // 新闻标题
+                        // 新闻标题
                         String link = linkElement.absUrl("href"); // 新闻链接
 
                         driver.get(link);
@@ -162,9 +161,10 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                        if (getDetails(link, htmltext) != null) {
-                            newsList.add(getDetails(link, htmltext));
-                        }
+                        News details = getDetails(link, htmltext);
+                            if (details != null) {
+                                newsList.add(details);
+                            }
 
                     }
 
@@ -178,8 +178,9 @@ public class sina {
                 Elements listItems = headline.getElementsByTag("li");
 
                 for (Element item : listItems) {
-                    // 获取每个新闻标题和链接
+
                     Element linkElement = item.select("a").first(); // 获取 li 中的 a 标签
+                    if (linkElement == null) {break;}
                     if(linkElement!=null){
                         String title = linkElement.text(); // 新闻标题
                         String link = linkElement.absUrl("href"); // 新闻链接
@@ -191,9 +192,10 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                        if(getDetails(link,htmltext)!=null){
-                            newsList.add(getDetails(link,htmltext));
-                        }
+                       News details = getDetails(link, htmltext);
+                            if (details != null) {
+                                newsList.add(details);
+                            }
                     }
 
 
@@ -201,13 +203,13 @@ public class sina {
 
             } else {
                 System.out.println("未找到符合的元素！");
-            }
-
-
-
-
-
-        } catch (Exception e) {
+            }*/
+                //分类获取新闻
+                Elements listItems = doc.getElementsByClass("part_02 pt_8 clearfix");
+            getEachNews(newsList, driver, listItems);
+            listItems = doc.getElementsByClass("part_02 clearfix");
+            getEachNews(newsList, driver, listItems);
+        }catch (Exception e) {
                 e.printStackTrace();}
 
 
@@ -215,9 +217,38 @@ public class sina {
         return newsList;
     }
 
+    private static void getEachNews(List<News> newsList, WebDriver driver, Elements listItems) throws IOException {
+        for (Element item : listItems) {
+            Elements linkElements = item.getElementsByClass("list_14");
+            for (Element linkElement : linkElements) {
+                Elements News = linkElement.getElementsByTag("li");
+                for (int i=0;i<News.size()-1;i++) {
+                    Element eachNews = News.get(i);
+                    Elements links = eachNews.select("a");   // 选择 <a> 标签
+                    String link = Objects.requireNonNull(links.first()).absUrl("href");  // 获取 <a> 标签的 href
+                    driver.get(link);  // 使用链接进行跳转
+
+                    try {
+                        Thread.sleep(2000);
+
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    String htmltext = driver.getPageSource();
+                    // 调用 getDetails 仅一次，将结果存储到一个临时变量中
+                    News details = getDetails(link, htmltext);
+                    if (details != null) {
+                        newsList.add(details);
+                    }
+
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) {
         //获取不同时期的sina新闻
-        String startDate="2025-05-01";
+        String startDate="2025-05-09";
         String endDate="2025-05-30";
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
