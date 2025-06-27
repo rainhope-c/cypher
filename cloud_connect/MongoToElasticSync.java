@@ -45,7 +45,7 @@ public class MongoToElasticSync implements AutoCloseable {
 
         // ES账号密码，注意替换成你自己的用户名和密码
         final String username = "elastic";
-        final String password = "SGFeZ6N1aq7m+_IXh*qm";
+        final String password = "vS-f449_ukiyJ2e9A7if";
 
         // 设置认证信息
         CredentialsProvider credentialsProvider = new BasicCredentialsProvider();
@@ -178,11 +178,16 @@ public class MongoToElasticSync implements AutoCloseable {
      * 主函数，示例调用
      */
     public static void main(String[] args) {
-        try (MongoToElasticSync sync = new MongoToElasticSync()) {
-            // 传入MongoDB连接字符串、数据库名、集合名
-            sync.sync("mongodb://localhost:27017", "testdb", "testcollection");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    try (MongoToElasticSync sync = new MongoToElasticSync()) {
+        // 使用认证信息连接
+        String mongoUri = "mongodb://admin:123456@localhost:27017/admin?authSource=admin";
+        String dbName = "testdb";
+        String collectionName = "testcollection";
+        
+        sync.sync(mongoUri, dbName, collectionName);
+    } catch (Exception e) {
+        System.err.println("同步服务启动失败: " + e.getMessage());
+        e.printStackTrace();
     }
+}
 }
