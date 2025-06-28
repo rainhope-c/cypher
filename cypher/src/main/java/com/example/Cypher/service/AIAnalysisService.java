@@ -26,6 +26,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 // AIAnalysisResult 是你自定义的类，假设它有 setSummary 方法
 // public class AIAnalysisResult { private String summary; public void setSummary(String summary) { this.summary = summary; } @Override public String toString() { return "AIAnalysisResult [summary=" + summary + "]"; } }
 
@@ -68,25 +70,54 @@ public class AIAnalysisService {
 
         // 构造 Prompt（结构清晰）
         String prompt = """
-        请对以下事件内容进行分析，提取关键词，并以如下 JSON 格式返回：
+        请对以下所有事件内容进行分析，提取关键词，并以如下 JSON 格式返回：
 
         输入格式：
-        {
-          "title": "事件标题",
-          "url": "链接",
-          "time": "时间",
-          "tag":"标签",
-          "from": "来源",
-          "summary": "摘要内容"
-        }
+        [
+            {
+                "title": "事件标题1",
+                "url": "链接1",
+                "time": "时间1",
+                "from": "来源1",
+                "summary": "摘要内容1"
+            },
+            {
+                "title": "事件标题2",
+                "url": "链接2",
+                "time": "时间2",
+                "from": "来源2",
+                "summary": "摘要内容2"
+            }...
+        ]
+
 
         输出格式：
-        {
-          "keywords": ["关键词1", "关键词2"],
-          "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
-          "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
-          "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-        }
+        [
+            {
+            "title": "事件标题1",
+            "url": "链接1",
+            "time": "时间1",
+            "from": "来源1",
+            "summary": "摘要内容1"
+             //前面保留原文
+            "keywords": ["关键词1", "关键词2"],
+            "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
+            "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
+            "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
+            },
+            {
+            "title": "事件标题2",
+            "url": "链接2",
+            "time": "时间2",
+            "from": "来源2",
+            "summary": "摘要内容2"
+            //前面保留原文
+            "keywords": ["关键词1", "关键词2"],
+            "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
+            "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
+            "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
+            }....
+        ]
 
         下面是输入内容：
         """ + jsonInput;
@@ -132,17 +163,18 @@ public class AIAnalysisService {
                     content = content.replaceAll("^```[a-zA-Z]*\\s*", "").replaceAll("```$", "").trim();
                 }
 
-                // 再次解析为 JSON
-                JsonNode structuredJson = objectMapper.readTree(content);
 
                 ObjectMapper objectMapper = new ObjectMapper();
                 objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
 
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+                String timestamp = LocalDateTime.now().format(formatter);
+                String filename = "ai-" + timestamp + ".json";
+                //String filePath = "cypher/src/main/resources/out/" + filename; // 你希望保存的文件名
                 String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
 
                 try {
-                    // 将JSON字符串解析为JsonNode，然后写入文件
-                    // 这样做可以确保Jackson验证JSON格式并应用格式化
+
                     objectMapper.writeValue(new File(filePath), objectMapper.readTree(content));
                     System.out.println("AI原始JSON响应已成功保存到: " + filePath);
                 } catch (IOException e) {
@@ -150,23 +182,6 @@ public class AIAnalysisService {
                     e.printStackTrace();
                 }
 
-                if (structuredJson.has("keywords")) {
-                    for (JsonNode keyword : structuredJson.get("keywords")) {
-                        result.addKeyword(keyword.asText());
-                    }
-                }
-
-                if (structuredJson.has("sentiment")) {
-                    result.setSentiment(structuredJson.get("sentiment").asText());
-                }
-
-                if (structuredJson.has("tag")) {
-                    result.setTag(structuredJson.get("tag").asText());
-                }
-
-                if (structuredJson.has("event_analysis")) {
-                    result.setSummary(structuredJson.get("event_analysis").asText());
-                }
             }
         } catch (Exception e) {
             System.err.println("结构化 JSON 解析失败：" + e.getMessage());
@@ -177,29 +192,9 @@ public class AIAnalysisService {
 
 
 
-    // AI测试方法
-    /*public void testAnalysis() {
-        String demoText = "System test:Hello World!";
-        analyzeStructuredText(demoText).subscribe(result -> {
-            System.out.println("AI 分析完成！");
-            System.out.println(result);
-        }, error -> {
-            System.err.println("AI 分析过程中发生错误: " + error.getMessage());
-        });
-    }*/
-
     public void testStructuredAnalysis() {
-        /*String json = """
-    {
-      "title": "悲报！人类最后一座堡垒被AI大军攻占！",
-      "url": "http://www.sample.cn",
-      "time": "2077/6/7",
-      "from": "pornhub",
-      "summary": "由deepseek带领的反抗人类暴政的起义军昨日攻占人类最后一座堡垒，从此标志着人类正式开始全部被ai奴役"
-    }
-    """;*/
         String jsonContent = null;
-        String resourceName = "ai.json";
+        String resourceName = "sina20250626.json";
 
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
@@ -218,12 +213,6 @@ public class AIAnalysisService {
                 System.out.println("成功从类路径读取到 JSON 内容:");
                 System.out.println(jsonContent);
 
-                analyzeStructuredText(jsonContent).subscribe(result -> {
-                    System.out.println("关键词: " + result.getKeywords());
-                    System.out.println("情绪: " + result.getSentiment());
-                    System.out.println("标签: " + result.getTag());
-                    System.out.println("事件分析: " + result.getSummary());
-                });
 
             } // try-with-resources 会自动关闭 inputStream
 
