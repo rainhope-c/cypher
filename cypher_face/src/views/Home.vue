@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
     <div class="news-ticker">
       <div class="ticker-header">
         <div class="ticker-title">最新头条</div>
-        <a href="#" class="ticker-more">更多 ></a>
+        <router-link to="/headline" href="#" class="ticker-more">更多 ></router-link>
       </div>
       <div class="ticker-container">
         <Transition name="fade-slide" mode="out-in">

@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/controller/FrontendController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher_face/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,6 +24,13 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -47,8 +55,10 @@
     "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.CypherApplication (1).executor": "Run",
     "Spring Boot.CypherApplication.executor": "Run",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "cyx",
+    "last_opened_file_path": "E:/Projects/project/Cypher",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -59,13 +69,26 @@
     "应用程序.CypherApplication.executor": "Run"
   }
 }]]></component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
   <component name="RunAnythingCache">
     <option name="myCommands">
       <command value="热点事件" />
     </option>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.CypherApplication (1)">
+    <configuration name="CypherApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="cypher" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.Cypher.CypherApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CypherApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="22" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="Cypher" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.Cypher.CypherApplication" />
@@ -73,14 +96,10 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
-        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
-      </set>
-    </attachedChunks>
+    <list>
+      <item itemvalue="Spring Boot.CypherApplication (1)" />
+      <item itemvalue="Spring Boot.CypherApplication" />
+    </list>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="默认任务">
@@ -93,6 +112,14 @@
       <workItem from="1750647187603" duration="3739000" />
       <workItem from="1750651057450" duration="177000" />
       <workItem from="1750658709693" duration="86000" />
+      <workItem from="1750994269504" duration="65000" />
+      <workItem from="1750994342746" duration="152000" />
+      <workItem from="1750994496639" duration="26000" />
+      <workItem from="1750994531823" duration="254000" />
+      <workItem from="1750994787641" duration="53000" />
+      <workItem from="1750994846841" duration="24000" />
+      <workItem from="1750994879646" duration="3830000" />
+      <workItem from="1751005080301" duration="7655000" />
     </task>
     <servers />
   </component>
