@@ -3,18 +3,29 @@ package com.example.Cypher.service; // 假设你的服务包是 service
 import com.example.Cypher.model.AIAnalysisResult;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus; // 导入 HttpStatus
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StreamUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException; // 导入这个
 
 import reactor.core.publisher.Mono;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 // AIAnalysisResult 是你自定义的类，假设它有 setSummary 方法
 // public class AIAnalysisResult { private String summary; public void setSummary(String summary) { this.summary = summary; } @Override public String toString() { return "AIAnalysisResult [summary=" + summary + "]"; } }
 
@@ -90,7 +101,7 @@ public class AIAnalysisService {
                 .bodyValue(jsonRequestBody)
                 .retrieve()
                 .bodyToMono(JsonNode.class)
-                .map(this::parseStructuredAIResponse) // 别忘了这个也要修改
+                .map(this::parseStructuredAIResponse)
                 .onErrorResume(WebClientResponseException.class, e -> {
                     System.err.println("AI模型分析失败: HTTP Status " + e.getStatusCode() + ", Error Message: " + e.getMessage());
                     System.err.println("DeepSeek API Raw Error Response Body: " + e.getResponseBodyAsString());
@@ -115,6 +126,7 @@ public class AIAnalysisService {
                 // 打印原始返回内容
                 System.out.println("原始返回内容:\n" + content);
 
+
                 // 如果是 markdown 代码块，去掉前后的 ```json 或 ```
                 if (content.startsWith("```")) {
                     content = content.replaceAll("^```[a-zA-Z]*\\s*", "").replaceAll("```$", "").trim();
@@ -122,6 +134,21 @@ public class AIAnalysisService {
 
                 // 再次解析为 JSON
                 JsonNode structuredJson = objectMapper.readTree(content);
+
+                ObjectMapper objectMapper = new ObjectMapper();
+                objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+                String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
+
+                try {
+                    // 将JSON字符串解析为JsonNode，然后写入文件
+                    // 这样做可以确保Jackson验证JSON格式并应用格式化
+                    objectMapper.writeValue(new File(filePath), objectMapper.readTree(content));
+                    System.out.println("AI原始JSON响应已成功保存到: " + filePath);
+                } catch (IOException e) {
+                    System.err.println("保存JSON文件时发生错误: " + e.getMessage());
+                    e.printStackTrace();
+                }
 
                 if (structuredJson.has("keywords")) {
                     for (JsonNode keyword : structuredJson.get("keywords")) {
@@ -162,7 +189,7 @@ public class AIAnalysisService {
     }*/
 
     public void testStructuredAnalysis() {
-        String json = """
+        /*String json = """
     {
       "title": "悲报！人类最后一座堡垒被AI大军攻占！",
       "url": "http://www.sample.cn",
@@ -170,14 +197,40 @@ public class AIAnalysisService {
       "from": "pornhub",
       "summary": "由deepseek带领的反抗人类暴政的起义军昨日攻占人类最后一座堡垒，从此标志着人类正式开始全部被ai奴役"
     }
-    """;
+    """;*/
+        String jsonContent = null;
+        String resourceName = "ai.json";
 
-        analyzeStructuredText(json).subscribe(result -> {
-            System.out.println("关键词: " + result.getKeywords());
-            System.out.println("情绪: " + result.getSentiment());
-            System.out.println("标签: " + result.getTag());
-            System.out.println("事件分析: " + result.getSummary());
-        });
+        try {
+            ClassPathResource resource = new ClassPathResource(resourceName);
+
+            // 2. 获取资源的 InputStream
+            try (InputStream inputStream = resource.getInputStream()) {
+                if (inputStream == null) {
+                    // 如果资源不存在，inputStream 会是 null
+                    throw new IOException("Resource not found: " + resourceName +
+                            ". Please ensure 'ai.json' is located in src/main/resources folder " +
+                            "and is included in your build (e.g., Maven/Gradle resources config).");
+                    }
+
+                jsonContent = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
+
+                System.out.println("成功从类路径读取到 JSON 内容:");
+                System.out.println(jsonContent);
+
+                analyzeStructuredText(jsonContent).subscribe(result -> {
+                    System.out.println("关键词: " + result.getKeywords());
+                    System.out.println("情绪: " + result.getSentiment());
+                    System.out.println("标签: " + result.getTag());
+                    System.out.println("事件分析: " + result.getSummary());
+                });
+
+            } // try-with-resources 会自动关闭 inputStream
+
+        } catch (IOException e) {
+            System.err.println("读取或处理 JSON 文件时发生错误: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
 

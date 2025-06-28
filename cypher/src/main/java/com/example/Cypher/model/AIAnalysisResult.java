@@ -16,15 +16,6 @@ public class AIAnalysisResult {
     private String tag;
     private List<String> keywords = new ArrayList<>();
 
-    public void setSentiment(String sentiment) {
-        this.sentiment = sentiment;
-    }
-    public void setTag(String tag) {
-        this.tag = tag;
-    }
-    public void setSummary(String summary) {
-        this.summary = summary;
-    }
     public void addKeyword(String keyword) {
         this.keywords.add(keyword);
     }
