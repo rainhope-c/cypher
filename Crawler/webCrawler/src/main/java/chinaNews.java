@@ -63,6 +63,7 @@ public class chinaNews {
         {
             bodyText=bodyText.substring(0,20);
         }
+        System.out.println(titleOfNews);
         return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
     }
 
@@ -81,7 +82,10 @@ public class chinaNews {
             Elements newsList1 = newsPart1.getElementsByTag("a");
             for (Element item : newsList1) {
                 String link=item.absUrl("href");
-                newsList.add(getDetails(link));
+                News news = getDetails(link);
+                if(news!=null){
+                    newsList.add(news);
+                }
             }
 
             //more
@@ -90,8 +94,17 @@ public class chinaNews {
                 Elements newsList2 = item.getElementsByTag("li");
                 for (Element item2 : newsList2) {
                     Element a=item2.getElementsByTag("a").first();
-                    String link=a.absUrl("href");
-                    newsList.add(getDetails(link));
+                    String link= null;
+                    if (a != null) {
+                        link = a.absUrl("href");
+                        if(!link.isEmpty()){
+                            News news = getDetails(link);
+                            if(news!=null){
+                                newsList.add(news);
+                            }
+                        }
+                    }
+
                 }
             }
 
@@ -147,6 +160,7 @@ public class chinaNews {
  */
 
     public static void main(String[] args) {
-        getDayNews("2025-06-20","2025-06-21");
+        //getDayNews("2025-06-20","2025-06-21");
+        System.out.println(splitTimeAndSource("2025年06月19日 10:04　来源：澎湃新闻"));
     }
 }

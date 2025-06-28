@@ -263,11 +263,8 @@ public class sina {
         }
     }
 
-    public static void main(String[] args) {
+    public static void toFile(String startDate,String endDate) {
         //获取不同时期的sina新闻
-        String startDate="2025-06-23";
-        String endDate="2025-06-26";
-
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try{
             Date start = sdf.parse(startDate);
@@ -292,7 +289,7 @@ public class sina {
                 // 使用 Jackson 将 List 转换为 JSON
                 ObjectMapper objectMapper = new ObjectMapper();
                 // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-                objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("sina"+dateStr+".json"), newsList);
+                objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/"+"sina"+dateStr+".json"), newsList);
 
                 // 将日期加一天
                 calendar.add(Calendar.DATE, 1);
@@ -301,5 +298,9 @@ public class sina {
             e.printStackTrace();
         }
 
+    }
+
+    public static void main(String[] args) {
+        toFile("2025-06-24","2025-06-25");
     }
 }
