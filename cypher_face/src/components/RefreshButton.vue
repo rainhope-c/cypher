@@ -12,8 +12,7 @@ const startCrawler = async () => {
   errorMessage.value = ''
 
   try {
-    // 使用 POST 或 GET 都可以，依你后端实际开发为准
-    await axios.post('http://localhost:8080/api/start-crawler')
+    await axios.post('http://localhost:8080/api/start_Spider')
     successMessage.value = '数据库更新任务已启动'
 
     window.location.reload()
