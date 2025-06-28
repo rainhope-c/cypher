@@ -42,11 +42,14 @@ public class sina {
                 if (time != null) {
                     dateOfNews=time.text();
                 }
-                String body=content.text();
-                if(body.length()>20)
+                String body="";
+                if (content != null) {
+                    body= content.text();
+                }
+               /* if(body.length()>20)
                 {
                     body=body.substring(0,20);
-                }
+                }*/
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
@@ -74,11 +77,20 @@ public class sina {
             }
             Element content=article2.getElementById("article");
             if(content!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content.text().substring(0,20),linkOfNews);
+                String body=content.text();
+                /*if(body.length()>20){
+                    body=body.substring(0,20);
+                }*/
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
-                return new News(titleOfNews,sourceOfNews,dateOfNews,content2.text().substring(0,20),linkOfNews);
+                String body="";
+                body=content2.text();
+                /* if(body.length()>20){
+                    body=body.substring(0,20);
+                }*/
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
@@ -253,8 +265,8 @@ public class sina {
 
     public static void main(String[] args) {
         //获取不同时期的sina新闻
-        String startDate="2025-05-09";
-        String endDate="2025-05-30";
+        String startDate="2025-06-23";
+        String endDate="2025-06-26";
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try{
