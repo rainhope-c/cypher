@@ -9,10 +9,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class xueXI {
 
-    public static String getDetails(){
+    public static String getHeadline(){
         WebDriver driver = null;
         // 使用 WebDriver Manager 自动下载并设置 ChromeDriver
         WebDriverManager.chromedriver().setup();
@@ -21,32 +25,31 @@ public class xueXI {
         options.addArguments("--headless");  // 设置无界面浏览模式
         // 启动 Chrome 浏览器
         driver = new ChromeDriver(options);
-        driver.get("https://www.xuexi.cn/");
-        try{
-            Thread.sleep(5000);
+       try{
 
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
-        // 找到“更多头条”按钮，根据 className 查找
-        WebElement moreButton = driver.findElement(By.className("moreUrl"));
+            driver.get("https://www.xuexi.cn/");
+           Thread.sleep(3000);
 
-        // 模拟点击（可加 Actions 增强）
-        Actions actions = new Actions(driver);
-        actions.moveToElement(moreButton).click().perform();
-        // 等待跳转
-        try{
-            Thread.sleep(5000);
-        }catch(InterruptedException e){
-            e.printStackTrace();
-        }
+           WebElement elementToClick = driver.findElement(By.xpath("//span[normalize-space(text())='更多头条']"));
 
-        // 打印当前 URL 验证是否跳转
-        return driver.getCurrentUrl();
+           elementToClick.click();
+
+           WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+           wait.until(ExpectedConditions.urlContains("html"));  // 根据跳转后的URL部分内容来进行等待
+
+           // 获取跳转后的URL
+           String currentUrl = driver.getCurrentUrl();
+           System.out.println("当前页面的URL: " + currentUrl);
+
+
+       }catch(Exception e){
+           e.printStackTrace();
+       }
+       return null;
     }
 
     public static void main(String[] args) {
-        System.out.println(getDetails());
+        System.out.println(getHeadline());
     }
 
 }
