@@ -17,9 +17,8 @@
             round
             @click="changeCategory(category.id)"
             class="category-btn">
-          <span>{{ category.name }}</span>
-
-          <el-tag size="small" :type="getTagType(category.count)" class="tag">
+          {{ category.name }}
+          <el-tag size="small" :type="getTagType(category.count)">
             {{ category.count }}
           </el-tag>
         </el-button>
@@ -69,6 +68,7 @@
       </div>
 
       <!-- 热门内容 -->
+
       <el-card class="analysis-card">
         <template #header>
           <div class="card-header">
@@ -77,17 +77,19 @@
         </template>
 
         <div class="hot-content-list">
-          <div v-for="item in hotContents" :key="item.id" class="content-item" @click="openLink(item.url)">
+          <div v-for="item in formattedHotTopics" :key="item.id" class="content-item">
             <div class="content-main">
               <h4>{{ item.title }}</h4>
               <p>{{ item.content }}</p>
               <div class="content-footer">
-                <span class="author">
-                  {{ item.author }}
+                <span class="time">
+                  {{ item.time }}
                 </span>
                 <span class="stats">
-                  <el-tag :type="getSentimentLabel(item.sentiment).type">
-                    {{ getSentimentLabel(item.sentiment).text }}
+<el-tag
+    :type="getSentimentLabel(item.sentiment).type"
+    size="small">
+                    {{ getSentimentText(item.sentiment) }}
                   </el-tag>
                 </span>
               </div>
@@ -101,17 +103,26 @@
 
 <script setup>
 import WordCloud from '@/components/WordCloud.vue'
-import { ref, onMounted,  nextTick } from 'vue'
+import { ref, onMounted, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
-import {Refresh} from '@element-plus/icons-vue'
+import { Refresh } from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
-import {useSentimentData} from "@/composables/useSentimentData.js";
+import { useSentimentData } from "@/composables/useSentimentData.js";
+import { useHotContentData } from "@/composables/useHotContentData.js";
 
+// 使用 composable 函数
 const {
   sentimentChartData,
-  updateSentimentData
+  updateSentimentData,
+
 } = useSentimentData()
+
+const {
+  hotTopics,
+  getSentimentText,
+  getSentimentLabel
+} = useHotContentData()
 
 // 更新情绪数据（此为模拟值 - 应在 API 返回数据后调用）
 updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
@@ -137,48 +148,30 @@ const categories = ref([
 const activeCategory = ref('tech')
 const currentCategory = ref(null)
 const lastUpdateTime = ref(new Date().toLocaleString())
-const contentType = ref('posts')
 
+// 格式化热门话题数据以适应UI
+const formattedHotTopics = computed(() => {
+  return hotTopics.value.map(topic => ({
+    id: topic.id,
+    title: topic.title,
+    content: topic.desc,
+    author: '系统话题',
+    sentiment: topic.sentiment,
+    time: topic.time
+  }))
+})
 
-
-// 模拟趋势数据
+// 趋势数据
 const trendData = ref([
   ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
   [120, 200, 150, 80, 70, 110, 130]
 ])
 
-// 模拟热门内容
-const hotContents = ref([
-  {
-    id: 1,
-    title: '如何看待最新发布的深度学习框架？',
-    content: '最新发布的深度学习框架在性能上有显著提升，特别是在大规模分布式训练方面...',
-    author: 'AI研究员',
-    sentiment: 0.8,
-    url: "https://www.whu.edu.cn/"
-  },
-  {
-    id: 2,
-    title: '机器学习在医疗领域的应用前景',
-    content: '随着医疗数据的积累，机器学习在疾病诊断和药物研发方面展现出巨大潜力...',
-    author: '医疗科技',
-    sentiment: 0.9,
-    url: "https://gitee.com/"
-  }
-])
-//跳转链接
-const openLink = (url) => {
-  if(url) window.open(url,'_blank')
-}
 // 图表引用
-const wordCloudChart = ref(null)
-const sentimentChart = ref(null)
 const trendChart = ref(null)
 
 // 初始化图表
 const initCharts = () => {
-
-  // 趋势图
   const trendLine = echarts.init(trendChart.value)
   trendLine.setOption({
     tooltip: {
@@ -215,7 +208,6 @@ const initCharts = () => {
 const changeCategory = (categoryId) => {
   activeCategory.value = categoryId
   currentCategory.value = categories.value.find(c => c.id === categoryId)
-  // 这里实际项目中应该是API请求获取新数据
   refreshCharts()
 }
 
@@ -247,14 +239,12 @@ onMounted(() => {
   initCharts()
 })
 
-// 监听窗口变化
+// 响应式调整
 window.addEventListener('resize', function() {
   if (wordCloudChart.value) echarts.getInstanceByDom(wordCloudChart.value)?.resize()
   if (sentimentChart.value) echarts.getInstanceByDom(sentimentChart.value)?.resize()
   if (trendChart.value) echarts.getInstanceByDom(trendChart.value)?.resize()
 })
-
-
 </script>
 
 <style scoped>
@@ -394,7 +384,7 @@ window.addEventListener('resize', function() {
   color: #909399;
 }
 
-.author {
+.time {
   display: flex;
   align-items: center;
   gap: 5px;

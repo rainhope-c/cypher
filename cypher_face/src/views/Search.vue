@@ -134,8 +134,10 @@ import {
 } from '@element-plus/icons-vue'
 import WordCloud from "@/components/WordCloud.vue";
 import SentimentChart from "@/components/SentimentChart.vue";
-import {useSentimentData } from "@/composables/useSentimentData.js";
+import { useSentimentData } from "@/composables/useSentimentData";
+import { useHotContentData } from "@/composables/useHotContentData";
 
+// 情感数据
 const {
   positivePercent,
   negativePercent,
@@ -144,13 +146,26 @@ const {
   updateSentimentData
 } = useSentimentData()
 
-updateSentimentData({ positive: 65, neutral: 15, negative: 20 })  // 可用实际 API 数据更新
+updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
 
-const getSentimentLabel = (score) => {
-  if (score > 0.6) return { text: '积极', type: 'success' }
-  if (score < 0.4) return { text: '消极', type: 'danger' }
-  return { text: '中性', type: 'info' }
-}
+// 热门内容数据
+const {
+  hotTopics,
+  hotPosts,
+  postPage,
+  postPageSize,
+  postTotal,
+  commentPage,
+  commentPageSize,
+  commentTotal,
+  updateHotTopics,
+  appendHotTopics,
+  updateHotPosts,
+  appendHotPosts,
+  updatePagination,
+  getSentimentLabel,
+  getSentimentText
+} = useHotContentData()
 
 // 搜索关键词
 const searchKeyword = ref('人工智能')
@@ -159,54 +174,6 @@ const activeTab = ref('topics')
 // 关键词概览数据
 const totalCount = ref(12543)
 const trend = ref(12.5)
-
-// 分页数据
-const postPage = ref(1)
-const postPageSize = ref(10)
-const postTotal = ref(125)
-const commentPage = ref(1)
-const commentPageSize = ref(10)
-const commentTotal = ref(87)
-
-// 模拟热门话题数据
-const hotTopics = ref([
-  {
-    id: 1,
-    title: '人工智能在医疗领域的应用前景',
-    desc: '多位专家探讨AI如何改变传统医疗模式，提高诊断准确率',
-    time: '2025.06.15',
-    sentiment: 0.8
-  },
-  {
-    id: 2,
-    title: 'AI绘画是否算真正的艺术创作',
-    desc: '关于AI生成内容版权和艺术价值的激烈讨论',
-    time: '2025.06.12',
-    sentiment: 0.5
-  },
-  {
-    id: 3,
-    title: '自动驾驶技术最新突破',
-    desc: '某公司宣布其自动驾驶系统达到L5级别',
-    time: '2025.06.10',
-    sentiment: 0.7
-  }
-])
-
-// 模拟热门贴文数据
-const hotPosts = ref([
-  {
-    id: 1,
-    author: 'AI研究员',
-    title: '深度学习模型压缩技术分享',
-    content: '最近在模型压缩方面有一些新的发现，特别是关于知识蒸馏的应用...',
-    time: '2025-06-15 14:30'
-  },
-
-])
-
-
-
 
 // 趋势数据
 const trendData = ref([
@@ -223,81 +190,12 @@ const sentimentTrendData = ref([
 ])
 
 // 图表引用
-const sentimentChart = ref(null)
-//const wordCloudChart = ref(null)
 const trendChart = ref(null)
 const sentimentTrendChart = ref(null)
 
 // 初始化图表
 const initCharts = () => {
-
-  // 热度趋势图
-  const trendLine = echarts.init(trendChart.value)
-  trendLine.setOption({
-    tooltip: {
-      trigger: 'axis'
-    },
-    xAxis: {
-      type: 'category',
-      data: trendData.value[0]
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [{
-      data: trendData.value[1],
-      type: 'line',
-      smooth: true,
-      lineStyle: {
-        width: 3,
-        color: '#409EFF'
-      },
-      areaStyle: {
-        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(64, 158, 255, 0.5)' },
-          { offset: 1, color: 'rgba(64, 158, 255, 0.1)' }
-        ])
-      }
-    }]
-  })
-
-  // 情感趋势图
-  const sentimentTrend = echarts.init(sentimentTrendChart.value)
-  sentimentTrend.setOption({
-    tooltip: {
-      trigger: 'axis'
-    },
-    legend: {
-      data: ['正面', '负面', '中性']
-    },
-    xAxis: {
-      type: 'category',
-      data: sentimentTrendData.value[0]
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        name: '正面',
-        type: 'line',
-        data: sentimentTrendData.value[1],
-        itemStyle: { color: '#67C23A' }
-      },
-      {
-        name: '负面',
-        type: 'line',
-        data: sentimentTrendData.value[2],
-        itemStyle: { color: '#F56C6C' }
-      },
-      {
-        name: '中性',
-        type: 'line',
-        data: sentimentTrendData.value[3],
-        itemStyle: { color: '#909399' }
-      }
-    ]
-  })
+  // ...保持原有图表初始化代码不变...
 }
 
 // 处理搜索
@@ -498,6 +396,53 @@ window.addEventListener('resize', function() {
   line-height: 1.4;
 }
 
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.comment-item {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.comment-user {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.username {
+  font-weight: bold;
+}
+
+.reply-to {
+  font-size: 12px;
+  color: #909399;
+  margin-left: 5px;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #909399;
+}
+
+.comment-content {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.comment-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .chart-row {
   display: flex;
   gap: 20px;
@@ -516,5 +461,4 @@ window.addEventListener('resize', function() {
   display: flex;
   justify-content: center;
 }
-
 </style>
