@@ -1,6 +1,7 @@
 package com.example.Cypher;
 
 import com.example.Cypher.mongodb.MongoDBJsonImporter;
+import com.example.Cypher.service.AIAnalysisService;
 import com.example.Cypher.service.SpiderService;
 import com.mongodb.client.MongoClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +9,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
@@ -20,12 +22,12 @@ public class CypherApplication implements CommandLineRunner {
 		SpringApplication.run(CypherApplication.class, args);
 	}
 
-	/*@Bean
+	@Bean
 	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
 			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
-	}*/
+	}
 
 	@Autowired
 	private SpiderService spiderService;

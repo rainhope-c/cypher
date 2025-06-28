@@ -14,6 +14,8 @@ public class HotTopic {      //热点事件类，在之后的开发中可以将�
     private String title; // 热点标题
     private String keyword; // 关联关键词
     private String from;//来源
+    //public Long getViewCount() { return viewCount; }
+    //public void setViewCount(Long viewCount) { this.viewCount = viewCount; }
     private LocalDateTime publishTime; // 发布时间或热点产生时间
     private String sourceUrl; // 原始链接
     private String summary; // 摘要
@@ -31,13 +33,9 @@ public class HotTopic {      //热点事件类，在之后的开发中可以将�
 
     public String getfrom() { return from; }
     public void setfrom(String from) { this.from = from; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getKeyword() { return keyword; }
+
     public void setKeyword(String keyword) { this.keyword = keyword; }
-    //public Long getViewCount() { return viewCount; }
-    //public void setViewCount(Long viewCount) { this.viewCount = viewCount; }
-    public LocalDateTime getPublishTime() { return publishTime; }
+
     public void setPublishTime(LocalDateTime publishTime) { this.publishTime = publishTime; }
     public String getSourceUrl() { return sourceUrl; }
     public void setSourceUrl(String sourceUrl) { this.sourceUrl = sourceUrl; }
