@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import RefreshButton from "@/components/RefreshButton.vue";
 
 const router = useRouter()
 const route = useRoute()
@@ -23,6 +24,7 @@ const navigateTo = (path) => {
 <template>
   <div class="nav-container">
     <div class="nav-items">
+
       <div class="nav-spacer"></div>
       <div
           v-for="(item, index) in navItems"
@@ -33,6 +35,8 @@ const navigateTo = (path) => {
       >
         {{ item.name }}
       </div>
+      <div class="nav-spacer-big"></div>
+      <RefreshButton/>
     </div>
   </div>
 </template>
@@ -46,10 +50,15 @@ const navigateTo = (path) => {
 
 .nav-items {
   display: flex;
-  gap: 40px;
+  align-items: center;
 }
+
+
 .nav-spacer{
   width: 88px;
+}
+.nav-spacer-big{
+  width: 700px;
 }
 
 .nav-item {

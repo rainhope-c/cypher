@@ -7,7 +7,7 @@ import TimeNotification from "@/components/TimeNotification.vue";
   <div class="app">
     <TimeNotification/>
     <NavBar />
-   <RouterView></RouterView>
+    <RouterView></RouterView>
   </div>
 </template>
 
