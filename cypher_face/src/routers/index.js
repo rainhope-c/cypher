@@ -5,9 +5,11 @@ import Search from "@/views/Search.vue"
 import TimeLine from "@/views/TimeLine.vue";
 import HeadLine from "@/views/HeadLine.vue";
 import Analysis from "@/views/Analysis.vue";
+import Admin from "@/views/Admin.vue";
 
 //2.定义路由
 const routes = [
+    {path:'/admin',component: Admin},
     {path: '/',component:Home },
     {path: '/search', component:Search },
     {path:'/timeline',component: TimeLine},
