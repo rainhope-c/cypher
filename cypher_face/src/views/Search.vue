@@ -236,13 +236,6 @@ const formatNumber = (num) => {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 }
 
-// 获取情绪文本
-const getSentimentText = (score) => {
-  if (score > 0.6) return '积极'
-  if (score < 0.4) return '消极'
-  return '中性'
-}
-
 // 初始化
 onMounted(() => {
   initCharts()

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import news1 from '@/assets/images/news1.png'
+import news3 from '@/assets/images/news3.png'
 interface NewsItem {
   title: string
   content: string
@@ -12,27 +12,27 @@ const newsItems = ref<NewsItem[]>([
   {
     title: "科学家发现新型环保材料",
     content: "研究人员近日宣布发现一种可完全降解的新型环保材料，有望替代传统塑料。",
-    image: news1
+    image: news3
   },
   {
     title: "全球科技峰会即将召开",
     content: "2023全球科技峰会将于下月在旧金山举行，预计将有来自50个国家的代表参加。",
-    image: news1
+    image: news3
   },
   {
     title: "新能源汽车销量创新高",
     content: "最新统计数据显示，第三季度新能源汽车销量同比增长65%，创历史新高。",
-    image: news1
+    image: news3
   },
   {
     title: "人工智能助力医疗诊断",
     content: "最新研究表明，AI系统在某些疾病的早期诊断准确率已超过人类专家。",
-    image: news1
+    image: news3
   },
   {
     title: "太空旅游商业化迈出重要一步",
     content: "私营航天公司成功完成首次商业载人太空飞行，标志着太空旅游时代正式开启。",
-    image: news1
+    image: news3
   }
 ])
 

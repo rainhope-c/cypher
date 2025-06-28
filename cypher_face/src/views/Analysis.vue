@@ -127,12 +127,6 @@ const {
 // 更新情绪数据（此为模拟值 - 应在 API 返回数据后调用）
 updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
 
-// 热门内容标签情绪处理
-const getSentimentLabel = (score) => {
-  if (score > 0.6) return { text: '积极', type: 'success' }
-  if (score < 0.4) return { text: '消极', type: 'danger' }
-  return { text: '中性', type: 'info' }
-}
 // 模拟数据
 const categories = ref([
   { id: 'life', name: '民生', count: 1876 },
