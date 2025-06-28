@@ -15,6 +15,9 @@ const startCrawler = async () => {
     // 使用 POST 或 GET 都可以，依你后端实际开发为准
     await axios.post('http://localhost:8080/api/start-crawler')
     successMessage.value = '数据库更新任务已启动'
+
+    window.location.reload()
+
   } catch (error) {
     errorMessage.value = '启动失败: ' + (error.response?.data?.message || error.message)
   } finally {
