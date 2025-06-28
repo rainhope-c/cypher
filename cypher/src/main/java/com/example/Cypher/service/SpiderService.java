@@ -4,6 +4,7 @@ import com.example.Cypher.spider.sina;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -13,13 +14,14 @@ import java.time.format.DateTimeFormatter;
 
 @Service
 @RestController
-@RequestMapping("/api/spider")
+@CrossOrigin(origins = "*")
+@RequestMapping("/api")
 public class SpiderService {
     @Autowired
     private sina sina;
 
-    @PostMapping("/run")
-    public boolean start_Spider() {
+    @PostMapping("/start_Spider")
+    public boolean Spider() {
         try {
             // 构建昨天和今天的时间区间
             LocalDate today = LocalDate.now();
