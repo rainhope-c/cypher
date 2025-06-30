@@ -67,30 +67,40 @@
       </div>
 
       <!-- 热门内容 -->
-
       <el-card class="analysis-card">
         <template #header>
           <div class="card-header">
-            <h3>热门内容</h3>
+            <h3>{{ currentCategory?.name }}热门内容</h3>
+            <span class="total-count">共 {{ filteredTopics.length }} 条</span>
           </div>
         </template>
 
         <div class="hot-content-list">
-          <div v-for="item in formattedHotTopics" :key="item.id" class="content-item">
+          <div
+              v-for="item in filteredTopics"
+              :key="item.id"
+              class="content-item"
+          >
             <div class="content-main">
-              <h4>{{ item.title }}</h4>
+              <div class="title-line">
+                <h4>{{ item.title }}</h4>
+                <el-tag
+                    size="small"
+                    effect="plain"
+                    :type="getCategoryTagType(item.category)"
+                >
+                  {{ item.category }}
+                </el-tag>
+              </div>
               <p>{{ item.content }}</p>
               <div class="content-footer">
-                <span class="time">
-                  {{ item.time }}
-                </span>
-                <span class="stats">
-<el-tag
-    :type="getSentimentLabel(item.sentiment).type"
-    size="small">
-                    {{ getSentimentText(item.sentiment) }}
-                  </el-tag>
-                </span>
+                <span class="time">{{ item.time }}</span>
+                <el-tag
+                    :type="getSentimentLabel(item.sentiment).type"
+                    size="small"
+                >
+                  {{ getSentimentText(item.sentiment) }}
+                </el-tag>
               </div>
             </div>
           </div>
@@ -114,47 +124,77 @@ const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
 // 使用 composable 函数
-const {
-  sentimentChartData,
-  updateSentimentData,
+const { sentimentChartData, updateSentimentData } = useSentimentData()
+const { hotTopics, getSentimentText, getSentimentLabel } = useHotContentData()
 
-} = useSentimentData()
-
-const {
-  hotTopics,
-  getSentimentText,
-  getSentimentLabel
-} = useHotContentData()
-
-// 更新情绪数据（此为模拟值 - 应在 API 返回数据后调用）
+// 初始化情感数据
 updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
 
-// 模拟数据
+// 分类数据（包含分类映射关系）
 const categories = ref([
-  { id: 'life', name: '民生', count: 1876 },
-  { id: 'policy', name: '时政', count: 1543 },
-  { id: 'finance', name: '财经', count: 1324 },
-  { id: 'tech', name: '科技', count: 9527 },
-  { id: 'ent', name: '文娱', count: 987 },
-  { id: 'disaster', name: '灾害', count: 654 },
-  { id: 'env', name: '环保', count: 543 },
-  { id: 'military', name: '军事', count: 432 }
+  { id: 'all', name: '全部', count: 0, type: 'all' },
+  { id: 'life', name: '民生', count: 0, type: '民生' },
+  { id: 'policy', name: '时政', count: 0, type: '时政' },
+  { id: 'finance', name: '财经', count: 0, type: '财经' },
+  { id: 'tech', name: '科技', count: 0, type: '科技' },
+  { id: 'ent', name: '文娱', count: 0, type: '文娱' },
+  { id: 'disaster', name: '灾害', count: 0, type: '灾害' },
+  { id: 'env', name: '环保', count: 0, type: '环保' },
+  { id: 'military', name: '军事', count: 0, type: '军事' }
 ])
 
-const activeCategory = ref('tech')
+const activeCategory = ref('all')
 const currentCategory = ref(null)
 
-// 格式化热门话题数据以适应UI
+// 分类标签颜色映射
+const getCategoryTagType = (category) => {
+  const typeMap = {
+    '民生': 'success',
+    '时政': 'warning',
+    '财经': '',
+    '科技': 'info',
+    '文娱': '',
+    '灾害': 'danger',
+    '环保': 'success',
+    '军事': 'danger'
+  }
+  return typeMap[category] || ''
+}
+
+// 格式化热门话题数据
 const formattedHotTopics = computed(() => {
   return hotTopics.value.map(topic => ({
     id: topic.id,
     title: topic.title,
     content: topic.desc,
-    author: '系统话题',
+    author: topic.author || '系统话题',
     sentiment: topic.sentiment,
-    time: topic.time
+    time: topic.time,
+    category: topic.categoryType || '未分类' // 确保有分类字段
   }))
 })
+
+// 筛选后的主题数据
+const filteredTopics = computed(() => {
+  if (activeCategory.value === 'all') {
+    return formattedHotTopics.value
+  }
+  const currentType = categories.value.find(c => c.id === activeCategory.value)?.type
+  return formattedHotTopics.value.filter(item => item.category === currentType)
+})
+
+// 初始化分类计数
+const initCategoryCounts = () => {
+  categories.value.forEach(cat => {
+    if (cat.id === 'all') {
+      cat.count = hotTopics.value.length
+    } else {
+      cat.count = hotTopics.value.filter(
+          item => item.categoryType === cat.type
+      ).length
+    }
+  })
+}
 
 // 趋势数据
 const trendData = ref([
@@ -224,14 +264,13 @@ const getTagType = (count) => {
 
 // 初始化
 onMounted(() => {
+  initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
 })
 
 // 响应式调整
 window.addEventListener('resize', function() {
-  if (wordCloudChart.value) echarts.getInstanceByDom(wordCloudChart.value)?.resize()
-  if (sentimentChart.value) echarts.getInstanceByDom(sentimentChart.value)?.resize()
   if (trendChart.value) echarts.getInstanceByDom(trendChart.value)?.resize()
 })
 </script>
@@ -322,6 +361,11 @@ window.addEventListener('resize', function() {
   margin: 0;
 }
 
+.total-count {
+  font-size: 14px;
+  color: #909399;
+}
+
 .chart-container {
   width: 100%;
 }
@@ -365,6 +409,13 @@ window.addEventListener('resize', function() {
   line-height: 1.5;
 }
 
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
 .content-footer {
   display: flex;
   justify-content: space-between;
@@ -379,10 +430,21 @@ window.addEventListener('resize', function() {
   gap: 5px;
 }
 
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+@media (max-width: 768px) {
+  .topic-analysis-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .category-nav {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e6e6e6;
+  }
+
+  .row {
+    flex-direction: column;
+  }
 }
 
 </style>

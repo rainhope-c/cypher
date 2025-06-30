@@ -11,6 +11,7 @@ export function useHotContentData() {
             title: '人工智能在医疗领域的应用前景',
             desc: '多位专家探讨AI如何改变传统医疗模式，提高诊断准确率',
             time: '2025.06.15',
+            categoryType: "科技",
             sentiment: 0.8
         },
         {
@@ -18,6 +19,7 @@ export function useHotContentData() {
             title: 'AI绘画是否算真正的艺术创作',
             desc: '关于AI生成内容版权和艺术价值的激烈讨论',
             time: '2025.06.12',
+            categoryType: "科技",
             sentiment: 0.5
         },
         {
@@ -25,6 +27,7 @@ export function useHotContentData() {
             title: '自动驾驶技术最新突破',
             desc: '某公司宣布其自动驾驶系统达到L5级别',
             time: '2025.06.10',
+            categoryType: "科技",
             sentiment: 0.7
         },
         {
@@ -32,6 +35,7 @@ export function useHotContentData() {
             title: '量子计算研究新进展',
             desc: '我国科学家在量子纠错领域取得重大突破',
             time: '2025.06.08',
+            categoryType: "科技",
             sentiment: 0.9
         },
         {
@@ -39,6 +43,7 @@ export function useHotContentData() {
             title: '元宇宙技术发展现状',
             desc: '分析当前元宇宙技术面临的挑战和机遇',
             time: '2025.06.05',
+            categoryType: "科技",
             sentiment: 0.6
         }
     ])
