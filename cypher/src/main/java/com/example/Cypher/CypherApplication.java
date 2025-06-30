@@ -22,12 +22,12 @@ public class CypherApplication implements CommandLineRunner {
 		SpringApplication.run(CypherApplication.class, args);
 	}
 
-	/*@Bean
+	@Bean
 	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
 			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
-	}*/
+	}
 
 	@Autowired
 	private SpiderService spiderService;
