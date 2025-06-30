@@ -2,6 +2,7 @@ package com.example.Cypher.service;
 
 import com.example.Cypher.spider.sina;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -21,7 +22,7 @@ public class SpiderService {
     private sina sina;
 
     @PostMapping("/start_Spider")
-    public boolean Spider() {
+    public ResponseEntity<Boolean> Spider() {
         try {
             // 构建昨天和今天的时间区间
             LocalDate today = LocalDate.now();
@@ -32,12 +33,11 @@ public class SpiderService {
             String endDate = today.format(formatter);
 
             // 调用爬虫服务
-            sina.Spider_Sina(startDate, endDate);
-
-            return true;
+            com.example.Cypher.spider.sina.Spider_Sina(startDate, endDate);
+            return ResponseEntity.ok(true);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代
-            return false;
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
         }
     }
 }

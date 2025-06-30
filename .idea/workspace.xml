@@ -6,9 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/ai.json" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/ai.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai.json" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/out/ai.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/sina.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/sina.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,31 +43,31 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;找到数据库连接形参&quot;,
-    &quot;Notification.DoNotAsk-DatabaseConfigFileWatcher.found&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;Spring Boot.CypherApplication (1).executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.CypherApplication.executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;cyx&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/Projects/project/Cypher/cypher/src/main/resources&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
-    &quot;应用程序.CypherApplication.executor&quot;: &quot;Run&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found": "找到数据库连接形参",
+    "Notification.DoNotAsk-DatabaseConfigFileWatcher.found": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.CypherApplication (1).executor": "Run",
+    "Spring Boot.CypherApplication.executor": "Run",
+    "git-widget-placeholder": "cyx",
+    "last_opened_file_path": "E:/Projects/project/Cypher/cypher/src/main/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true",
+    "应用程序.CypherApplication.executor": "Run"
   }
-}</component>
+}]]></component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
@@ -128,7 +127,7 @@
       <workItem from="1751072360873" duration="15744000" />
       <workItem from="1751100524706" duration="2009000" />
       <workItem from="1751185495713" duration="1212000" />
-      <workItem from="1751245426710" duration="5006000" />
+      <workItem from="1751245426710" duration="11594000" />
     </task>
     <servers />
   </component>
