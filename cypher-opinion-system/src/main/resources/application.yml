@@ -1,0 +1,5 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://admin:123456@8.148.74.44:27017/admin?authSource=admin
+      database: cypher_db

@@ -1,10 +1,10 @@
-import { createApp } from 'vue';
-import App from './App.vue';
-import axios from 'axios';
+import 'modern-css-reset/dist/reset.min.css'
+import { createApp } from 'vue'
+import App from './App.vue'
+import NewsManager from './views/NewsManager.vue'
+import router from '@/router/index.js'
 
-const app = createApp(App);
-
-// 设置axios基地址
-axios.defaults.baseURL = 'http://localhost:8080';
-
-app.mount('#app');
+const app = createApp(App)
+app.component('NewsManager', NewsManager)
+app.use(router)
+app.mount('#app')
