@@ -13,7 +13,6 @@ export function useHotSearchData(initialData = [
         trend: 'up'
     },
 
-    // ...其他数据
 ]) {
 
 
