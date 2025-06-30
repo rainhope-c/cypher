@@ -5,10 +5,7 @@ import NavBar from "@/components/NavBar.vue";
 import TimeNotification from "@/components/TimeNotification.vue";
 //更新定时器
 import {onMounted} from "vue";
-import {useStore} from "vuex";
-import axios from "axios";
-
-const store = useStore()
+import { runDatabaseUpdate } from '@/utils/updateData'
 
 const startDailyUpdateChecker = () => {
   setInterval(async () => {
@@ -18,12 +15,12 @@ const startDailyUpdateChecker = () => {
 
     // 每天 2:00 - 2:01 容错范围
     if (hour === 2 && minute <= 1) {
-      try {
-        await axios.post('http://localhost:8080/api/start_Spider')
-        store.dispatch('updateLastUpdateTime')
-        console.log('✅ 定时任务启动成功')
-      } catch (err) {
-        console.error('❌ 定时任务失败', err)
+      console.log('⏰ 检测到 2:00，自动更新任务开始...')
+      const success = await runDatabaseUpdate()
+      if (success) {
+        console.log('✅ 自动更新成功')
+      } else {
+        console.error('❌ 自动执行失败')
       }
     }
   }, 60 * 1000) // 每分钟检查一次

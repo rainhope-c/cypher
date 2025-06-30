@@ -60,6 +60,7 @@
       <change afterPath="$PROJECT_DIR$/db_part/frontend/src/main.js" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/db_part/frontend/vite.config.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/chinaNews.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/sina.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/sina.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/xueXI.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/xueXI.java" afterDir="false" />
@@ -85,6 +86,12 @@
       <change beforePath="$PROJECT_DIR$/db_part/src/main/java/mongod_part/MongoDBExample.java" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/MongoDBExample.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db_part/src/main/java/mongod_part/MongoDBJsonImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/MongoDBJsonImporter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/db_part/src/main/resources/sina20250501.json" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/resources/sina20250501.json" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/cnNews20250630.json" beforeDir="false" afterPath="$PROJECT_DIR$/cnNews20250630.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" afterDir="false" />
+>>>>>>> cyx
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,7 +140,11 @@
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.CypherApplication (1).executor": "Run",
     "Spring Boot.CypherApplication.executor": "Run",
+<<<<<<< HEAD
     "git-widget-placeholder": "正在合并 master",
+=======
+    "git-widget-placeholder": "cyx",
+>>>>>>> cyx
     "last_opened_file_path": "E:/Projects/project/Cypher/cypher/src/main/resources",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -204,12 +215,27 @@
       <workItem from="1751072360873" duration="15744000" />
       <workItem from="1751100524706" duration="2009000" />
       <workItem from="1751185495713" duration="1212000" />
+<<<<<<< HEAD
       <workItem from="1751245426710" duration="5466000" />
+=======
+      <workItem from="1751245426710" duration="17483000" />
+>>>>>>> cyx
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

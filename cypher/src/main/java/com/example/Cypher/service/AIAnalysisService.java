@@ -141,7 +141,7 @@ public class AIAnalysisService {
           "url": "链接",
           "time": "时间",
           "from": "来源",
-          "summary": "摘要内容"
+          "summary": "摘要内容" //此处可能会因为爬虫问题导致摘要内容不全，请根据标题内容和已知摘要内容生成一份符合内容的摘要
           "keywords": ["关键词1", "关键词2"],
           "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
           "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
@@ -152,7 +152,7 @@ public class AIAnalysisService {
           "url": "链接",
           "time": "时间",
           "from": "来源",
-          "summary": "摘要内容"
+          "summary": "摘要内容" //此处可能会因为爬虫问题导致摘要内容不全，请根据标题内容和已知摘要内容生成一份符合内容的摘要
           "keywords": ["关键词1", "关键词2"],
           "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
           "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
@@ -235,7 +235,8 @@ public class AIAnalysisService {
 
     public void testStructuredAnalysis() {
         String jsonContent = null;
-        String resourceName = "sina20250626.json";
+
+        String resourceName = "cnNews20250630.json";
 
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
