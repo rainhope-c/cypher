@@ -19,7 +19,7 @@ import java.util.List;
 public class people {
     public static News getDetails(String link,String html) {
         News thisNews;
-
+        System.out.println("inside getDetails");
         String dateOfNews = "";
         String sourceOfNews = "";
         String titleOfNews = "";
@@ -36,13 +36,15 @@ public class people {
         Element timeToDeal=article.getElementsByClass("col-1-1").first();
         dateOfNews=timeToDeal.text();
         Element source=timeToDeal.getElementsByTag("a").first();
-        sourceOfNews=source.text();
+        if (source != null) {
+            sourceOfNews=source.text();
+        }
         Element content=article.getElementsByClass("rm_txt_con cf").first();
         String con="";
         if (content != null) {
             con=content.text();
         }
-        if(con.isEmpty()) {
+        if(!con.isEmpty()) {
             return new News(titleOfNews, sourceOfNews, dateOfNews, content.text(), link);
         }
         return null;
@@ -105,5 +107,6 @@ public class people {
         }catch (Exception e) {
             e.printStackTrace();
         }
+
     }
 }
