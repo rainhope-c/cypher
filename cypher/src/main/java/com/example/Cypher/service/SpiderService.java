@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import static com.example.Cypher.spider.chinaNews.getDayNews;
+
 @Service
 @RestController
 @CrossOrigin(origins = "*")
@@ -33,7 +35,8 @@ public class SpiderService {
             String endDate = today.format(formatter);
 
             // 调用爬虫服务
-            com.example.Cypher.spider.sina.Spider_Sina(startDate, endDate);
+            getDayNews(startDate, endDate);
+            //com.example.Cypher.spider.sina.Spider_Sina(startDate, endDate);
             return ResponseEntity.ok(true);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代
