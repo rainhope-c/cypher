@@ -2,7 +2,7 @@
   <div class="hot-search-container">
     <!-- 热搜标题区 -->
     <div class="hot-search-header">
-      <h2>学习强国头条</h2>
+      <h2>今日头条</h2>
       <div class="header-actions">
         <span class="update-time" >最后更新时间: {{lastUpdateTime}}</span> <!-- 大括号里填写时间-->
       </div>
@@ -58,25 +58,25 @@ const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 const {
   hotList,
   currentTime,
+    fetchNews,
   updateHotList,
   appendHotList,
+  initHotList,
   updateTime,
   getRankClass,
   getTrendClass
 } = useHotSearchData()
 
 const viewDetail = (item) => {
-  console.log('查看热搜详情:', item)
-  // 实际项目中这里应该是路由跳转
-  // router.push(`/hot/${item.id}`)
+  window.open(item.url)
 }
-
 
 const loadMore = () => {
   window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
 }
 
 onMounted(() => {
+  fetchNews()
 })
 </script>
 

@@ -20,10 +20,13 @@
         <jackson.version>2.16.1</jackson.version>
         <elasticsearch.version>8.13.4</elasticsearch.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- ✅ 明确声明启动类 -->
+        <start-class>com.example.mongodemo.MongodemoApplication</start-class>
     </properties>
 
     <dependencies>
-        <!-- Spring Boot Starters -->
+        <!-- Spring Boot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -49,7 +52,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Testing -->
+        <!-- 测试 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -62,10 +65,13 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <!-- ✅ 修正主类配置 -->
                 <configuration>
-                    <mainClass>mongod_part.Application</mainClass>
+                    <mainClass>com.example.mongodemo.MongodemoApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
 </project>

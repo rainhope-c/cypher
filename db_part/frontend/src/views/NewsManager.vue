@@ -77,39 +77,6 @@ export default {
         .then(data => console.log('获取数据成功:', data))
         .catch(err => console.error('完整错误详情:', err));
 
-    const remove = async (id) => {
-      try {
-        await NewsService.deleteNews(id);
-        await fetchData(); // 删除后刷新数据
-      } catch (err) {
-        error.value = '删除新闻失败';
-        console.error(err);
-      }
-    };
-
-    const addDummy = async () => {
-      const dummyData = {
-        date: new Date().toISOString().split('T')[0],
-        title: '测试新闻标题（至少5个字符）',
-        source: '测试来源',
-        content: '这是一条测试新闻内容',
-        url: 'https://example.com/test-news'
-      };
-
-      try {
-        await NewsService.createNews(dummyData);
-        await fetchData(); // 添加后刷新数据
-      } catch (err) {
-        error.value = '添加测试新闻失败';
-        console.error(err);
-      }
-    };
-
-    const edit = (article) => {
-      alert(`暂未实现编辑功能：${article.title}`);
-    };
-
-    // 初始化加载数据
     fetchData();
 
     return { articles, loading, error, fetchData, remove, addDummy, edit };

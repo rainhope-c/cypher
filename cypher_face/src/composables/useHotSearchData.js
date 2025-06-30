@@ -1,37 +1,54 @@
 import { ref } from 'vue'
+import NewsService from "@/api/news.js";
 
 /**
  * 提供统一的热搜列表数据和管理方法
  */
 export function useHotSearchData(initialData = [
     {
-        id: 1,
-        title: 'Vue 3.4 正式发布，性能提升显著',
-        desc: 'Vue 3.4 "🏀 Slam Dunk" 版本带来了多项性能改进和新特性',
-        tag: '科技',
-        tagType: '',
-        trend: 'up'
+        desc: '中国新能源企业赴海外建厂，给当地带去就业机会，互利共赢提升供应链韧性。',
+        from:"中国新闻网",
+        keywords:["新能源","海外建厂","供应链"],
+        sentiment:'正面',
+        tag: '财经',
+        time:"2025年06月29日13:03",
+        title: '（活力中国调研行）中国新能源企业加速海外建厂 互利共赢提升供应链韧性',
+        url:'https://www.chinanews.com.cn/cj/2025/06-29/10439919.shtml',
     },
 
 ]) {
 
-
-
-
     const hotList = ref(initialData)
+    const loading = ref(false)
+
+
+    async function fetchNews() {
+        loading.value = true;
+        try {
+            const data = await NewsService.getAllNews();
+            console.log('获取数据成功:', data);
+            console.log('',hotList.value);
+            hotList.value=data;
+            console.log('hotList:',hotList.value);
+            console.log('data',data);
+        } catch (err) {
+            console.error('完整错误详情:', err);
+        }finally {
+            loading.value=false;
+        }
+    }
+
 
     // 当前时间
+
     const currentTime = ref('')
 
 
     /**
      * 初始化热搜数据
      */
-    const initHotList = (data) => {
-        hotList.value = data.map(item => ({
-            ...item,
-            // 可以在这里添加默认值或数据转换
-        }))
+    const initHotList = () => {
+
     }
 
     /**
@@ -81,6 +98,7 @@ export function useHotSearchData(initialData = [
     return {
         hotList,
         currentTime,
+        fetchNews,
         initHotList,
         updateHotList,
         appendHotList,

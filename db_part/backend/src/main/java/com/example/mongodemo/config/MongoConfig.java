@@ -23,56 +23,6 @@ public class MongoConfig {
         return client;
     }
 
-//    private void initNewsCollection(MongoClient client) {
-//        MongoDatabase db = client.getDatabase("cypher_db");
-//
-//        // 调试信息：打印所有集合
-//        List<String> collections = db.listCollectionNames().into(new ArrayList<>());
-//        System.out.println("当前数据库所有集合: " + collections);
-//        System.out.println("news集合是否存在: " + collections.contains("news"));
-//
-//        // 仅当集合不存在时创建
-//        if (!collections.contains("news")) {
-//            System.out.println("正在创建news集合...");
-//
-//            // 定义更宽松的JSON Schema验证规则
-//            Document validationRules = new Document("$jsonSchema", new Document()
-//                    .append("bsonType", "object")
-//                    .append("required", List.of("title")) // 只强制要求标题字段
-//                    .append("properties", new Document()
-//                            .append("date", new Document()
-//                                    .append("bsonType", "string")
-//                                    .append("description", "日期字符串"))
-//                            .append("source", new Document()
-//                                    .append("bsonType", "string")
-//                                    .append("description", "新闻来源"))
-//                            .append("title", new Document()
-//                                    .append("bsonType", "string")
-//                                    .append("minLength", 3) // 降低最小长度限制
-//                                    .append("description", "新闻标题"))
-//                            .append("content", new Document()
-//                                    .append("bsonType", "string")
-//                                    .append("description", "新闻内容"))
-//                            .append("url", new Document()
-//                                    .append("bsonType", "string")
-//                                    .append("pattern", "^https?://.*") // 简化的URL验证
-//                                    .append("description", "新闻链接"))
-//                    ));
-//
-//            db.createCollection("news",
-//                    new CreateCollectionOptions().validationOptions(
-//                            new ValidationOptions()
-//                                    .validator(validationRules)
-//                                    .validationLevel(ValidationLevel.MODERATE) // 改为MODERATE级别
-//                    )
-//            );
-//            System.out.println("news集合创建完成");
-//        }
-//
-//        // 打印集合统计信息
-//        Document stats = db.runCommand(new Document("collStats", "news"));
-//        System.out.println("news集合状态:\n" + stats.toJson());
-//    }
 private void initNewsCollection(MongoClient client) {
     MongoDatabase db = client.getDatabase("cypher_db");
 

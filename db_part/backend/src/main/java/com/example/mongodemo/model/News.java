@@ -1,60 +1,83 @@
 package com.example.mongodemo.model;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
 @Document(collection = "articles")
+@NoArgsConstructor
+@AllArgsConstructor
+
+// ✅ 指定字段的序列化顺序
+@JsonPropertyOrder({
+        "_id",
+        "title",
+        "url",
+        "time",
+        "from",
+        "summary",
+        "keywords",
+        "sentiment",
+        "tag",
+        "trend"
+})
 public class News {
 
     @Id
     private ObjectId id;
 
-    @Field("date")
-    private String date;  // 日期字符串（可为空）
-
-    @Field("source")
-    private String source; // 新闻来源（可为空）
-
     @Field("title")
-    private String title;  // 标题（可为空）
-
-    @Field("content")
-    private String content; // 内容（可为空）
+    private String title;
 
     @Field("url")
-    private String url;    // URL（可为空）
+    private String url;
 
-    @Field("createdAt")
-    private Date createdAt = new Date(); // 自动填充创建时间
+    @Field("time")
+    private String time;
 
-    // 全参数构造器
-    public News(String id, String date, String source,
-                String title, String content, String url) {
-        this.id = isValidObjectId(id) ? new ObjectId(id) : new ObjectId(); // 自动生成新ID
-        this.date = date;
-        this.source = source;
+    @Field("from")
+    private String from;
+
+    @Field("summary")
+    private String summary;
+
+    @Field("keywords")
+    private List<String> keywords;
+
+    @Field("sentiment")
+    private String sentiment;
+
+    @Field("tag")
+    private String tag;
+
+    @Field("trend")
+    private String trend;
+
+
+    public News(String id, String title, String url, String time, String from,
+                String summary, List<String> keywords, String sentiment, String tag, String trend) {
+        this.id = isValidObjectId(id) ? new ObjectId(id) : new ObjectId();
         this.title = title;
-        this.content = content;
         this.url = url;
+        this.time = time;
+        this.from = from;
+        this.summary = summary;
+        this.keywords = keywords;
+        this.sentiment = sentiment;
+        this.tag = tag;
+        this.trend = trend;
     }
+
     private boolean isValidObjectId(String id) {
         return id != null && ObjectId.isValid(id);
-    }
-
-    // 无参构造器
-    public News() {}
-
-    // 便捷构建方法（可选）
-    public static News of(String title, String url) {
-        News news = new News();
-        news.setTitle(title);
-        news.setUrl(url);
-        return news;
     }
 }
