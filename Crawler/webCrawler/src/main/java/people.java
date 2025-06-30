@@ -3,6 +3,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -17,7 +18,7 @@ import java.util.Date;
 import java.util.List;
 
 public class people {
-    public static News getDetails(String link,String html) {
+    private static News getDetails(String link,String html) {
         News thisNews;
         System.out.println("inside getDetails");
         String dateOfNews = "";
@@ -31,7 +32,6 @@ public class people {
         if(article==null) {return null;}
         Element h1=article.getElementsByTag("h1").first();
         titleOfNews=h1.text();
-        System.out.println(link);
         System.out.println(titleOfNews);
         Element timeToDeal=article.getElementsByClass("col-1-1").first();
         dateOfNews=timeToDeal.text();
@@ -49,7 +49,7 @@ public class people {
         }
         return null;
     }
-    public static List<News> getPeople(){
+    private static List<News> getPeople(){
         List<News> peopleNews=new ArrayList<>();
         String url="http://www.people.com.cn/";
         WebDriver driver = null;
@@ -88,6 +88,31 @@ public class people {
             String html1=driver.getPageSource();
             peopleNews.add(getDetails(link,html1));
         }
+        //首页板块获取新闻
+        for(int i=1;i<=5;i++)
+        {
+            Element banKuai=doc.getElementById("lm"+Integer.toString(i));
+            for(Element a:banKuai.getElementsByTag("a")) {
+                String link=a.absUrl("href");
+                System.out.println(link);
+                if(link.isEmpty()){
+                    break;
+                }
+                driver.get(link);
+                try{
+                    JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+                    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+                    wait.until(driver1 -> jsExecutor.executeScript("return document.readyState").equals("complete"));
+                }catch(Exception e){
+                    e.printStackTrace();
+                }
+                String html2=driver.getPageSource();
+                peopleNews.add(getDetails(link,html2));
+            }
+        }
+
+        //
 
 
         driver.quit();
