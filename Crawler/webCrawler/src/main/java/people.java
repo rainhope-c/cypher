@@ -19,7 +19,6 @@ import java.util.List;
 
 public class people {
     private static News getDetails(String link,String html) {
-        News thisNews;
         System.out.println("inside getDetails");
         String dateOfNews = "";
         String sourceOfNews = "";
