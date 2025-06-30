@@ -1,26 +1,42 @@
 package com.example.Cypher.service;
 
 import com.example.Cypher.spider.sina;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 @Service
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/api")
 public class SpiderService {
+    @Autowired
+    private sina sina;
 
-    LocalDate today = LocalDate.now();
-    LocalDate yesterday = today.minusDays(1);
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    String endDate = today.format(formatter);
-    String startDate = yesterday.format(formatter);
-
-    public boolean runSpider() {
+    @PostMapping("/start_Spider")
+    public boolean Spider() {
         try {
+            // 构建昨天和今天的时间区间
+            LocalDate today = LocalDate.now();
+            LocalDate yesterday = today.minusDays(1);
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+            String startDate = yesterday.format(formatter);
+            String endDate = today.format(formatter);
+
+            // 调用爬虫服务
             sina.Spider_Sina(startDate, endDate);
+
             return true;
         } catch (Exception e) {
-            e.printStackTrace(); // 生产环境中建议用日志框架
+            e.printStackTrace(); // 建议用 Logger 替代
             return false;
         }
     }

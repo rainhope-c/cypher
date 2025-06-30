@@ -17,8 +17,9 @@
             round
             @click="changeCategory(category.id)"
             class="category-btn">
-          {{ category.name }}
-          <el-tag size="small" :type="getTagType(category.count)">
+          <span>{{ category.name }}</span>
+
+          <el-tag size="small" :type="getTagType(category.count)" class="tag">
             {{ category.count }}
           </el-tag>
         </el-button>
@@ -76,7 +77,7 @@
         </template>
 
         <div class="hot-content-list">
-          <div v-for="item in hotContents" :key="item.id" class="content-item">
+          <div v-for="item in hotContents" :key="item.id" class="content-item" @click="openLink(item.url)">
             <div class="content-main">
               <h4>{{ item.title }}</h4>
               <p>{{ item.content }}</p>
@@ -126,7 +127,7 @@ const categories = ref([
   { id: 'life', name: '民生', count: 1876 },
   { id: 'policy', name: '时政', count: 1543 },
   { id: 'finance', name: '财经', count: 1324 },
-  { id: 'tech', name: '科技', count: 1156 },
+  { id: 'tech', name: '科技', count: 9527 },
   { id: 'ent', name: '文娱', count: 987 },
   { id: 'disaster', name: '灾害', count: 654 },
   { id: 'env', name: '环保', count: 543 },
@@ -153,17 +154,22 @@ const hotContents = ref([
     title: '如何看待最新发布的深度学习框架？',
     content: '最新发布的深度学习框架在性能上有显著提升，特别是在大规模分布式训练方面...',
     author: 'AI研究员',
-    sentiment: 0.8
+    sentiment: 0.8,
+    url: "https://www.whu.edu.cn/"
   },
   {
     id: 2,
     title: '机器学习在医疗领域的应用前景',
     content: '随着医疗数据的积累，机器学习在疾病诊断和药物研发方面展现出巨大潜力...',
     author: '医疗科技',
-    sentiment: 0.9
+    sentiment: 0.9,
+    url: "https://gitee.com/"
   }
 ])
-
+//跳转链接
+const openLink = (url) => {
+  if(url) window.open(url,'_blank')
+}
 // 图表引用
 const wordCloudChart = ref(null)
 const sentimentChart = ref(null)
@@ -291,9 +297,13 @@ window.addEventListener('resize', function() {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 10px 15px;
+  padding: 20px 15px;
   text-align: left;
   margin :0;
+}
+
+.tag{
+  margin-left: 10px;
 }
 
 .analysis-content {
@@ -353,6 +363,7 @@ window.addEventListener('resize', function() {
 }
 
 .content-item {
+  cursor: pointer;
   padding: 15px;
   background-color: #fafafa;
   border-radius: 4px;

@@ -5,10 +5,10 @@ import {onMounted,onUnmounted,ref} from "vue";
 const  isTimeMessageVisible = ref(false)
 
 // 时间段设置（单位：小时）
-const startHour = 2
+const startHour = 0
 const startMinute = 0
 
-const endHour = 2
+const endHour = 23
 const endMinute = 30
 
 // 检查当前时间是否在目标时间范围内
