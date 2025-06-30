@@ -26,6 +26,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 // AIAnalysisResult 是你自定义的类，假设它有 setSummary 方法
 // public class AIAnalysisResult { private String summary; public void setSummary(String summary) { this.summary = summary; } @Override public String toString() { return "AIAnalysisResult [summary=" + summary + "]"; } }
 
@@ -71,22 +73,44 @@ public class AIAnalysisService {
         请对以下事件内容进行分析，提取关键词，并以如下 JSON 格式返回：
 
         输入格式：
-        {
+        [{
           "title": "事件标题",
           "url": "链接",
           "time": "时间",
-          "tag":"标签",
           "from": "来源",
           "summary": "摘要内容"
-        }
+        },
+        {
+            "title": "事件标题",
+            "url": "链接",
+            "time": "时间",
+            "from": "来源",
+            "summary": "摘要内容"
+        }....]
 
         输出格式：
-        {
+        [{
+          "title": "事件标题",
+          "url": "链接",
+          "time": "时间",
+          "from": "来源",
+          "summary": "摘要内容"
           "keywords": ["关键词1", "关键词2"],
           "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
           "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
           "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-        }
+        },
+        {
+          "title": "事件标题",
+          "url": "链接",
+          "time": "时间",
+          "from": "来源",
+          "summary": "摘要内容"
+          "keywords": ["关键词1", "关键词2"],
+          "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
+          "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
+          "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
+        }...]
 
         下面是输入内容：
         """ + jsonInput;
@@ -138,11 +162,13 @@ public class AIAnalysisService {
                 ObjectMapper objectMapper = new ObjectMapper();
                 objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
 
-                String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+                String timestamp = LocalDateTime.now().format(formatter);
+                String filename = "ai-" + timestamp + ".json";
+                String filePath = "cypher/src/main/resources/out/" + filename;
+                //String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
 
                 try {
-                    // 将JSON字符串解析为JsonNode，然后写入文件
-                    // 这样做可以确保Jackson验证JSON格式并应用格式化
                     objectMapper.writeValue(new File(filePath), objectMapper.readTree(content));
                     System.out.println("AI原始JSON响应已成功保存到: " + filePath);
                 } catch (IOException e) {
