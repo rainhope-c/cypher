@@ -1,26 +1,13 @@
 <template>
-  <div id="app">
-    <MongoImporter />
-  </div>
+  <RouterView></RouterView>
 </template>
 
 <script>
-import MongoImporter from './components/MongoImporter.vue';
+import NewsManager from './views/NewsManager.vue'
 
 export default {
-  name: 'App',
   components: {
-    MongoImporter
+    NewsManager
   }
-};
-</script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #2c3e50;
-  margin-top: 60px;
 }
-</style>
+</script>
