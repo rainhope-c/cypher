@@ -17,9 +17,7 @@ const startCrawler = async () => {
     successMessage.value = '数据库更新任务已启动'
 
     // ✅ 1 秒后刷新页面（可省略）
-    setTimeout(() => {
-      window.location.reload()
-    }, 1000)
+    // setTimeout(() => {window.location.reload()}, 1000)
   } else {
     errorMessage.value = '启动失败，请检查网络或后端服务'
   }
