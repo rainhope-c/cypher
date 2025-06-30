@@ -58,7 +58,7 @@ const navigateTo = (path) => {
   width: 88px;
 }
 .nav-spacer-big{
-  width: 700px;
+  width: 600px;
 }
 
 .nav-item {

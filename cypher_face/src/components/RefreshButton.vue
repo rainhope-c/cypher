@@ -1,9 +1,6 @@
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
-import {useStore} from "vuex";
-import axios from 'axios'
-
-const store = useStore()
+import { runDatabaseUpdate } from '@/utils/updateData'
 
 const loading = ref(false)
 const successMessage = ref('')
@@ -14,22 +11,20 @@ const startCrawler = async () => {
   successMessage.value = ''
   errorMessage.value = ''
 
-  try {
-    await axios.post('http://localhost:8080/api/start_Spider')
+  const success = await runDatabaseUpdate()
 
-    store.dispatch('updateLastUpdateTime')
+  if (success) {
+    successMessage.value = '数据库更新任务已启动'
 
-    successMessage.value = '数据库更新任务已完成'
-
+    // ✅ 1 秒后刷新页面（可省略）
     setTimeout(() => {
       window.location.reload()
     }, 1000)
-
-  } catch (error) {
-    errorMessage.value = '启动失败: ' + (error.response?.data?.message || error.message)
-  } finally {
-    loading.value = false
+  } else {
+    errorMessage.value = '启动失败，请检查网络或后端服务'
   }
+
+  loading.value = false
 }
 </script>
 
