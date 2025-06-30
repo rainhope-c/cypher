@@ -17,6 +17,8 @@ import "echarts"
 
 //Store 状态管理
 import store from './store/index.js'
+
+//路由管理
 import router from "@/routers/index.js";
 
 const app = createApp(App)

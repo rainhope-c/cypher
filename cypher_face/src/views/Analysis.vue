@@ -4,9 +4,6 @@
     <div class="category-nav">
       <div class="nav-header">
         <h3>话题分类</h3>
-        <el-button type="text" @click="refreshData">
-          <el-icon><Refresh /></el-icon> 刷新
-        </el-button>
       </div>
 
       <div class="category-list">
@@ -17,11 +14,12 @@
             round
             @click="changeCategory(category.id)"
             class="category-btn">
-          <span>{{ category.name }}</span>
-
-          <el-tag size="small" :type="getTagType(category.count)" class="tag">
+          {{ category.name }}
+          <div class="tag">
+          <el-tag size="small" :type="getTagType(category.count)">
             {{ category.count }}
           </el-tag>
+          </div>
         </el-button>
       </div>
     </div>
@@ -72,24 +70,37 @@
       <el-card class="analysis-card">
         <template #header>
           <div class="card-header">
-            <h3>热门内容</h3>
+            <h3>{{ currentCategory?.name }}热门内容</h3>
+            <span class="total-count">共 {{ filteredTopics.length }} 条</span>
           </div>
         </template>
 
         <div class="hot-content-list">
-          <div v-for="item in hotContents" :key="item.id" class="content-item" @click="openLink(item.url)">
+          <div
+              v-for="item in filteredTopics"
+              :key="item.id"
+              class="content-item"
+          >
             <div class="content-main">
-              <h4>{{ item.title }}</h4>
+              <div class="title-line">
+                <h4>{{ item.title }}</h4>
+                <el-tag
+                    size="small"
+                    effect="plain"
+                    :type="getCategoryTagType(item.category)"
+                >
+                  {{ item.category }}
+                </el-tag>
+              </div>
               <p>{{ item.content }}</p>
               <div class="content-footer">
-                <span class="author">
-                  {{ item.author }}
-                </span>
-                <span class="stats">
-                  <el-tag :type="getSentimentLabel(item.sentiment).type">
-                    {{ getSentimentLabel(item.sentiment).text }}
-                  </el-tag>
-                </span>
+                <span class="time">{{ item.time }}</span>
+                <el-tag
+                    :type="getSentimentLabel(item.sentiment).type"
+                    size="small"
+                >
+                  {{ getSentimentText(item.sentiment) }}
+                </el-tag>
               </div>
             </div>
           </div>
@@ -101,84 +112,101 @@
 
 <script setup>
 import WordCloud from '@/components/WordCloud.vue'
-import { ref, onMounted,  nextTick } from 'vue'
+import { ref, onMounted, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
-import {Refresh} from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
-import {useSentimentData} from "@/composables/useSentimentData.js";
+import { useSentimentData } from "@/composables/useSentimentData.js";
+import { useHotContentData } from "@/composables/useHotContentData.js";
+import {useStore} from "vuex";
 
-const {
-  sentimentChartData,
-  updateSentimentData
-} = useSentimentData()
+const store = useStore()
+const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
-// 更新情绪数据（此为模拟值 - 应在 API 返回数据后调用）
+// 使用 composable 函数
+const { sentimentChartData, updateSentimentData } = useSentimentData()
+const { hotTopics, getSentimentText, getSentimentLabel } = useHotContentData()
+
+// 初始化情感数据
 updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
 
-// 热门内容标签情绪处理
-const getSentimentLabel = (score) => {
-  if (score > 0.6) return { text: '积极', type: 'success' }
-  if (score < 0.4) return { text: '消极', type: 'danger' }
-  return { text: '中性', type: 'info' }
-}
-// 模拟数据
+// 分类数据（包含分类映射关系）
 const categories = ref([
-  { id: 'life', name: '民生', count: 1876 },
-  { id: 'policy', name: '时政', count: 1543 },
-  { id: 'finance', name: '财经', count: 1324 },
-  { id: 'tech', name: '科技', count: 9527 },
-  { id: 'ent', name: '文娱', count: 987 },
-  { id: 'disaster', name: '灾害', count: 654 },
-  { id: 'env', name: '环保', count: 543 },
-  { id: 'military', name: '军事', count: 432 }
+  { id: 'all', name: '全部', count: 0, type: 'all' },
+  { id: 'life', name: '民生', count: 0, type: '民生' },
+  { id: 'policy', name: '时政', count: 0, type: '时政' },
+  { id: 'finance', name: '财经', count: 0, type: '财经' },
+  { id: 'tech', name: '科技', count: 0, type: '科技' },
+  { id: 'ent', name: '文娱', count: 0, type: '文娱' },
+  { id: 'disaster', name: '灾害', count: 0, type: '灾害' },
+  { id: 'env', name: '环保', count: 0, type: '环保' },
+  { id: 'military', name: '军事', count: 0, type: '军事' }
 ])
 
-const activeCategory = ref('tech')
+const activeCategory = ref('all')
 const currentCategory = ref(null)
-const lastUpdateTime = ref(new Date().toLocaleString())
-const contentType = ref('posts')
 
+// 分类标签颜色映射
+const getCategoryTagType = (category) => {
+  const typeMap = {
+    '民生': 'success',
+    '时政': 'warning',
+    '财经': '',
+    '科技': 'info',
+    '文娱': '',
+    '灾害': 'danger',
+    '环保': 'success',
+    '军事': 'danger'
+  }
+  return typeMap[category] || ''
+}
 
+// 格式化热门话题数据
+const formattedHotTopics = computed(() => {
+  return hotTopics.value.map(topic => ({
+    id: topic.id,
+    title: topic.title,
+    content: topic.desc,
+    author: topic.author || '系统话题',
+    sentiment: topic.sentiment,
+    time: topic.time,
+    category: topic.categoryType || '未分类' // 确保有分类字段
+  }))
+})
 
-// 模拟趋势数据
+// 筛选后的主题数据
+const filteredTopics = computed(() => {
+  if (activeCategory.value === 'all') {
+    return formattedHotTopics.value
+  }
+  const currentType = categories.value.find(c => c.id === activeCategory.value)?.type
+  return formattedHotTopics.value.filter(item => item.category === currentType)
+})
+
+// 初始化分类计数
+const initCategoryCounts = () => {
+  categories.value.forEach(cat => {
+    if (cat.id === 'all') {
+      cat.count = hotTopics.value.length
+    } else {
+      cat.count = hotTopics.value.filter(
+          item => item.categoryType === cat.type
+      ).length
+    }
+  })
+}
+
+// 趋势数据
 const trendData = ref([
   ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
   [120, 200, 150, 80, 70, 110, 130]
 ])
 
-// 模拟热门内容
-const hotContents = ref([
-  {
-    id: 1,
-    title: '如何看待最新发布的深度学习框架？',
-    content: '最新发布的深度学习框架在性能上有显著提升，特别是在大规模分布式训练方面...',
-    author: 'AI研究员',
-    sentiment: 0.8,
-    url: "https://www.whu.edu.cn/"
-  },
-  {
-    id: 2,
-    title: '机器学习在医疗领域的应用前景',
-    content: '随着医疗数据的积累，机器学习在疾病诊断和药物研发方面展现出巨大潜力...',
-    author: '医疗科技',
-    sentiment: 0.9,
-    url: "https://gitee.com/"
-  }
-])
-//跳转链接
-const openLink = (url) => {
-  if(url) window.open(url,'_blank')
-}
 // 图表引用
-const wordCloudChart = ref(null)
-const sentimentChart = ref(null)
 const trendChart = ref(null)
 
 // 初始化图表
 const initCharts = () => {
-
-  // 趋势图
   const trendLine = echarts.init(trendChart.value)
   trendLine.setOption({
     tooltip: {
@@ -215,7 +243,6 @@ const initCharts = () => {
 const changeCategory = (categoryId) => {
   activeCategory.value = categoryId
   currentCategory.value = categories.value.find(c => c.id === categoryId)
-  // 这里实际项目中应该是API请求获取新数据
   refreshCharts()
 }
 
@@ -226,12 +253,6 @@ const refreshCharts = () => {
   })
 }
 
-// 刷新数据
-const refreshData = () => {
-  lastUpdateTime.value = new Date().toLocaleString()
-  // 这里实际项目中应该是API请求
-  refreshCharts()
-}
 
 // 获取标签类型
 const getTagType = (count) => {
@@ -243,18 +264,15 @@ const getTagType = (count) => {
 
 // 初始化
 onMounted(() => {
+  initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
 })
 
-// 监听窗口变化
+// 响应式调整
 window.addEventListener('resize', function() {
-  if (wordCloudChart.value) echarts.getInstanceByDom(wordCloudChart.value)?.resize()
-  if (sentimentChart.value) echarts.getInstanceByDom(sentimentChart.value)?.resize()
   if (trendChart.value) echarts.getInstanceByDom(trendChart.value)?.resize()
 })
-
-
 </script>
 
 <style scoped>
@@ -343,6 +361,11 @@ window.addEventListener('resize', function() {
   margin: 0;
 }
 
+.total-count {
+  font-size: 14px;
+  color: #909399;
+}
+
 .chart-container {
   width: 100%;
 }
@@ -386,6 +409,13 @@ window.addEventListener('resize', function() {
   line-height: 1.5;
 }
 
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
 .content-footer {
   display: flex;
   justify-content: space-between;
@@ -394,16 +424,27 @@ window.addEventListener('resize', function() {
   color: #909399;
 }
 
-.author {
+.time {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+@media (max-width: 768px) {
+  .topic-analysis-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .category-nav {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e6e6e6;
+  }
+
+  .row {
+    flex-direction: column;
+  }
 }
 
 </style>

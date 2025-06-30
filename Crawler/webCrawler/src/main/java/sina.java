@@ -262,7 +262,6 @@ public class sina {
             }
         }
     }
-
     public static void toFile(String startDate,String endDate) {
         //获取不同时期的sina新闻
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");

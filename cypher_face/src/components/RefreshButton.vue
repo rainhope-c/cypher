@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import {useStore} from "vuex";
 import axios from 'axios'
+
+const store = useStore()
 
 const loading = ref(false)
 const successMessage = ref('')
@@ -13,9 +16,14 @@ const startCrawler = async () => {
 
   try {
     await axios.post('http://localhost:8080/api/start_Spider')
-    successMessage.value = '数据库更新任务已启动'
 
-    window.location.reload()
+    store.dispatch('updateLastUpdateTime')
+
+    successMessage.value = '数据库更新任务已完成'
+
+    setTimeout(() => {
+      window.location.reload()
+    }, 1000)
 
   } catch (error) {
     errorMessage.value = '启动失败: ' + (error.response?.data?.message || error.message)
