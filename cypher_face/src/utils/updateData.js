@@ -3,7 +3,7 @@ import store from "@/store/index.js";
 
 export async function runDatabaseUpdate() {
     try {
-        await axios.post('http://localhost:8080/api/start_Spider')
+        await axios.post('http://localhost:8080/api/start_Spider',null,{timeout: 5 * 60000})
 
         store.dispatch('updateLastUpdateTime')
 
