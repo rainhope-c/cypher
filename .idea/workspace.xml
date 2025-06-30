@@ -5,23 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cnNews20250630.json" beforeDir="false" afterPath="$PROJECT_DIR$/cnNews20250630.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_10-33-47.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_10-47-28.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_10-52-03.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_10-52-54.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-10-35.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-12-45.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-22-56.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-26-24.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-27-33.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-44-39.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-46-13.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-47-27.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_14-51-20.json" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -141,12 +127,23 @@
       <workItem from="1751072360873" duration="15744000" />
       <workItem from="1751100524706" duration="2009000" />
       <workItem from="1751185495713" duration="1212000" />
-      <workItem from="1751245426710" duration="12999000" />
+      <workItem from="1751245426710" duration="14037000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

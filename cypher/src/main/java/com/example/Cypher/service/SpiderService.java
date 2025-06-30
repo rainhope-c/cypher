@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
 
 import static com.example.Cypher.spider.chinaNews.getDayNews;
 
@@ -24,7 +26,8 @@ public class SpiderService {
     private sina sina;
 
     @PostMapping("/start_Spider")
-    public ResponseEntity<Boolean> Spider() {
+    public ResponseEntity<Map<String, Object>> Spider() {
+        Map<String, Object> result = new HashMap<>();
         try {
             // 构建昨天和今天的时间区间
             LocalDate today = LocalDate.now();
@@ -37,10 +40,10 @@ public class SpiderService {
             // 调用爬虫服务
             getDayNews(startDate, endDate);
             //com.example.Cypher.spider.sina.Spider_Sina(startDate, endDate);
-            return ResponseEntity.ok(true);
+            return ResponseEntity.ok(result);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(false);
+            return ResponseEntity.status(500).body(result);
         }
     }
 }
