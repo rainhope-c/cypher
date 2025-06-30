@@ -17,21 +17,21 @@ import java.util.regex.Pattern;
 
 public class chinaNews {
     private static String[] splitTimeAndSource(String input){
-        // 输出原始输入以便检查
-        System.out.println("输入字符串: " + input);
-        System.out.println("输入字符串的长度: " + input.length());
+
+        String result = input.replaceAll("[\\s\\u3000]+", "");  // 删除所有空白字符，包括全角空格
 
         // 正则表达式用于匹配时间和来源
-        String regex = "(\\d{4}年\\d{2}月\\d{2}日 \\d{2}:\\d{2})\\s*来源：(.+)";
+        String regex = "(\\d{4}年\\d{2}月\\d{2}日\\d{2}:\\d{2})来源：(.+)";
         Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(input);
+        Matcher matcher = pattern.matcher(result);
 
         if (matcher.find()) {
             // 提取时间和来源
             String time = matcher.group(1);
             String source = matcher.group(2);
-            System.out.println("时间: " + time);
-            System.out.println("来源: " + source);
+            source=source.replaceAll("大字体小字体分享到：","");
+
+            return new String[]{time,source};
         } else {
             System.out.println("无法提取时间和来源");
         }
@@ -70,11 +70,10 @@ public class chinaNews {
         Element body=article.getElementsByClass("left_zw").first();
         String bodyText="";
         bodyText=body.text();
-        if(bodyText.length()>20)
+        if(bodyText.length()>50)
         {
-            bodyText=bodyText.substring(0,20);
+            bodyText=bodyText.substring(0,50);
         }
-        System.out.println(titleOfNews);
         return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
     }
 
@@ -170,8 +169,4 @@ public class chinaNews {
                     .get();
  */
 
-    /*public void chinanews(String[] args) {
-        //getDayNews("2025-06-20","2025-06-21");
-        System.out.println(splitTimeAndSource("2025年06月19日 10:04　来源：澎湃新闻"));
-    }*/
 }

@@ -225,7 +225,7 @@ public class AIAnalysisService {
     }
     """;*/
         String jsonContent = null;
-        String resourceName = "ai.json";
+        String resourceName = "cnNews20250630.json";
 
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
