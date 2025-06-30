@@ -4,9 +4,6 @@
     <div class="category-nav">
       <div class="nav-header">
         <h3>话题分类</h3>
-        <el-button type="text" @click="refreshData">
-          <el-icon><Refresh /></el-icon> 刷新
-        </el-button>
       </div>
 
       <div class="category-list">
@@ -18,9 +15,11 @@
             @click="changeCategory(category.id)"
             class="category-btn">
           {{ category.name }}
+          <div class="tag">
           <el-tag size="small" :type="getTagType(category.count)">
             {{ category.count }}
           </el-tag>
+          </div>
         </el-button>
       </div>
     </div>
@@ -105,11 +104,14 @@
 import WordCloud from '@/components/WordCloud.vue'
 import { ref, onMounted, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
-import { Refresh } from '@element-plus/icons-vue'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
 import { useSentimentData } from "@/composables/useSentimentData.js";
 import { useHotContentData } from "@/composables/useHotContentData.js";
+import {useStore} from "vuex";
+
+const store = useStore()
+const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
 // 使用 composable 函数
 const {
@@ -141,7 +143,6 @@ const categories = ref([
 
 const activeCategory = ref('tech')
 const currentCategory = ref(null)
-const lastUpdateTime = ref(new Date().toLocaleString())
 
 // 格式化热门话题数据以适应UI
 const formattedHotTopics = computed(() => {
@@ -212,12 +213,6 @@ const refreshCharts = () => {
   })
 }
 
-// 刷新数据
-const refreshData = () => {
-  lastUpdateTime.value = new Date().toLocaleString()
-  // 这里实际项目中应该是API请求
-  refreshCharts()
-}
 
 // 获取标签类型
 const getTagType = (count) => {

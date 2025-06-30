@@ -4,10 +4,7 @@
     <div class="hot-search-header">
       <h2>学习强国头条</h2>
       <div class="header-actions">
-        <span class="update-time">更新时间: {{ currentTime }}</span>
-        <el-button size="small" type="text" @click="refresh">
-          <el-icon><Refresh /></el-icon> 刷新
-        </el-button>
+        <span class="update-time" >最后更新时间: {{lastUpdateTime}}</span> <!-- 大括号里填写时间-->
       </div>
     </div>
 
@@ -51,12 +48,13 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { Refresh, Top, Bottom } from '@element-plus/icons-vue'
+import { Top, Bottom } from '@element-plus/icons-vue'
 import { useHotSearchData } from '@/composables/useHotSearchData.js'
+import {computed} from "vue";
+import {useStore} from "vuex";
 
-// 模拟热搜数据
-
-
+const store = useStore()
+const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 const {
   hotList,
   currentTime,
@@ -67,29 +65,18 @@ const {
   getTrendClass
 } = useHotSearchData()
 
-// 查看详情
 const viewDetail = (item) => {
   console.log('查看热搜详情:', item)
   // 实际项目中这里应该是路由跳转
   // router.push(`/hot/${item.id}`)
 }
 
-// 刷新数据
-const refresh = () => {
-  console.log('刷新热搜数据')
-  // 实际项目中这里应该是API调用
-  updateTime()
-}
 
-// 加载更多
 const loadMore = () => {
-  window.open('https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html', '_blank')
+  window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
 }
 
 onMounted(() => {
-  updateTime()
-  // 每分钟更新时间
-  setInterval(updateTime, 60000)
 })
 </script>
 
