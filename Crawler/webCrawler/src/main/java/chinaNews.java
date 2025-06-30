@@ -10,22 +10,31 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class chinaNews {
     private static String[] splitTimeAndSource(String input){
-        // 正则表达式：捕获时间和来源
-        String regex = "(\\d{4}年\\d{2}月\\d{2}日 \\d{2}:\\d{2})\\s*来源：(.+)";
-        // 使用 Pattern 和 Matcher 进行匹配
-        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(regex);
-        java.util.regex.Matcher matcher = pattern.matcher(input);
+        // 输出原始输入以便检查
+        System.out.println("输入字符串: " + input);
+        System.out.println("输入字符串的长度: " + input.length());
 
-        if (matcher.matches()) {
-            // 如果匹配成功，返回时间和来源
-            return new String[] { matcher.group(1), matcher.group(2) };
+        // 正则表达式用于匹配时间和来源
+        String regex = "(\\d{4}年\\d{2}月\\d{2}日 \\d{2}:\\d{2})\\s*来源：(.+)";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(input);
+
+        if (matcher.find()) {
+            // 提取时间和来源
+            String time = matcher.group(1);
+            String source = matcher.group(2);
+            System.out.println("时间: " + time);
+            System.out.println("来源: " + source);
         } else {
-            // 如果输入格式不符合预期
-            return null;
+            System.out.println("无法提取时间和来源");
         }
+
+        return null;
     }
     public static News getDetails(String link){
         String htmltext="";
@@ -163,4 +172,6 @@ public class chinaNews {
         //getDayNews("2025-06-20","2025-06-21");
         System.out.println(splitTimeAndSource("2025年06月19日 10:04　来源：澎湃新闻"));
     }
+
+
 }
