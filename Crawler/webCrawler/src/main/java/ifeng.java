@@ -43,6 +43,7 @@ private  static News getDetails(String link,String html){
         if (source != null) {
             sourceOfNews=source.text();
         }
+        Element content=body.getElementsByClass("index_main_content_5ZiaU").first();
 
 
     }
