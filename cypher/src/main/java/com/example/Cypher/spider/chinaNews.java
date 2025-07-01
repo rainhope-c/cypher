@@ -1,5 +1,6 @@
 package com.example.Cypher.spider;
 
+import com.example.Cypher.spider.News;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -70,9 +71,9 @@ public class chinaNews {
         Element body=article.getElementsByClass("left_zw").first();
         String bodyText="";
         bodyText=body.text();
-        if(bodyText.length()>50)
+        if(bodyText.length()>80)
         {
-            bodyText=bodyText.substring(0,50);
+            bodyText=bodyText.substring(0,80);
         }
         return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
     }
@@ -168,5 +169,10 @@ public class chinaNews {
                     .timeout(5000) // 设置超时
                     .get();
  */
+
+    /*public static void main(String[] args) {
+        getDayNews("2025-06-20","2025-06-25");
+    }*/
+
 
 }

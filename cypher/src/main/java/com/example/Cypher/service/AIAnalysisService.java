@@ -211,12 +211,13 @@ public class AIAnalysisService {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
                 String timestamp = LocalDateTime.now().format(formatter);
                 String filename = "ai-" + timestamp + ".json";
-
-                String filePath = "cypher/src/main/resources/out/" + filename;
+                String filePath = filename;
                 //String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
+                File file = new File(filePath);
+
 
                 try {
-                    objectMapper.writeValue(new File(filePath), objectMapper.readTree(content));
+                    objectMapper.writeValue(file, objectMapper.readTree(content));
                     System.out.println("AI原始JSON响应已成功保存到: " + filePath);
                 } catch (IOException e) {
                     System.err.println("保存JSON文件时发生错误: " + e.getMessage());
@@ -232,12 +233,9 @@ public class AIAnalysisService {
     }
 
 
-
     public void testStructuredAnalysis() {
         String jsonContent = null;
-
-        String resourceName = "cnNews20250630.json";
-
+        String resourceName = "cnNews20250701.json";
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
 

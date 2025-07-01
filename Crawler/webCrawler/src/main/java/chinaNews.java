@@ -68,9 +68,9 @@ public class chinaNews {
         Element body=article.getElementsByClass("left_zw").first();
         String bodyText="";
         bodyText=body.text();
-        if(bodyText.length()>50)
+        if(bodyText.length()>80)
         {
-            bodyText=bodyText.substring(0,50);
+            bodyText=bodyText.substring(0,80);
         }
         return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
     }

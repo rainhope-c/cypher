@@ -3,36 +3,42 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="AutomaticModuleUnloader">
+    <loaded-modules>
+      <module name="db_part" />
+    </loaded-modules>
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/../backend_manage/.idea/backend_manage.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../backend_manage/backend_manage/server/server.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../backend_manage/backend_manage/src/api/hotspot.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../backend_manage/backend_manage/src/router/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../backend_manage/backend_manage/src/views/HotspotManagement.vue" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/db_part.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/mongod_part/Application.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/mongoApi.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/MongoImporter.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../cypher_face/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher_face/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/es_part/es_search.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/mongod_part/MongoDBExample.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/mongod_part/MongoDBJsonImporter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/sina20250501.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -44,9 +50,9 @@
       </MavenGeneralSettings>
     </option>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="2z8386qGHOjtrHGKM8JaNO717D0" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -58,38 +64,52 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "db",
+    "Spring Boot.Application.executor": "Run",
+    "Spring Boot.MongodemoApplication.executor": "Run",
+    "git-widget-placeholder": "cypher__face",
     "last_opened_file_path": "C:/Users/19272/Desktop/cypher/db_part",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/19272/Desktop/cypher/db_part/backend/src/main/java/org/example/Main.java",
+    "project.structure.last.edited": "模块",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "MavenSettings",
     "ts.external.directory.path": "D:\\Program Files\\JetBrains\\IntelliJ IDEA 2025.1.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\org\example" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\mongodemo\src\main\java" />
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\backend_connected\src\main\java\org\example\config" />
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\backend_connected\src\main\java\org\example" />
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\backend_connected\src\main\java" />
+      <recent name="C:\Users\19272\Desktop\cypher\db_part\backend_connected\src\main\java\org\example\mongodemo" />
+    </key>
+  </component>
   <component name="RunManager">
-    <configuration name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="testInsert" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="mongod_part.Application" />
+    <configuration name="MongodemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="backend" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.mongodemo.MongodemoApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
-        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="默认任务">
@@ -99,6 +119,10 @@
       <option name="presentableId" value="Default" />
       <updated>1751098710133</updated>
       <workItem from="1751098711248" duration="2396000" />
+      <workItem from="1751246095870" duration="48000" />
+      <workItem from="1751246473146" duration="6841000" />
+      <workItem from="1751254025775" duration="12223000" />
+      <workItem from="1751332073484" duration="2916000" />
     </task>
     <servers />
   </component>

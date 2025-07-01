@@ -2,7 +2,7 @@
   <div class="hot-search-container">
     <!-- 热搜标题区 -->
     <div class="hot-search-header">
-      <h2>学习强国头条</h2>
+      <h2>今日头条</h2>
       <div class="header-actions">
         <span class="update-time" >最后更新时间: {{lastUpdateTime}}</span> <!-- 大括号里填写时间-->
       </div>
@@ -22,19 +22,14 @@
         <div class="content">
           <div class="title-line">
             <span class="title">{{ item.title }}</span>
-            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>
+<!--            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>-->
           </div>
-          <p class="desc">{{ item.desc }}</p>
+          <p class="desc">{{ item.time}}</p>
           <div class="stats">
 
 
 
           </div>
-        </div>
-        <div class="trend" :class="getTrendClass(item.trend)">
-          <el-icon v-if="item.trend === 'up'"><Top /></el-icon>
-          <el-icon v-else-if="item.trend === 'down'"><Bottom /></el-icon>
-          <span v-else>—</span>
         </div>
       </div>
     </div>
@@ -48,7 +43,6 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { Top, Bottom } from '@element-plus/icons-vue'
 import { useHotSearchData } from '@/composables/useHotSearchData.js'
 import {computed} from "vue";
 import {useStore} from "vuex";
@@ -57,26 +51,20 @@ const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 const {
   hotList,
-  currentTime,
-  updateHotList,
-  appendHotList,
-  updateTime,
-  getRankClass,
-  getTrendClass
+  fetchNews,
+  getRankClass
 } = useHotSearchData()
 
 const viewDetail = (item) => {
-  console.log('查看热搜详情:', item)
-  // 实际项目中这里应该是路由跳转
-  // router.push(`/hot/${item.id}`)
+  window.open(item.url)
 }
-
 
 const loadMore = () => {
   window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
 }
 
 onMounted(() => {
+  fetchNews()
 })
 </script>
 
