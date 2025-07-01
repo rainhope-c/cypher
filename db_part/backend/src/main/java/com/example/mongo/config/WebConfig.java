@@ -1,5 +1,5 @@
 //配置网站连接
-package com.example.mongodemo.config;
+package com.example.mongo.config;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
