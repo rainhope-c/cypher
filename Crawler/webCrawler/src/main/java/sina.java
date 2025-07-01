@@ -46,10 +46,10 @@ public class sina {
                 if (content != null) {
                     body= content.text();
                 }
-               /* if(body.length()>20)
+                if(body.length()>100)
                 {
-                    body=body.substring(0,20);
-                }*/
+                    body=body.substring(0,100);
+                }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
@@ -78,18 +78,18 @@ public class sina {
             Element content=article2.getElementById("article");
             if(content!=null){
                 String body=content.text();
-                /*if(body.length()>20){
-                    body=body.substring(0,20);
-                }*/
+                if(body.length()>100){
+                    body=body.substring(0,100);
+                }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
                 String body="";
                 body=content2.text();
-                /* if(body.length()>20){
-                    body=body.substring(0,20);
-                }*/
+                 if(body.length()>100){
+                    body=body.substring(0,100);
+                }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
@@ -298,8 +298,23 @@ public class sina {
         }
 
     }
+    public  static void updata() {
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String dateStr = formatter.format(date);
 
+        String url="https://news.sina.com.cn/";
+        try{
+            List<News>update_news;
+            update_news=getSinaNews(url);
+            File file=new File("src/main/resources/"+"sina"+dateStr+".json");
+
+
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
     public static void main(String[] args) {
-        toFile("2025-06-24","2025-06-25");
+        toFile("2025-06-23","2025-06-29");
     }
 }
