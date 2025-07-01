@@ -73,7 +73,6 @@ public class AIAnalysisService {
         请对以下所有事件内容进行分析，提取关键词，并以如下 JSON 格式返回：
 
         输入格式：
-<<<<<<< HEAD
         [
             {
                 "title": "事件标题1",
@@ -119,7 +118,6 @@ public class AIAnalysisService {
             "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
             }....
         ]
-=======
         [{
           "title": "事件标题",
           "url": "链接",
@@ -158,7 +156,7 @@ public class AIAnalysisService {
           "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
           "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
         }...]
->>>>>>> cyx
+
 
         下面是输入内容：
         """ + jsonInput;
