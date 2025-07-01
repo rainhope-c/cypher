@@ -75,7 +75,7 @@
 
                 <!-- ✅ 修正主类配置 -->
                 <configuration>
-                    <mainClass>com.example.MainApplicationApplication</mainClass>
+                    <mainClass>com.example.elastic.ElasticApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
