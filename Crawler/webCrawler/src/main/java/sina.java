@@ -268,43 +268,37 @@ public class sina {
             }
         }
     }
-    public static void toFile(String startDate,String endDate) {
+    public static String getPastNews(String date) {
         //获取不同时期的sina新闻
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         try{
-            Date start = sdf.parse(startDate);
-            Date end = sdf.parse(endDate);
+            Date date1 = sdf.parse(date);
 
             Calendar calendar = Calendar.getInstance();
-            calendar.setTime(start);
+            calendar.setTime(date1);
+            // 获取当前日期的字符串格式 yyyyMMdd
+            String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
 
-            while (!calendar.getTime().after(end)) {
-                // 获取当前日期的字符串格式 yyyyMMdd
-                String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
+            // 爬取上午的新闻
+            String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
+            List<News> newsList = getSinaNews(amUrl);
+            // 爬取下午的新闻
+            String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
+            List<News> newsList2 = getSinaNews(pmUrl);
+            //合并两个list
+            newsList.addAll(newsList2);
 
-                // 爬取上午的新闻
-                String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
-                List<News> newsList = getSinaNews(amUrl);
-                // 爬取下午的新闻
-                String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
-                List<News> newsList2 = getSinaNews(pmUrl);
-                //合并两个list
-                newsList.addAll(newsList2);
-
-                // 使用 Jackson 将 List 转换为 JSON
-                ObjectMapper objectMapper = new ObjectMapper();
-                // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-                objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/"+"sina"+dateStr+".json"), newsList);
-
-                // 将日期加一天
-                calendar.add(Calendar.DATE, 1);
-            }
+            // 使用 Jackson 将 List 转换为 JSON
+            ObjectMapper objectMapper = new ObjectMapper();
+            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/"+"sina"+dateStr+".json"), newsList);
+            return "src/main/resources/"+"sina"+dateStr+".json";
         }catch (Exception e){
             e.printStackTrace();
         }
-
+return null;
     }
-    public  static void updata() {
+    public  static String updata() {
         Date date = new Date();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
@@ -341,12 +335,13 @@ public class sina {
             existingNewsList.addAll(newNewsList);
             // 将更新后的 List<News> 写入 JSON 文件
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
-
+            return filePath;
         }catch (Exception e){
             e.printStackTrace();
         }
+        return null;
     }
     public static void main(String[] args) {
-        updata();
+        System.out.println(updata());
     }
 }
