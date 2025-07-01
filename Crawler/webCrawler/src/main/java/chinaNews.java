@@ -6,12 +6,10 @@ import org.jsoup.select.Elements;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class chinaNews {
     private static String[] splitTimeAndSource(String input){
@@ -72,7 +70,7 @@ public class chinaNews {
         {
             bodyText=bodyText.substring(0,80);
         }
-        return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
+        return new News(titleOfNews,sourceOfNews,dateOfNews,bodyText,linkOfNews);
     }
 
     public static List<News> getCnNews(String url) {
@@ -160,6 +158,49 @@ public class chinaNews {
             e.printStackTrace();
         }
     }
+    public static void update(){
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+        String dateStr = formatter.format(date);
+        String url="https://www.chinanews.com.cn/";
+        try {
+            List<News> update_news = getCnNews(url);
+            String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
+            File file = new File(filePath);
+
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            List<News> existingNewsList = new ArrayList<>();
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+            }
+
+            // 提取已存在的 URL
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<News> newNewsList = update_news.stream()
+                    .filter(news -> !existingUrls.contains(news.getUrl()))
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 /*
  Document doc = Jsoup.connect(url)
                     .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36")
@@ -168,7 +209,7 @@ public class chinaNews {
  */
 
     public static void main(String[] args) {
-        getDayNews("2025-06-20","2025-06-25");
+        update();
     }
 
 
