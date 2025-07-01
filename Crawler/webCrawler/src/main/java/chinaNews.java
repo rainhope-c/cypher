@@ -11,6 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+//生成的文件放在“src/main/resources/”路径下
 public class chinaNews {
     private static String[] splitTimeAndSource(String input){
 
@@ -121,44 +122,42 @@ public class chinaNews {
         }
         return newsList;
     }
-    public static void getDayNews( String startDate,String endDate) {
+    public static String getPastNews(String date) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+
         try{
-            Date start = sdf.parse(startDate);
-            Date end = sdf.parse(endDate);
+            Date date1 = sdf.parse(date);
 
             Calendar calendar = Calendar.getInstance();
-            calendar.setTime(start);
+            calendar.setTime(date1);
 
-            while (!calendar.getTime().after(end)) {
-                // 获取当前日期的字符串格式 yyyyMMdd
-                String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
-                String yearStr = new SimpleDateFormat("yyyy").format(calendar.getTime());
-                String monthStr = new SimpleDateFormat("MM").format(calendar.getTime());
-                //https://www.chinanews.com.cn/history/index/2025/06/20250620indexam.shtml
-                // 爬取上午的新闻
-                String amUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexam.shtml";
-                System.out.println(amUrl);
-                List<News> newsList = getCnNews(amUrl);
-                // 爬取下午的新闻
-                String pmUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexpm.shtml";
-                List<News> newsList2 = getCnNews(pmUrl);
-                //合并两个list
-                newsList.addAll(newsList2);
+            // 获取当前日期的字符串格式 yyyyMMdd
+            String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
+            String yearStr = new SimpleDateFormat("yyyy").format(calendar.getTime());
+            String monthStr = new SimpleDateFormat("MM").format(calendar.getTime());
+            //https://www.chinanews.com.cn/history/index/2025/06/20250620indexam.shtml
+            // 爬取上午的新闻
+            String amUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexam.shtml";
+            System.out.println(amUrl);
+            List<News> newsList = getCnNews(amUrl);
+            // 爬取下午的新闻
+            String pmUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexpm.shtml";
+            List<News> newsList2 = getCnNews(pmUrl);
+            //合并两个list
+            newsList.addAll(newsList2);
 
-                // 使用 Jackson 将 List 转换为 JSON
-                ObjectMapper objectMapper = new ObjectMapper();
-                // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-                objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("cnNews"+dateStr+".json"), newsList);
+            // 使用 Jackson 将 List 转换为 JSON
+            ObjectMapper objectMapper = new ObjectMapper();
+            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("cnNews"+dateStr+".json"), newsList);
 
-                // 将日期加一天
-                calendar.add(Calendar.DATE, 1);
-            }
+            return "src/main/resources/"+"cnNews"+dateStr+".json";
         }catch (Exception e){
             e.printStackTrace();
         }
+        return null;
     }
-    public static void update(){
+    public static String update(){
         Date date = new Date();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
@@ -196,10 +195,11 @@ public class chinaNews {
 
             // 最后统一写入，防止前面覆盖
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
-
+            return "src/main/resources/"+"cnNews"+dateStr+".json";
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return null;
     }
 /*
  Document doc = Jsoup.connect(url)
@@ -209,7 +209,7 @@ public class chinaNews {
  */
 
     public static void main(String[] args) {
-        update();
+        System.out.println(update());
     }
 
 
