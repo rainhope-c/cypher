@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class sina {
     public static News getDetails(String link,String htmltext) throws IOException {
@@ -46,9 +47,9 @@ public class sina {
                 if (content != null) {
                     body= content.text();
                 }
-                if(body.length()>100)
+                if(body.length()>80)
                 {
-                    body=body.substring(0,100);
+                    body=body.substring(0,80);
                 }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
@@ -78,8 +79,8 @@ public class sina {
             Element content=article2.getElementById("article");
             if(content!=null){
                 String body=content.text();
-                if(body.length()>100){
-                    body=body.substring(0,100);
+                if(body.length()>80){
+                    body=body.substring(0,80);
                 }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
@@ -87,8 +88,8 @@ public class sina {
             if(content2!=null){
                 String body="";
                 body=content2.text();
-                 if(body.length()>100){
-                    body=body.substring(0,100);
+                 if(body.length()>80){
+                    body=body.substring(0,80);
                 }
                 return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
@@ -228,7 +229,12 @@ public class sina {
             getEachNews(newsList, driver, listItems);
         }catch (Exception e) {
                 e.printStackTrace();}
-
+        finally {
+            // 确保driver.quit()一定被执行
+            if (driver != null) {
+                driver.quit();
+            }
+        }
 
         driver.quit();
         return newsList;
@@ -307,14 +313,40 @@ public class sina {
         try{
             List<News>update_news;
             update_news=getSinaNews(url);
-            File file=new File("src/main/resources/"+"sina"+dateStr+".json");
+            String filePath="src/main/resources/"+"sina"+dateStr+".json";
+            File file=new File(filePath);
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+            // 使用 Jackson 将 List 转换为 JSON
+            ObjectMapper objectMapper = new ObjectMapper();
+            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), update_news);
+            // 读取现有文件内容，解析为 List<News>
+            List<News> existingNewsList = new ArrayList<>();
+            if(file.length()>0){
+                existingNewsList = Arrays.asList(objectMapper.readValue(file, News[].class));
+            }
+            // 提取现有的 URL 列表
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
+                    .collect(Collectors.toSet());
+            // 过滤出不存在于现有列表中的新闻
+            List<News> newNewsList = update_news.stream()
+                    .filter(news -> !existingUrls.contains(news.getUrl()))
+                    .toList();
 
+            // 将新新闻添加到现有新闻列表中
+            existingNewsList.addAll(newNewsList);
+            // 将更新后的 List<News> 写入 JSON 文件
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
 
         }catch (Exception e){
             e.printStackTrace();
         }
     }
     public static void main(String[] args) {
-        toFile("2025-06-23","2025-06-29");
+        updata();
     }
 }

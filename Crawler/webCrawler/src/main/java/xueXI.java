@@ -32,7 +32,7 @@ public class xueXI {
         driver = new ChromeDriver(options);
         driver.get("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html");
         try{
-           Thread.sleep(3000);
+           Thread.sleep(10000);
         }catch(Exception e){
             e.printStackTrace();
         }
@@ -40,7 +40,13 @@ public class xueXI {
         Document doc = Jsoup.parse(html);
         Element a=doc.getElementById("page-main");
         Elements headlines = a.getElementsByClass("text-link-item-title");
-        for(int i=0; i<=7; i++){
+        if(headlines.isEmpty()){
+            driver.quit();
+            return null;
+        }
+        for(int i=1; i<=8; i++){
+            System.out.println(headlines);
+            System.out.println("aaa");
             Element headline=headlines.get(i);
             Element title = headline.getElementsByClass("text-wrap").first();
             Element date=headline.getElementsByClass("extra-wrap").first();
@@ -55,8 +61,12 @@ public class xueXI {
 
     public static void main(String[] args) {
        List<String[]> list= getHeadlines();
-        for (String[] array : list) {
+       if(list==null){
+           System.out.println("未找到");
+       }
+        else{for (String[] array : list) {
             System.out.println(array[0] + " " + array[1]);
+        }
         }
     }
 
