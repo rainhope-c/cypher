@@ -45,71 +45,54 @@ public class GetDataByTagService {
     }
 //
 public Map<String, Long> getSentimentStatsByTag(String tag) throws IOException {
-    // 打印输入参数
-    System.out.println("=== 开始执行 getSentimentStatsByTag ===");
-    System.out.println("输入参数 tag: " + tag);
+    SearchRequest request;
 
-    // 1. 构建查询请求
-    System.out.println("\n1. 构建查询请求...");
-    SearchRequest request = SearchRequest.of(s -> s
-            .index("news")
-            .size(0)
-            .query(q -> q
-                    .bool(b -> b
-                            .must(m -> m
-                                    .term(t -> t
-                                            .field("tag.keyword")
-                                            .value(tag)
-                                    )
-                            )
-                    )
-            )
-            .aggregations("sentiment_distribution", a -> a
-                    .terms(t -> t
-                            .field("sentiment.keyword")
-                            .size(3)
-                    )
-            )
-    );
+    // 判断是否为“全部”，决定是否加上tag筛选
+    if ("全部".equals(tag)) {
+        // 不加任何筛选条件
+        request = SearchRequest.of(s -> s
+                .index("news")
+                .size(0)
+                .query(q -> q.matchAll(m -> m))  // 查询全部
+                .aggregations("sentiment_distribution", a -> a
+                        .terms(t -> t
+                                .field("sentiment.keyword")
+                                .size(3)
+                        )
+                )
+        );
+    } else {
+        // 加上tag筛选条件
+        request = SearchRequest.of(s -> s
+                .index("news")
+                .size(0)
+                .query(q -> q
+                        .bool(b -> b
+                                .must(m -> m
+                                        .term(t -> t
+                                                .field("tag.keyword")
+                                                .value(tag)
+                                        )
+                                )
+                        )
+                )
+                .aggregations("sentiment_distribution", a -> a
+                        .terms(t -> t
+                                .field("sentiment.keyword")
+                                .size(3)
+                        )
+                )
+        );
+    }
 
-    // 打印构建的请求
-    System.out.println("构建的查询请求: ");
-    System.out.println(request.toString());
-    System.out.println("请求构建完成");
-
-    // 2. 执行查询
-    System.out.println("\n2. 执行查询...");
     long startTime = System.currentTimeMillis();
     SearchResponse<Void> response = client.search(request, Void.class);
     long endTime = System.currentTimeMillis();
-
-    // 打印查询结果基本信息
-    System.out.println("查询完成，耗时: " + (endTime - startTime) + "ms");
-    System.out.println("总命中数: " + response.hits().total().value());
-    System.out.println("是否超时: " + response.timedOut());
-
-    // 3. 处理聚合结果
-    System.out.println("\n3. 处理聚合结果...");
-    if (response.aggregations() == null) {
-        System.out.println("警告: 聚合结果为空");
-    }
 
     StringTermsAggregate sentimentAgg = response.aggregations()
             .get("sentiment_distribution")
             .sterms();
 
-    if (sentimentAgg == null) {
-        System.out.println("警告: sentiment_distribution 聚合结果为空");
-    }
-
-    // 打印聚合结果详情
-    System.out.println("聚合 buckets 数量: " + sentimentAgg.buckets().array().size());
-    System.out.println("聚合结果详情:");
-    sentimentAgg.buckets().array().forEach(bucket -> {
-        System.out.println("- " + bucket.key().stringValue() + ": " + bucket.docCount());
-    });
-
-    // 构建返回结果
     Map<String, Long> result = sentimentAgg.buckets().array()
             .stream()
             .collect(Collectors.toMap(
@@ -117,11 +100,7 @@ public Map<String, Long> getSentimentStatsByTag(String tag) throws IOException {
                     b -> b.docCount()
             ));
 
-    // 打印最终返回结果
-    System.out.println("\n最终返回结果:");
-    System.out.println(result);
-    System.out.println("=== 方法执行结束 ===");
-
     return result;
 }
+
 }

@@ -31,4 +31,6 @@ public class ElasticSearchController {
     public Map<String, Long> getSentimentStats(@RequestParam String tag) throws IOException {
         return getDataByTagService.getSentimentStatsByTag(tag);
     }
+    //聚合查询2
+
 }
