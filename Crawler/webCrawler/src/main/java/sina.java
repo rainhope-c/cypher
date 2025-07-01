@@ -306,7 +306,7 @@ public class sina {
     }
     public  static void updata() {
         Date date = new Date();
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
 
         String url="https://news.sina.com.cn/";
