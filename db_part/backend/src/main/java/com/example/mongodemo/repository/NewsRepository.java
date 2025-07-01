@@ -37,7 +37,7 @@ public class NewsRepository {
                 .append("url", news.getUrl())
                 .append("time", news.getTime())
                 .append("from", news.getFrom())
-                .append("summary", news.getsummary())
+                .append("summary", news.getSummary())
                 .append("keywords", news.getKeywords())
                 .append("sentiment", news.getSentiment())
                 .append("tag", news.getTag())
