@@ -1,4 +1,4 @@
-package com.example.mongodemo.controller;
+package com.example.mongo.controller;
 
 import org.springframework.web.bind.annotation.*;
 

@@ -1,12 +1,8 @@
 //配置数据库连接
-package com.example.mongodemo.config;
-import java.util.ArrayList;
+package com.example.mongo.config;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
-import com.mongodb.client.model.CreateCollectionOptions;
-import com.mongodb.client.model.ValidationOptions;
-import com.mongodb.client.model.ValidationLevel;
 import org.bson.Document;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

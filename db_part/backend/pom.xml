@@ -11,6 +11,7 @@
         <relativePath/>
     </parent>
 
+
     <groupId>org.example</groupId>
     <artifactId>backend</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -22,10 +23,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- ✅ 明确声明启动类 -->
-        <start-class>com.example.mongodemo.MongodemoApplication</start-class>
+        <start-class>com.example.mongo.MongoApplication</start-class>
     </properties>
 
     <dependencies>
+
         <!-- Spring Boot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -39,6 +41,11 @@
         </dependency>
 
         <!-- Elasticsearch -->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.data</groupId>-->
+<!--            <artifactId>spring-data-elasticsearch</artifactId>-->
+<!--            <version>5.2.3</version>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>co.elastic.clients</groupId>
             <artifactId>elasticsearch-java</artifactId>
@@ -68,7 +75,7 @@
 
                 <!-- ✅ 修正主类配置 -->
                 <configuration>
-                    <mainClass>com.example.mongodemo.MongodemoApplication</mainClass>
+                    <mainClass>com.example.MainApplicationApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
