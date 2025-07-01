@@ -12,10 +12,20 @@
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/../.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher_face/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher_face/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/model/News.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/model/News.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,8 +74,8 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.Application.executor": "Run",
     "Spring Boot.MongodemoApplication.executor": "Run",
-    "git-widget-placeholder": "cyx",
-    "last_opened_file_path": "E:/Projects/project/Cypher/db_part",
+    "git-widget-placeholder": "cypher__face",
+    "last_opened_file_path": "C:/Users/19272/Desktop/cypher/db_part",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -112,7 +122,7 @@
       <workItem from="1751246095870" duration="48000" />
       <workItem from="1751246473146" duration="6841000" />
       <workItem from="1751254025775" duration="12223000" />
-      <workItem from="1751332423616" duration="733000" />
+      <workItem from="1751332073484" duration="2916000" />
     </task>
     <servers />
   </component>

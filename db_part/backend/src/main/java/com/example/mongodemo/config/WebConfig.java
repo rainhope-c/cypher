@@ -1,3 +1,4 @@
+//配置网站连接
 package com.example.mongodemo.config;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,7 +11,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new HandlerInterceptor() {
@@ -21,7 +21,6 @@ public class WebConfig implements WebMvcConfigurer {
             }
         });
     }
-
     // 添加CORS配置
     @Override
     public void addCorsMappings(CorsRegistry registry) {
