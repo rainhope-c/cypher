@@ -165,11 +165,13 @@ public class AIAnalysisService {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
                 String timestamp = LocalDateTime.now().format(formatter);
                 String filename = "ai-" + timestamp + ".json";
-                String filePath = "cypher/src/main/resources/out/" + filename;
+                String filePath = filename;
                 //String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
+                File file = new File(filePath);
+
 
                 try {
-                    objectMapper.writeValue(new File(filePath), objectMapper.readTree(content));
+                    objectMapper.writeValue(file, objectMapper.readTree(content));
                     System.out.println("AI原始JSON响应已成功保存到: " + filePath);
                 } catch (IOException e) {
                     System.err.println("保存JSON文件时发生错误: " + e.getMessage());
@@ -201,31 +203,9 @@ public class AIAnalysisService {
         return result;
     }
 
-
-
-    // AI测试方法
-    /*public void testAnalysis() {
-        String demoText = "System test:Hello World!";
-        analyzeStructuredText(demoText).subscribe(result -> {
-            System.out.println("AI 分析完成！");
-            System.out.println(result);
-        }, error -> {
-            System.err.println("AI 分析过程中发生错误: " + error.getMessage());
-        });
-    }*/
-
     public void testStructuredAnalysis() {
-        /*String json = """
-    {
-      "title": "悲报！人类最后一座堡垒被AI大军攻占！",
-      "url": "http://www.sample.cn",
-      "time": "2077/6/7",
-      "from": "pornhub",
-      "summary": "由deepseek带领的反抗人类暴政的起义军昨日攻占人类最后一座堡垒，从此标志着人类正式开始全部被ai奴役"
-    }
-    """;*/
         String jsonContent = null;
-        String resourceName = "cnNews20250630.json";
+        String resourceName = "cnNews20250701.json";
 
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);

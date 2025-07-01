@@ -35,8 +35,8 @@ public class CypherApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		//MongoDBJsonImporter importer = new MongoDBJsonImporter();
-		//importer.ImportJson();
+		MongoDBJsonImporter importer = new MongoDBJsonImporter();
+		importer.ImportJson();
 		//spiderService.Spider();
 		//System.out.println("启动自动爬虫任务" );
 	}
