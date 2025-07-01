@@ -1,6 +1,5 @@
 package com.example.Cypher.spider;
 
-import com.example.Cypher.spider.News;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -39,7 +38,7 @@ public class chinaNews {
 
         return null;
     }
-    public static News getDetails(String link){
+    public static SpiderNews getDetails(String link){
         String htmltext="";
         try {
             Document doc = Jsoup.connect(link)
@@ -75,12 +74,12 @@ public class chinaNews {
         {
             bodyText=bodyText.substring(0,80);
         }
-        return new News(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
+        return new SpiderNews(titleOfNews,dateOfNews,sourceOfNews,bodyText,linkOfNews);
     }
 
-    public static List<News> getCnNews(String url) {
+    public static List<SpiderNews> getCnNews(String url) {
 
-        List<News> newsList = new ArrayList<>();
+        List<SpiderNews> newsList = new ArrayList<>();
         try {
             Document doc = Jsoup.connect(url)
                     .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36")
@@ -93,9 +92,9 @@ public class chinaNews {
             Elements newsList1 = newsPart1.getElementsByTag("a");
             for (Element item : newsList1) {
                 String link=item.absUrl("href");
-                News news = getDetails(link);
-                if(news!=null){
-                    newsList.add(news);
+                SpiderNews spiderNews = getDetails(link);
+                if(spiderNews !=null){
+                    newsList.add(spiderNews);
                 }
             }
 
@@ -109,9 +108,9 @@ public class chinaNews {
                     if (a != null) {
                         link = a.absUrl("href");
                         if(!link.isEmpty()){
-                            News news = getDetails(link);
-                            if(news!=null){
-                                newsList.add(news);
+                            SpiderNews spiderNews = getDetails(link);
+                            if(spiderNews !=null){
+                                newsList.add(spiderNews);
                             }
                         }
                     }
@@ -144,10 +143,10 @@ public class chinaNews {
                 // 爬取上午的新闻
                 String amUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexam.shtml";
                 System.out.println(amUrl);
-                List<News> newsList = getCnNews(amUrl);
+                List<SpiderNews> newsList = getCnNews(amUrl);
                 // 爬取下午的新闻
                 String pmUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexpm.shtml";
-                List<News> newsList2 = getCnNews(pmUrl);
+                List<SpiderNews> newsList2 = getCnNews(pmUrl);
                 //合并两个list
                 newsList.addAll(newsList2);
 
