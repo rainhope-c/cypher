@@ -22,19 +22,14 @@
         <div class="content">
           <div class="title-line">
             <span class="title">{{ item.title }}</span>
-            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>
+<!--            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>-->
           </div>
-          <p class="desc">{{ item.desc }}</p>
+          <p class="desc">{{ item.time}}</p>
           <div class="stats">
 
 
 
           </div>
-        </div>
-        <div class="trend" :class="getTrendClass(item.trend)">
-          <el-icon v-if="item.trend === 'up'"><Top /></el-icon>
-          <el-icon v-else-if="item.trend === 'down'"><Bottom /></el-icon>
-          <span v-else>—</span>
         </div>
       </div>
     </div>
@@ -48,7 +43,6 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import { Top, Bottom } from '@element-plus/icons-vue'
 import { useHotSearchData } from '@/composables/useHotSearchData.js'
 import {computed} from "vue";
 import {useStore} from "vuex";
@@ -57,14 +51,8 @@ const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 const {
   hotList,
-  currentTime,
-    fetchNews,
-  updateHotList,
-  appendHotList,
-  initHotList,
-  updateTime,
-  getRankClass,
-  getTrendClass
+  fetchNews,
+  getRankClass
 } = useHotSearchData()
 
 const viewDetail = (item) => {

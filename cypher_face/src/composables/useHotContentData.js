@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-
+import NewsService from "@/api/news.js";
 /**
  * 提供统一的热门内容和相关管理方法
  */
@@ -7,65 +7,32 @@ export function useHotContentData() {
     // 热门话题数据
     const hotTopics = ref([
         {
-            id: 1,
-            title: '人工智能在医疗领域的应用前景',
-            desc: '多位专家探讨AI如何改变传统医疗模式，提高诊断准确率',
-            time: '2025.06.15',
-            categoryType: "科技",
-            sentiment: 0.8
-        },
-        {
-            id: 2,
-            title: 'AI绘画是否算真正的艺术创作',
-            desc: '关于AI生成内容版权和艺术价值的激烈讨论',
-            time: '2025.06.12',
-            categoryType: "科技",
-            sentiment: 0.5
-        },
-        {
-            id: 3,
-            title: '自动驾驶技术最新突破',
-            desc: '某公司宣布其自动驾驶系统达到L5级别',
-            time: '2025.06.10',
-            categoryType: "科技",
-            sentiment: 0.7
-        },
-        {
-            id: 4,
-            title: '量子计算研究新进展',
-            desc: '我国科学家在量子纠错领域取得重大突破',
-            time: '2025.06.08',
-            categoryType: "科技",
-            sentiment: 0.9
-        },
-        {
-            id: 5,
-            title: '元宇宙技术发展现状',
-            desc: '分析当前元宇宙技术面临的挑战和机遇',
-            time: '2025.06.05',
-            categoryType: "科技",
-            sentiment: 0.6
+            desc: '中国新能源企业赴海外建厂，给当地带去就业机会，互利共赢提升供应链韧性。',
+            from:"中国新闻网",
+            keywords:["新能源","海外建厂","供应链"],
+            sentiment:'正面',
+            tag: '财经',
+            time:"2025年06月29日13:03",
+            title: '（活力中国调研行）中国新能源企业加速海外建厂 互利共赢提升供应链韧性',
+            url:'https://www.chinanews.com.cn/cj/2025/06-29/10439919.shtml',
         }
     ])
 
     // 热门贴文数据
     const hotPosts = ref([
         {
-            id: 1,
-            author: 'AI研究员',
-            title: '深度学习模型压缩技术分享',
-            content: '最近在模型压缩方面有一些新的发现，特别是关于知识蒸馏的应用...',
-            time: '2025-06-15 14:30'
-        },
-        {
-            id: 2,
-            author: '科技观察',
-            title: '2025年AI芯片市场分析',
-            content: '全球AI芯片市场预计将达到$1200亿规模，国产芯片占比提升...',
-            time: '2025-06-14 09:15'
+            desc: '中国新能源企业赴海外建厂，给当地带去就业机会，互利共赢提升供应链韧性。',
+            from:"中国新闻网",
+            keywords:["新能源","海外建厂","供应链"],
+            sentiment:'正面',
+            tag: '财经',
+            time:"2025年06月29日13:03",
+            title: '（活力中国调研行）中国新能源企业加速海外建厂 互利共赢提升供应链韧性',
+            url:'https://www.chinanews.com.cn/cj/2025/06-29/10439919.shtml',
         }
     ])
 
+    const loading = ref(false)
     // 分页数据
     const postPage = ref(1)
     const postPageSize = ref(10)
@@ -92,14 +59,14 @@ export function useHotContentData() {
      * 更新热门贴文数据
      */
     const updateHotPosts = (newPosts) => {
-        hotPosts.value = newPosts
+        hotTopics.value = newPosts
     }
 
     /**
      * 添加更多热门贴文
      */
     const appendHotPosts = (additionalPosts) => {
-        hotPosts.value = [...hotPosts.value, ...additionalPosts]
+        hotTopics.value = [...hotPosts.value, ...additionalPosts]
     }
 
     /**
@@ -115,25 +82,38 @@ export function useHotContentData() {
         postTotal.value = total
     }
 
+
+    async function fetchNews() {
+        loading.value = true;
+        try {
+            const data = await NewsService.getAllNews();
+            console.log('获取数据成功:', data);
+            hotTopics.value=data;
+            console.log('hotList:',hotList.value);
+            console.log('data',data);
+        } catch (err) {
+            console.error('完整错误详情:', err);
+        }finally {
+            loading.value=false;
+        }
+    }
     /**
      * 获取情绪标签
      */
     const getSentimentLabel = (score) => {
-        // 确保score是合法数字
-        const num = Number(score)
-        if (isNaN(num)) return { text: '未知', type: 'info' }
 
-        if (num > 0.6) return { text: '积极', type: 'success' }
-        if (num < 0.4) return { text: '消极', type: 'danger' }
-        return { text: '中性', type: 'info' }
+        if (score=="中立") return { text: '未知', type: 'info' }
+        if (score=="正面") return { text: '积极', type: 'success' }
+        if (score=="负面") return { text: '消极', type: 'danger' }
+        return { text: '未知', type: 'info' }
     }
 
     /**
      * 获取情绪文本
      */
     const getSentimentText = (score) => {
-        if (score > 0.6) return '积极'
-        if (score < 0.4) return '消极'
+        if (score=="正面") return '积极'
+        if (score=="负面") return '消极'
         return '中性'
     }
 
@@ -173,6 +153,7 @@ export function useHotContentData() {
         updatePagination,
         getSentimentLabel,
         getSentimentText,
-        fetchHotTopics
+        fetchHotTopics,
+        fetchNews
     }
 }

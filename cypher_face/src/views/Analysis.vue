@@ -66,12 +66,12 @@
         </el-card>
       </div>
 
-      <!-- 热门内容 -->
+      <!-- 内容 -->
       <el-card class="analysis-card">
         <template #header>
           <div class="card-header">
-            <h3>{{ currentCategory?.name }}热门内容</h3>
-            <span class="total-count">共 {{ filteredTopics.length }} 条</span>
+            <h3>{{ currentCategory?.name }}最新内容</h3>
+<!--            <span class="total-count">共 {{ filteredTopics.length }} 条</span>-->
           </div>
         </template>
 
@@ -80,6 +80,7 @@
               v-for="item in filteredTopics"
               :key="item.id"
               class="content-item"
+              @click="load(item)"
           >
             <div class="content-main">
               <div class="title-line">
@@ -125,7 +126,7 @@ const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
 // 使用 composable 函数
 const { sentimentChartData, updateSentimentData } = useSentimentData()
-const { hotTopics, getSentimentText, getSentimentLabel } = useHotContentData()
+const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
 // 初始化情感数据
 updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
@@ -170,7 +171,8 @@ const formattedHotTopics = computed(() => {
     author: topic.author || '系统话题',
     sentiment: topic.sentiment,
     time: topic.time,
-    category: topic.categoryType || '未分类' // 确保有分类字段
+    category: topic.tag || '未分类', // 确保有分类字段
+    url:topic.url
   }))
 })
 
@@ -195,7 +197,11 @@ const initCategoryCounts = () => {
     }
   })
 }
-
+//
+const load = (item) =>{
+  console.log(item.url)
+  window.open(item.url)
+}
 // 趋势数据
 const trendData = ref([
   ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
@@ -267,12 +273,9 @@ onMounted(() => {
   initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
+  fetchNews()
 })
 
-// 响应式调整
-window.addEventListener('resize', function() {
-  if (trendChart.value) echarts.getInstanceByDom(trendChart.value)?.resize()
-})
 </script>
 
 <style scoped>
