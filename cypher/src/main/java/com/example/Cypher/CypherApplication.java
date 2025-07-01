@@ -25,7 +25,7 @@ public class CypherApplication implements CommandLineRunner {
 	@Bean
 	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
-			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
+			//aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
 	}
 
@@ -35,9 +35,9 @@ public class CypherApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		//MongoDBJsonImporter importer = new MongoDBJsonImporter();
-		//importer.ImportJson();
-		//boolean result = spiderService.runSpider();
-		//System.out.println("启动自动爬虫任务：" + (result ? "成功" : "失败"));
+		MongoDBJsonImporter importer = new MongoDBJsonImporter();
+		importer.ImportJson();
+		//spiderService.Spider();
+		//System.out.println("启动自动爬虫任务" );
 	}
 }

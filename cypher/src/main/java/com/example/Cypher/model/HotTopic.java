@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 @Document
 public class HotTopic {      //热点事件类，在之后的开发中可以将爬虫到的信息及整理出的数据放在这里面
     @Id
+    private String id;
     private String title; // 热点标题
     private String keyword; // 关联关键词
     private String from;//来源

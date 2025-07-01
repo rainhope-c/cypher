@@ -19,7 +19,7 @@ public class MongoDBJsonImporter {
         String mongoUri = "mongodb://admin:123456@8.148.74.44:27017/admin?authSource=admin";
         String dbName = "cypher_db";
         String collectionName = "test_collection";
-        String jsonFilePath = "sina20250626.json";
+        String jsonFilePath = "ai-2025-07-01_10-22-18.json";
 
         try (MongoClient mongoClient = MongoClients.create(mongoUri)) {
             MongoDatabase database = mongoClient.getDatabase(dbName);

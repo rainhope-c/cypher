@@ -2,12 +2,9 @@
   <div class="hot-search-container">
     <!-- 热搜标题区 -->
     <div class="hot-search-header">
-      <h2>学习强国头条</h2>
+      <h2>今日头条</h2>
       <div class="header-actions">
-        <span class="update-time">更新时间: {{ currentTime }}</span>
-        <el-button size="small" type="text" @click="refresh">
-          <el-icon><Refresh /></el-icon> 刷新
-        </el-button>
+        <span class="update-time" >最后更新时间: {{lastUpdateTime}}</span> <!-- 大括号里填写时间-->
       </div>
     </div>
 
@@ -25,19 +22,14 @@
         <div class="content">
           <div class="title-line">
             <span class="title">{{ item.title }}</span>
-            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>
+<!--            <el-tag v-if="item.tag" size="small" :type="item.tagType">{{ item.tag }}</el-tag>-->
           </div>
-          <p class="desc">{{ item.desc }}</p>
+          <p class="desc">{{ item.time}}</p>
           <div class="stats">
 
 
 
           </div>
-        </div>
-        <div class="trend" :class="getTrendClass(item.trend)">
-          <el-icon v-if="item.trend === 'up'"><Top /></el-icon>
-          <el-icon v-else-if="item.trend === 'down'"><Bottom /></el-icon>
-          <span v-else>—</span>
         </div>
       </div>
     </div>
@@ -50,142 +42,29 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { Refresh, Top, Bottom } from '@element-plus/icons-vue'
+import { onMounted } from 'vue'
+import { useHotSearchData } from '@/composables/useHotSearchData.js'
+import {computed} from "vue";
+import {useStore} from "vuex";
 
-// 模拟热搜数据
-const hotList = ref([
-  {
-    id: 1,
-    title: 'Vue 3.4 正式发布，性能提升显著',
-    desc: 'Vue 3.4 "🏀 Slam Dunk" 版本带来了多项性能改进和新特性',
+const store = useStore()
+const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
+const {
+  hotList,
+  fetchNews,
+  getRankClass
+} = useHotSearchData()
 
-    tag: '科技',
-    tagType: '',
-    trend: 'up'
-  },
-  {
-    id: 2,
-    title: '2025年互联网行业趋势预测报告',
-    desc: '多位行业专家分析未来一年互联网行业可能的发展方向',
-
-    tag: '商业',
-    tagType: 'success',
-    trend: 'up'
-  },
-  {
-    id: 3,
-    title: '新质生产力发展白皮书正式发布',
-    desc: '国家发改委发布最新产业发展指导文件，聚焦高质量发展',
-
-    tag: '政策',
-    tagType: 'warning',
-    trend: 'new'
-  },
-  {
-    id: 4,
-    title: 'TypeScript 5.0 新特性全面解析',
-    desc: '微软TypeScript团队详细解读5.0版本的核心改进',
-
-    tag: '技术',
-    tagType: '',
-    trend: 'down'
-  },
-  {
-    id: 5,
-    title: '人工智能伦理问题引发全球热议',
-    desc: '各国专家讨论AI发展中的伦理边界和监管框架',
-
-    tag: '社会',
-    tagType: 'danger',
-    trend: 'up'
-  },
-  {
-    id: 6,
-    title: 'WebAssembly 2.0 草案公布',
-    desc: 'W3C公布WebAssembly新版本草案，性能再提升',
-
-    tag: '技术',
-    tagType: '',
-    trend: 'up'
-  },
-  {
-    id: 7,
-    title: '全国两会召开，聚焦数字经济',
-    desc: '2025年全国两会正式开幕，数字经济成为热议话题',
-
-    tag: '政治',
-    tagType: 'info',
-    trend: 'new'
-  },
-  {
-    id: 8,
-    title: '新一代国产操作系统发布',
-    desc: '国内科技企业联合推出自主可控操作系统',
-
-    tag: '科技',
-    tagType: '',
-    trend: 'up'
-  }
-])
-
-const currentTime = ref('')
-
-// 格式化热度数字
-const formatHeat = (heat) => {
-  if (heat >= 10000) {
-    return (heat / 10000).toFixed(1) + '万'
-  }
-  return heat
-}
-
-// 获取排名样式
-const getRankClass = (rank) => {
-  if (rank <= 3) return `rank-${rank}`
-  return ''
-}
-
-// 获取趋势样式
-const getTrendClass = (trend) => {
-  if (trend === 'up') return 'trend-up'
-  if (trend === 'down') return 'trend-down'
-  if (trend === 'new') return 'trend-new'
-  return ''
-}
-
-// 查看详情
 const viewDetail = (item) => {
-  console.log('查看热搜详情:', item)
-  // 实际项目中这里应该是路由跳转
-  // router.push(`/hot/${item.id}`)
+  window.open(item.url)
 }
 
-// 刷新数据
-const refresh = () => {
-  console.log('刷新热搜数据')
-  // 实际项目中这里应该是API调用
-  updateTime()
-}
-
-// 加载更多
 const loadMore = () => {
-  window.open('https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html', '_blank')
-}
-
-// 更新时间
-const updateTime = () => {
-  const now = new Date()
-  currentTime.value = now.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-  })
+  window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
 }
 
 onMounted(() => {
-  updateTime()
-  // 每分钟更新时间
-  setInterval(updateTime, 60000)
+  fetchNews()
 })
 </script>
 

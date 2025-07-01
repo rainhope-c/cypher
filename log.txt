@@ -1,0 +1,682 @@
+feb3d1415328d82d53472d9b1304d8382d5bda41 R0nin 2025-06-30
+09421543a427fa1c1b705d76c0c628082b4b1632 R0nin 2025-06-30
+dfe745da4fdee3f56fccffb1658fe48a7c0f97a1 R0nin 2025-06-30
+9ef663e5d71ef207e5202a1dcf33edb4a76207bd R0nin 2025-06-30
+35      26      .idea/workspace.xml
+33      7       cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+19      7       cypher/src/main/resources/ai.json
+31      0       cypher/src/main/resources/out/ai-2025-06-30_10-33-47.json
+1       1       cypher/src/main/resources/out/ai.json
+
+bb5084912a29745e49970864e7e01b2b8f229852 onematch 2025-06-30
+28      3       Crawler/webCrawler/src/main/java/people.java
+
+6c13212da5c49502f87614f737f0a527898769b4 杨宗深 2025-06-30
+96      0       cypher_face/src/components/SentimentChart.vue
+
+f46c86c0cb41a67e8deeba3bd6d5dcc5f33b13ba 杨宗深 2025-06-30
+25a9f319b02f774b17730617bb5fd7402d552776 杨宗深 2025-06-30
+10      2       cypher_face/src/components/RefreshButton.vue
+6       11      cypher_face/src/views/Analysis.vue
+7       20      cypher_face/src/views/HeadLine.vue
+
+efb1ecd5709e66c84ac81f37e32977752d3dd657 杨宗深 2025-06-30
+31      0       cypher_face/src/App.vue
+0       1       cypher_face/src/composables/useHotSearchData.js
+2       0       cypher_face/src/main.js
+21      11      cypher_face/src/store/index.js
+
+a991a7837d0462cba52dac6c6fea394dc6173c08 杨宗深 2025-06-30
+43      94      cypher_face/src/views/Search.vue
+
+5be4547c1c9889de7998ecf465a6203eb6316497 丁浩 2025-06-30
+178     0       cypher_face/src/composables/useHotContentData.js
+
+4bb56e3707c91c197a9a9176b00f0a8e96b59672 丁浩 2025-06-30
+0       173     cypher_face/src/composables/useHotContentData.js
+
+3b1506ce7d926e3bee06dfa205a84d74e2411e42 丁浩 2025-06-30
+449     0       cypher_face/src/views/Analysis.vue
+
+b1db7fe308f321d0a4735b0a7028de3a558fad1c 丁浩 2025-06-30
+0       384     cypher_face/src/views/Analysis.vue
+
+85218afef276c2e189e81dc6f93ee5da84e1b130 onematch 2025-06-30
+6       3       Crawler/webCrawler/src/main/java/people.java
+0       1       Crawler/webCrawler/src/main/java/sina.java
+
+2c9916b7d47317bf46cb032cb172c2d504a58a5a onematch 2025-06-30
+c2a63e8b324a9616cd39aed37fb193d4c1c78f31 onematch 2025-06-28
+109     0       Crawler/webCrawler/src/main/java/people.java
+30      19      Crawler/webCrawler/src/main/java/xueXI.java
+
+ec58341e17e9b005807c08ec458d4bdd0bd4a264 rain 2025-06-28
+0       0       {db_part => backend_manage}/.idea/.gitignore
+9       0       backend_manage/.idea/backend_manage.iml
+6       0       backend_manage/.idea/misc.xml
+8       0       backend_manage/.idea/modules.xml
+6       0       backend_manage/.idea/vcs.xml
+24      0       backend_manage/backend_manage/.gitignore
+3       0       backend_manage/backend_manage/.vscode/extensions.json
+5       0       backend_manage/backend_manage/README.md
+13      0       backend_manage/backend_manage/index.html
+2710    0       backend_manage/backend_manage/package-lock.json
+24      0       backend_manage/backend_manage/package.json
+1       0       backend_manage/backend_manage/public/vite.svg
+105     0       backend_manage/backend_manage/server/server.js
+7       0       backend_manage/backend_manage/src/App.vue
+25      0       backend_manage/backend_manage/src/api/hotspot.js
+1       0       backend_manage/backend_manage/src/assets/vue.svg
+13      0       backend_manage/backend_manage/src/main.js
+19      0       backend_manage/backend_manage/src/router/index.js
+79      0       backend_manage/backend_manage/src/style.css
+294     0       backend_manage/backend_manage/src/views/HotspotManagement.vue
+23      0       backend_manage/backend_manage/vite.config.js
+3939    3939    cypher_face/package-lock.json
+13      0       db_part/.idea/compiler.xml
+9       0       db_part/.idea/db_part.iml
+2       2       db_part/.idea/encodings.xml
+20      0       db_part/.idea/jarRepositories.xml
+1       1       db_part/.idea/misc.xml
+8       0       db_part/.idea/modules.xml
+108     0       db_part/.idea/workspace.xml
+0       0       db_part/{ => backend}/.gitignore
+10      0       db_part/backend/.idea/.gitignore
+1       0       db_part/backend/.idea/.name
+7       0       db_part/backend/.idea/encodings.xml
+14      0       db_part/backend/.idea/misc.xml
+7       0       db_part/backend/.idea/vcs.xml
+28      2       db_part/{ => backend}/pom.xml
+0       0       db_part/{ => backend}/src/main/java/es_part/es_search.java
+11      0       db_part/backend/src/main/java/mongod_part/Application.java
+64      0       db_part/backend/src/main/java/mongod_part/MongoDBController.java
+0       0       db_part/{ => backend}/src/main/java/mongod_part/MongoDBExample.java
+0       0       db_part/{ => backend}/src/main/java/mongod_part/MongoDBJsonImporter.java
+3       0       db_part/backend/src/main/resources/application.properties
+0       0       db_part/{ => backend}/src/main/resources/sina20250501.json
+24      0       db_part/frontend/.gitignore
+3       0       db_part/frontend/.vscode/extensions.json
+5       0       db_part/frontend/README.md
+13      0       db_part/frontend/index.html
+1518    0       db_part/frontend/package-lock.json
+19      0       db_part/frontend/package.json
+1       0       db_part/frontend/public/vite.svg
+26      0       db_part/frontend/src/App.vue
+23      0       db_part/frontend/src/api/mongoApi.js
+1       0       db_part/frontend/src/assets/vue.svg
+178     0       db_part/frontend/src/components/MongoImporter.vue
+10      0       db_part/frontend/src/main.js
+7       0       db_part/frontend/vite.config.js
+
+05c3f07736b204fbfcc9b1c128764ec466a86b44 杨宗深 2025-06-28
+-       -       cypher_face/src/assets/images/news1.png
+0       0       cypher_face/src/components/HelloWorld.vue
+0       94      cypher_face/src/components/TheWelcome.vue
+0       87      cypher_face/src/components/WelcomeItem.vue
+0       7       cypher_face/src/components/icons/IconCommunity.vue
+0       7       cypher_face/src/components/icons/IconDocumentation.vue
+0       7       cypher_face/src/components/icons/IconEcosystem.vue
+0       7       cypher_face/src/components/icons/IconSupport.vue
+0       19      cypher_face/src/components/icons/IconTooling.vue
+0       6       cypher_face/src/views/Analysis.vue
+6       6       cypher_face/src/views/Home.vue
+0       7       cypher_face/src/views/Search.vue
+
+9729368eef7c7c006309099cf687e0072da198ec 丁浩 2025-06-28
+0       87      cypher_face/src/components/WelcomeItem.vue
+
+cc9eb29651d2c9c85e30cb685d5cd072bf10388b 丁浩 2025-06-28
+0       96      cypher_face/src/components/SentimentChart.vue
+
+54305123477fb775d5b3eb08b9a9eee90e511c5c 丁浩 2025-06-28
+0       0       cypher_face/src/components/HelloWorld.vue
+
+94c5376b7002ab1dce8bdf313f24f545edf91ed2 丁浩 2025-06-28
+0       7       cypher_face/src/components/icons/IconCommunity.vue
+0       7       cypher_face/src/components/icons/IconDocumentation.vue
+0       7       cypher_face/src/components/icons/IconEcosystem.vue
+0       7       cypher_face/src/components/icons/IconSupport.vue
+0       19      cypher_face/src/components/icons/IconTooling.vue
+
+4d43ce5fb7b7a57eaa9783297db34ee1ae3f7747 杨宗深 2025-06-28
+78350437ee705c8fcecc52c94fead767f670e337 onematch 2025-06-28
+21      10      Crawler/webCrawler/src/main/java/chinaNews.java
+27      24      Crawler/webCrawler/src/main/java/xueXI.java
+
+44c48e43b187360027aa83450ff3ff93d2a77a72 R0nin 2025-06-28
+1       2       .idea/workspace.xml
+5       3       cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+2       2       cypher/src/main/resources/out/ai.json
+
+d7f39f95a7e4554ea5dd4606afdb20bd261705c6 丁浩 2025-06-28
+0       0       cypher_face/src/components/HelloWorld.vue
+96      0       cypher_face/src/components/SentimentChart.vue
+94      0       cypher_face/src/components/TheWelcome.vue
+68      0       cypher_face/src/components/TimeNotification.vue
+87      0       cypher_face/src/components/WelcomeItem.vue
+65      0       cypher_face/src/components/WordCloud.vue
+
+3ed226b73426ea9e93829fa79f270118ceb6454a 丁浩 2025-06-28
+7       0       cypher_face/src/components/icons/IconCommunity.vue
+7       0       cypher_face/src/components/icons/IconDocumentation.vue
+7       0       cypher_face/src/components/icons/IconEcosystem.vue
+7       0       cypher_face/src/components/icons/IconSupport.vue
+19      0       cypher_face/src/components/icons/IconTooling.vue
+
+0616b6beb9ca718a18321f8cae1a74dd3e180d62 丁浩 2025-06-28
+-       -       cypher_face/src/assets/images/news1.jpg
+-       -       cypher_face/src/assets/images/news2.png
+-       -       cypher_face/src/assets/images/news3.png
+-       -       cypher_face/src/assets/images/news4.jpg
+
+62facf7a2c12ea428a0ce2b1c92965df3e7668b5 丁浩 2025-06-28
+408     0       cypher_face/src/views/Search.vue
+
+ccab7e57342d952a3f298a466f3ee97338371b02 丁浩 2025-06-28
+0       654     cypher_face/src/views/Search.vue
+
+42882749df8bf33cb630befaa3dfd5a64c2e9e78 R0nin 2025-06-28
+4d3d28a159c872726df5e380d0c90deb61a1af9b 丁浩 2025-06-28
+239     0       cypher_face/src/views/HeadLine.vue
+
+9e2e465c66605e3bade811557b6dd63bc68401c0 丁浩 2025-06-28
+0       347     cypher_face/src/views/HeadLine.vue
+
+96fbaf69f56e8beca94841f4b70ce393fc53fab1 R0nin 2025-06-28
+28      30      .idea/workspace.xml
+22      8       cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+3       0       cypher/src/main/java/com/example/Cypher/spider/sina.java
+2       2       cypher/src/main/resources/out/ai.json
+
+d5f65f27722606db7964f305b8f55bd9eb29d47e 杨宗深 2025-06-28
+1       2       cypher_face/src/components/RefreshButton.vue
+
+4989b933afc30fba9c65b9e57b7317b5c1a2bff3 丁浩 2025-06-28
+173     0       cypher_face/src/composables/useHotContentData.js
+92      0       cypher_face/src/composables/useHotSearchData.js
+69      0       cypher_face/src/composables/useSentimentData.js
+
+fcdd59029c6c445d42377e8c1c2c43bef479bd8f 丁浩 2025-06-28
+0       0       cypher_face/src/composables/.keep
+
+2e2096f2085fbb30f71503b88bd5dccc0f9c31f5 丁浩 2025-06-28
+0       173     cypher_face/src/composables/composables/useHotContentData.js
+0       92      cypher_face/src/composables/composables/useHotSearchData.js
+0       69      cypher_face/src/composables/composables/useSentimentData.js
+
+d323e5f24e9da3e39c006679afc0f73b34158032 丁浩 2025-06-28
+60      138     cypher_face/src/views/Analysis.vue
+
+bda3c584af8e5c41daa1a84c7d5d2d5ac382f5cf 杨宗深 2025-06-28
+7662af973cf31cfb23ce144334cf8ef3a70bf168 杨宗深 2025-06-28
+3       0       cypher_face/src/components/RefreshButton.vue
+
+2cf8d7c1f3b26bfc7646ee0fd444d1d10bfbcd21 丁浩 2025-06-28
+173     0       cypher_face/src/composables/composables/useHotContentData.js
+92      0       cypher_face/src/composables/composables/useHotSearchData.js
+69      0       cypher_face/src/composables/composables/useSentimentData.js
+
+b2a4c2fd45fd58f4ac48645d01287a1101e45851 丁浩 2025-06-28
+0       0       cypher_face/src/composables/.keep
+
+a92be7a1a1e9436341786e788a01e16b80f12b0e R0nin 2025-06-28
+77fb9a1e07c72426f3f462cd95e5d9645bb025b8 杨宗深 2025-06-28
+3       0       cypher_face/src/components/RefreshButton.vue
+
+e8448f8fbbf7e6af6e680743b518926da25dfb36 R0nin 2025-06-28
+39bd00af3be38abda06ea68462b1ba3f983c98a3 R0nin 2025-06-28
+9cf9cf12fb45540ca130bb813f999802fb33815b R0nin 2025-06-28
+820e44dbfae30d325f25aa34b968bc13a3cb5c27 rain 2025-06-28
+162     0       BRANCH_GUIDE.md
+6       0       db_part/.idea/vcs.xml
+41      0       db_part/pom.xml
+34      22      db_part/src/main/java/{org/example => es_part}/es_search.java
+2       0       db_part/src/main/java/{org/example => mongod_part}/MongoDBExample.java
+41      8       db_part/src/main/java/{org/example => mongod_part}/MongoDBJsonImporter.java
+0       58      db_part/src/main/java/org/example/MongoDBQueryExample.java
+0       6       db_part/src/main/resources/sina20250501.json
+
+fcd9ced4110ffc26336755a1212d65f6f6773a95 R0nin 2025-06-28
+30      27      .idea/workspace.xml
+5       0       cypher/pom.xml
+4       2       cypher/src/main/java/com/example/Cypher/CypherApplication.java
+0       9       cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+4       6       cypher/src/main/java/com/example/Cypher/model/HotTopic.java
+62      9       cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+7       0       cypher/src/main/resources/ai.json
+6       0       cypher/src/main/resources/out/ai.json
+
+02b64b21a3a4234ec257dce30a185f40feec215d onematch 2025-06-28
+18      4       Crawler/webCrawler/src/main/java/chinaNews.java
+6       5       Crawler/webCrawler/src/main/java/sina.java
+
+e6ac03515abdaf58944769e24a5a7ed42a028fff 杨宗深 2025-06-28
+1       0       cypher_face/jsconfig.json
+1       1       cypher_face/src/App.vue
+10      1       cypher_face/src/components/NavBar.vue
+48      0       cypher_face/src/components/RefreshButton.vue
+2       2       cypher_face/src/components/TimeNotification.vue
+2       0       cypher_face/src/routers/index.js
+11      0       cypher_face/src/views/Admin.vue
+19      8       cypher_face/src/views/Analysis.vue
+
+8b1a1008304d96cdfdccd7445c74f6cd0f3c7468 onematch 2025-06-28
+1e1d4cd226cfc50fb9641c0c808fdd571665284a onematch 2025-06-28
+97      15      Crawler/webCrawler/src/main/java/chinaNews.java
+19      7       Crawler/webCrawler/src/main/java/sina.java
+
+822333380e8ba661b3b18f84c9f8a15e2fb5fe33 R0nin 2025-06-27
+3       2       .idea/workspace.xml
+5       5       cypher/src/main/java/com/example/Cypher/CypherApplication.java
+13      0       cypher/src/main/java/com/example/Cypher/controller/FrontendController.java
+6       2       cypher/src/main/resources/application.properties
+132     0       cypher/src/main/resources/static/assets/index-3lrosXOq.js
+1       0       cypher/src/main/resources/static/assets/index-DERrXt5q.css
+-       -       cypher/src/main/resources/static/assets/news1-DtB_9FGS.png
+-       -       cypher/src/main/resources/static/favicon.ico
+14      0       cypher/src/main/resources/static/index.html
+
+6d4b2981bad6bd95a4cc410610010a22525e03b5 rain 2025-06-27
+0       0       {testInsert => db_part}/.gitignore
+0       0       {testInsert => db_part}/.idea/.gitignore
+0       0       {testInsert => db_part}/.idea/encodings.xml
+0       0       {testInsert => db_part}/.idea/misc.xml
+0       0       {testInsert => db_part}/pom.xml
+0       0       {testInsert => db_part}/src/main/java/org/example/MongoDBExample.java
+0       0       {testInsert => db_part}/src/main/java/org/example/MongoDBJsonImporter.java
+0       0       {testInsert => db_part}/src/main/java/org/example/MongoDBQueryExample.java
+76      0       db_part/src/main/java/org/example/es_search.java
+0       0       {testInsert => db_part}/src/main/resources/sina20250501.json
+
+3e0cf01338deecfeca643efb52117044e945f574 R0nin 2025-06-27
+31      62      .idea/workspace.xml
+6       13      cypher/src/main/java/com/example/Cypher/CypherApplication.java
+69      0       cypher/src/main/java/com/example/Cypher/mongodb/MongoDBJsonImporter.java
+295     0       sina20250626.json
+151     0       sina20250627.json
+
+528915be854154886f12afcf38c63390faead3dd onematch 2025-06-27
+66      0       Crawler/webCrawler/src/main/java/chinaNews.java
+8       3       Crawler/webCrawler/src/main/java/sina.java
+
+66a6b66713a9b289d4c19e0c3748c06cd99e0c53 onematch 2025-06-27
+4       0       Crawler/webCrawler/src/main/java/chinaNews.java
+65      34      Crawler/webCrawler/src/main/java/sina.java
+17      8       Crawler/webCrawler/src/main/java/xueXI.java
+
+21355593155df86f0850810493bc4e3fe91c8b9e R0nin 2025-06-27
+e91b058a27e2616273679d08112a992565ff1a4b R0nin 2025-06-27
+9e37638f53930e67a4bc8803836203eb91e3a41a R0nin 2025-06-27
+0ca9e8a6d90710733d9d768b06c857838fcbd489 R0nin 2025-06-27
+0       0       Cypher/.gitignore => .gitignore
+0       12      .idea/Cypher.iml
+2       1       .idea/compiler.xml
+2       1       .idea/encodings.xml
+1       0       .idea/misc.xml
+90      33      .idea/workspace.xml
+0       100     Cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+0       0       {Cypher => cypher}/.gitattributes
+34      0       cypher/.gitignore
+0       0       {Cypher => cypher}/.mvn/wrapper/maven-wrapper.properties
+0       0       {Cypher => cypher}/mvnw
+0       0       {Cypher => cypher}/mvnw.cmd
+33      1       {Cypher => cypher}/pom.xml
+16      2       {Cypher => cypher}/src/main/java/com/example/Cypher/CypherApplication.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/config/LLMClient.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/config/LLMConfig.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/controller/HotspotController.java
+2       2       {Cypher => cypher}/src/main/java/com/example/Cypher/controller/SpiderController.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/model/HotTopic.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/model/SpiderRequest.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/repository/HotTopicRepository.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+0       0       {Cypher => cypher}/src/main/java/com/example/Cypher/service/HotTopicService.java
+28      0       cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+56      0       cypher/src/main/java/com/example/Cypher/spider/News.java
+271     0       cypher/src/main/java/com/example/Cypher/spider/sina.java
+0       0       {Cypher => cypher}/src/main/resources/application.properties
+0       0       {Cypher => cypher}/src/test/java/com/example/Cypher/CypherApplicationTests.java
+13      0       out/production/Cypher/application.properties
+
+62e3503fe03496963b6b0c4f6ed4b1da54e1efba 杨宗深 2025-06-27
+3       3       cypher_face/src/views/HeadLine.vue
+1       1       cypher_face/src/views/Home.vue
+
+e9731db766ed51af1a830f212cacbf523d18ef68 rain 2025-06-27
+5       0       testInsert/pom.xml
+2       2       testInsert/src/main/java/org/example/MongoDBExample.java
+67      0       testInsert/src/main/java/org/example/MongoDBJsonImporter.java
+58      0       testInsert/src/main/java/org/example/MongoDBQueryExample.java
+181     0       testInsert/src/main/resources/sina20250501.json
+
+aaa88589ca8257e812ee2ca20586cd228939165f rain 2025-06-26
+38      0       testInsert/.gitignore
+10      0       testInsert/.idea/.gitignore
+7       0       testInsert/.idea/encodings.xml
+14      0       testInsert/.idea/misc.xml
+40      0       testInsert/pom.xml
+47      0       testInsert/src/main/java/org/example/MongoDBExample.java
+
+c345e2bf54974d038f84ab6d92bc131cee6c9e5d rain 2025-06-26
+193     0       cloud_connect/MongoToElasticSync.java
+84      0       cloud_connect/pom.xml
+
+4ece178943b505be025024304961facc4807b62f onematch 2025-06-26
+9c3f6a4bc08c016b352bb3900cdf28a4188c7605 onematch 2025-06-26
+38      0       Crawler/webCrawler/.gitignore
+8       0       Crawler/webCrawler/.idea/.gitignore
+7       0       Crawler/webCrawler/.idea/encodings.xml
+14      0       Crawler/webCrawler/.idea/misc.xml
+6       0       Crawler/webCrawler/.idea/vcs.xml
+5       0       Crawler/webCrawler/pom.xml
+
+b49f73d6fecddb89d5647919c4134412e73b70a5 onematch 2025-06-26
+70      0       Crawler/webCrawler/src/main/java/TextRank.java
+35      0       Crawler/webCrawler/src/main/java/paper.java
+39      52      Crawler/webCrawler/src/main/java/sina.java
+
+50ab7973a03d7caa3d9653f6cdcd4eb2deb57020 R0nin 2025-06-26
+0       38      connectdb/.gitignore
+0       10      connectdb/.idea/.gitignore
+0       14      connectdb/.idea/misc.xml
+0       57      connectdb/pom.xml
+0       188     connectdb/src/main/java/org/example/MongoToElasticSync.java
+
+439d1712b87fc20be0062998c2f8cb3fdf805eb6 R0nin 2025-06-26
+4cf401cba1e23b04ec7e4d3a80e9ea68208ddf59 R0nin 2025-06-26
+ff25f8ed77af413c4a96f6b9da80c70e12370487 R0nin 2025-06-26
+b3bbd9db16d7ca3116e442da6ad70e12177d8e7f 杨宗深 2025-06-26
+11      28      cypher_face/src/views/Analysis.vue
+11      19      cypher_face/src/views/HeadLine.vue
+22      42      cypher_face/src/views/Search.vue
+
+162f5afee916121cb81ce06cdcfc853dec02b19d R0nin 2025-06-26
+1       0       Cypher/.gitignore
+4       2       Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+6       7       Cypher/src/main/java/com/example/Cypher/model/HotTopic.java
+9       14      Cypher/src/main/java/com/example/Cypher/model/SpiderRequest.java
+18      5       Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+
+a7db09b9624b0dea4b208e05831aeb2b7c7b981e 杨宗深 2025-06-26
+96      0       cypher_face/src/components/SentimentChart.vue
+69      0       cypher_face/src/composables/useSentimentData.js
+21      49      cypher_face/src/views/Analysis.vue
+22      104     cypher_face/src/views/Search.vue
+
+1e94e26b02c846b7791af0053fc23067bed56d3e onematch 2025-06-25
+9       1       Crawler/webCrawler/src/main/java/News.java
+41      0       Crawler/webCrawler/src/main/java/paper.java
+93      42      Crawler/webCrawler/src/main/java/sina.java
+43      0       Crawler/webCrawler/src/main/java/xueXI.java
+
+9d9a230701005f6c33c3ed9511d5ebfb796f6769 杨宗深 2025-06-25
+2       0       cypher_face/src/App.vue
+68      0       cypher_face/src/components/TimeNotification.vue
+1       1       cypher_face/src/components/WordCloud.vue
+6       12      cypher_face/src/views/Analysis.vue
+39      10      cypher_face/src/views/Home.vue
+3       35      cypher_face/src/views/Search.vue
+
+823c17ce48a189b1276420c861618f73fbb1d3e2 R0nin 2025-06-25
+2       2       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+1       1       Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java
+84      38      Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+
+1bbae8a6cdaa4aaed2f722edc5eecf2941ac71be rain 2025-06-25
+38      0       connectdb/.gitignore
+10      0       connectdb/.idea/.gitignore
+14      0       connectdb/.idea/misc.xml
+57      0       connectdb/pom.xml
+188     0       connectdb/src/main/java/org/example/MongoToElasticSync.java
+
+fa5e3191603148fbc1d8361a79e59395bbd15529 杨宗深 2025-06-25
+a9aa1fa08baace02c0d17305217d63af0bb0cedc 丁浩 2025-06-25
+-       -       cypher_face/src/assets/images/news1.png
+
+7e6b8d1a2e9b1850b0eef9baaac62cbc3c102eee 丁浩 2025-06-25
+0       0       cypher_face/src/assets/images/.keep
+
+53a6a005a7c89d5f857459f49fe242ca12eb15e1 丁浩 2025-06-25
+0       0       cypher_face/src/assets/imagesimages/.keep
+
+cf4cdee31d8e10837de25659bee0004cf64781f1 丁浩 2025-06-25
+0       0       cypher_face/src/assets/imagesimages/.keep
+
+e19e268c035cfe80a928da0f4c805701d5edb8c0 丁浩 2025-06-25
+235     0       cypher_face/src/views/Home.vue
+
+0bc001cecc5e6f18f6cd6cdff6dd7c59caf3db6e 丁浩 2025-06-25
+0       23      cypher_face/src/views/Home.vue
+
+2c67b8e2515103797005dd569de7461c3de39915 杨宗深 2025-06-25
+33      24      cypher_face/src/components/WordCloud.vue
+1       1       cypher_face/src/views/Analysis.vue
+
+ee381ee1cfe7ac85503df4846b2a12d9e6d65ef5 杨宗深 2025-06-25
+5fa921c7004e6259f9db704d9f04826e4af74b34 丁浩 2025-06-25
+654     0       cypher_face/src/views/Search.vue
+600     0       cypher_face/src/views/TimeLine.vue
+
+31bd4a2bd6a79f848bb797011e9201125b2f9f4c onematch 2025-06-25
+49      0       Crawler/webCrawler/pom.xml
+46      0       Crawler/webCrawler/src/main/java/News.java
+219     0       Crawler/webCrawler/src/main/java/sina.java
+
+e6a168313984783104c1ab7bdf5127dbd2303d5a R0nin 2025-06-25
+2       5       .idea/workspace.xml
+1       1       Cypher/src/main/java/com/example/Cypher/config/LLMClient.java
+
+88b35f5cbda71839d2e6c4fdb7612d749d1f3c80 R0nin 2025-06-25
+1       5       .idea/workspace.xml
+12      6       Cypher/src/main/java/com/example/Cypher/config/LLMClient.java
+1       0       Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+53      24      Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+1       1       Cypher/src/main/resources/application.properties
+
+0c31dc311b7f2dba290c67d5bb64603ccb2aeddb R0nin 2025-06-25
+7       0       .idea/dictionaries/project.xml
+31      21      .idea/workspace.xml
+1       0       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+29      3       Cypher/src/main/java/com/example/Cypher/config/LLMClient.java
+1       1       Cypher/src/main/java/com/example/Cypher/config/LLMConfig.java
+16      13      Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+2       2       Cypher/src/main/resources/application.properties
+
+b2e7d320a5fddc6478975c6c4ef891e37dced9df 杨宗深 2025-06-25
+10      0       cypher_face/package-lock.json
+1       0       cypher_face/package.json
+56      0       cypher_face/src/components/WordCloud.vue
+3       16      cypher_face/src/views/Analysis.vue
+
+1e14660da2709779b9ca294aa6f4a70e102c0706 丁浩 2025-06-24
+0       27      cypher_face/src/views/TimeLine.vue
+
+8cad120308369c8700ebcf796dbe8ae114f7215d 丁浩 2025-06-24
+0       30      cypher_face/src/views/Search.vue
+
+27280580a6511ac7093c7b80b55e9e7ef44dee83 杨宗深 2025-06-24
+0       86      cypher_face/src/assets/base.css
+0       1       cypher_face/src/assets/logo.svg
+0       35      cypher_face/src/assets/main.css
+31      0       cypher_face/src/utils/axios.js
+
+e652e5cc60f4bd9b9e17db8ab3fcb4a116dfe67b R0nin 2025-06-24
+b23876fb37abb6db01117c82883eaa96504da131 R0nin 2025-06-24
+1       9       .idea/workspace.xml
+
+cf576ad714690af3f96c2c197ce020309eea1373 R0nin 2025-06-24
+24      24      .idea/workspace.xml
+4       4       Cypher/pom.xml
+0       2       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+6       7       Cypher/src/main/java/com/example/Cypher/model/HotTopic.java
+3       3       Cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java
+3       3       Cypher/src/main/java/com/example/Cypher/service/HotTopicService.java
+8       0       Cypher/src/main/resources/application.properties
+
+b2b67907fe220a9f70b43141a613f8e18813911d 丁浩 2025-06-24
+462     0       cypher_face/src/views/Analysis.vue
+347     0       cypher_face/src/views/HeadLine.vue
+
+b124bd6e190e272ee220439823ec44d784cc8cbc 丁浩 2025-06-24
+0       19      cypher_face/src/views/HeadLine.vue
+
+1909016b9aaec545c1684128efd3a4792d28151b 丁浩 2025-06-24
+0       22      cypher_face/src/views/Analysis.vue
+
+d9bda6b09720f7383df153a13b38573b670f33c8 R0nin 2025-06-24
+29      21      .idea/workspace.xml
+18      1       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+40      0       Cypher/src/main/java/com/example/Cypher/config/LLMClient.java
+28      0       Cypher/src/main/java/com/example/Cypher/config/LLMConfig.java
+14      4       Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+0       1       Cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java
+17      8       Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+
+e851b2ee7f0eeea75d41ca72684b668d1cf140b1 杨宗深 2025-06-24
+8       3       cypher_face/src/App.vue
+70      0       cypher_face/src/components/NavBar.vue
+5       5       cypher_face/src/routers/index.js
+0       0       cypher_face/src/{components => views}/Analysis.vue
+0       0       cypher_face/src/{components => views}/HeadLine.vue
+0       0       cypher_face/src/{components => views}/Home.vue
+0       0       cypher_face/src/{components => views}/Search.vue
+0       0       cypher_face/src/{components => views}/TimeLine.vue
+
+880f69f02348915ef388d8aa541b649b88777f6a 杨宗深 2025-06-24
+8       6       cypher_face/src/App.vue
+8       2       cypher_face/src/main.js
+22      1       cypher_face/src/routers/index.js
+18      0       cypher_face/src/store/index.js
+
+5454a3a630a5943ea3b3169cb2ccdd8d30a3e43d R0nin 2025-06-24
+51e0dccc3099174fa6611942de84ea3165e51a16 R0nin 2025-06-24
+2       11      .idea/workspace.xml
+
+122806af94c42c8a1465b37d1ecd613ba4b423e0 R0nin 2025-06-24
+0       1       .idea/compiler.xml
+7       7       .idea/workspace.xml
+8       0       Cypher/pom.xml
+4       0       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+23      0       Cypher/src/main/java/com/example/Cypher/model/AIAnalysisResult.java
+83      0       Cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java
+88      1       Cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+4       0       Cypher/src/main/resources/application.properties
+
+d4be951ab16c9b745e019ddd2d42b3587c406afe 杨宗深 2025-06-24
+03bd1ead8c6e62fe906d2fe06c87a572ce4591ca 杨宗深 2025-06-24
+388     1       cypher_face/package-lock.json
+6       1       cypher_face/package.json
+3       2       cypher_face/src/App.vue
+22      0       cypher_face/src/components/Analysis.vue
+19      0       cypher_face/src/components/HeadLine.vue
+0       0       cypher_face/src/components/HelloWorld.vue
+23      0       cypher_face/src/components/Home.vue
+30      0       cypher_face/src/components/Search.vue
+0       94      cypher_face/src/components/TheWelcome.vue
+27      0       cypher_face/src/components/TimeLine.vue
+0       87      cypher_face/src/components/WelcomeItem.vue
+0       7       cypher_face/src/components/icons/IconCommunity.vue
+0       7       cypher_face/src/components/icons/IconDocumentation.vue
+0       7       cypher_face/src/components/icons/IconEcosystem.vue
+0       7       cypher_face/src/components/icons/IconSupport.vue
+0       19      cypher_face/src/components/icons/IconTooling.vue
+12      5       cypher_face/src/main.js
+3       0       cypher_face/src/routers/index.js
+
+0390b36ac020cfe58b82a633a92c3fddbf17f83f R0nin 2025-06-23
+7       4       .idea/workspace.xml
+1       1       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+1       1       Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java
+38      0       Cypher/src/main/java/com/example/Cypher/controller/SpiderController.java
+40      5       Cypher/src/main/java/com/example/Cypher/model/HotTopic.java
+22      0       Cypher/src/main/java/com/example/Cypher/model/SpiderRequest.java
+15      0       Cypher/src/main/java/com/example/Cypher/repository/HotTopicRepository.java
+46      0       Cypher/src/main/java/com/example/Cypher/service/HotTopicService.java
+13      0       Cypher/src/main/java/com/example/Cypher/service/SpiderService.java
+
+130cedcea4f51b76c6297f3299b2f9914facf1ae 杨宗深 2025-06-23
+6       9       cypher_face/README.md
+
+fd015f6210846aa27bbd6d47b9c40ec1ea50e31c 杨宗深 2025-06-23
+3       0       .idea/compiler.xml
+0       9       .idea/modules.xml
+24      21      .idea/workspace.xml
+499     0       cypher_face/package-lock.json
+3       0       cypher_face/package.json
+12      0       cypher_face/vite.config.js
+
+0aafccc41816a025903591c4436d39e0032ae6c9 杨宗深 2025-06-23
+5e0ecca5bd427a31631c97673ab9d6a1d94de218 R0nin 2025-06-23
+1       1       README.md
+
+8dbf5341436fee70ff2fae8838b90aa770bf324c R0nin 2025-06-23
+2       0       .idea/compiler.xml
+46      22      .idea/workspace.xml
+2       1       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+20      0       Cypher/src/main/java/com/example/Cypher/controller/HotspotController.java
+13      0       Cypher/src/main/java/com/example/Cypher/model/HotTopic.java
+1       1       README.md
+
+8088af73960cb79e9c1a1486ada839f9da28c586 杨宗深 2025-06-23
+7       1       .idea/Cypher.iml
+2       1       .idea/modules.xml
+9       5       .idea/workspace.xml
+3043    0       cypher_face/package-lock.json
+1       0       cypher_face/package.json
+6       45      cypher_face/src/App.vue
+0       44      cypher_face/src/components/HelloWorld.vue
+7       1       cypher_face/src/main.js
+
+20eca9b376c98cbbfad7b8129f71b5269c2be40a 杨宗深 2025-06-23
+30      0       cypher_face/.gitignore
+3       0       cypher_face/.vscode/extensions.json
+29      0       cypher_face/README.md
+13      0       cypher_face/index.html
+8       0       cypher_face/jsconfig.json
+19      0       cypher_face/package.json
+-       -       cypher_face/public/favicon.ico
+47      0       cypher_face/src/App.vue
+86      0       cypher_face/src/assets/base.css
+1       0       cypher_face/src/assets/logo.svg
+35      0       cypher_face/src/assets/main.css
+44      0       cypher_face/src/components/HelloWorld.vue
+94      0       cypher_face/src/components/TheWelcome.vue
+87      0       cypher_face/src/components/WelcomeItem.vue
+7       0       cypher_face/src/components/icons/IconCommunity.vue
+7       0       cypher_face/src/components/icons/IconDocumentation.vue
+7       0       cypher_face/src/components/icons/IconEcosystem.vue
+7       0       cypher_face/src/components/icons/IconSupport.vue
+19      0       cypher_face/src/components/icons/IconTooling.vue
+6       0       cypher_face/src/main.js
+18      0       cypher_face/vite.config.js
+
+855e8df45b8493a08cd83071940505593b89ee9c R0nin 2025-06-23
+6       0       .idea/Cypher.iml
+21      0       .idea/compiler.xml
+6       0       .idea/encodings.xml
+20      0       .idea/jarRepositories.xml
+9       1       .idea/misc.xml
+8       0       .idea/modules.xml
+6       0       .idea/vcs.xml
+71      2       .idea/workspace.xml
+2       0       Cypher/.gitattributes
+33      0       Cypher/.gitignore
+19      0       Cypher/.mvn/wrapper/maven-wrapper.properties
+259     0       Cypher/mvnw
+149     0       Cypher/mvnw.cmd
+89      0       Cypher/pom.xml
+13      0       Cypher/src/main/java/com/example/Cypher/CypherApplication.java
+1       0       Cypher/src/main/resources/application.properties
+13      0       Cypher/src/test/java/com/example/Cypher/CypherApplicationTests.java
+
+03d4f4b1889a9ac40790b26d63b558b2b02d1cae R0nin 2025-06-23
+6       0       .idea/misc.xml
+12      0       .idea/workspace.xml
+0       36      README.en.md
+21      30      README.md
+
+48ec5970919beae489365eb98580d355c27b382d R0nin 2025-06-23
+36      0       README.en.md
+39      0       README.md
+(END)
