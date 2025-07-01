@@ -37,7 +37,7 @@ public class NewsRepository {
                 .append("url", news.getUrl())
                 .append("time", news.getTime())
                 .append("from", news.getFrom())
-                .append("summary", news.getsummary())
+                .append("summary", news.getSummary())
                 .append("keywords", news.getKeywords())
                 .append("sentiment", news.getSentiment())
                 .append("tag", news.getTag())
@@ -49,12 +49,9 @@ public class NewsRepository {
         return news;
     }
 
-    /**
-     * 查询所有新闻（转换为 News 对象）
-     */
+    //查询所有新闻（转换为 News 对象）
     public List<News> findAllNews() {
         System.out.println("\n=== 开始查询所有新闻 ===");
-
         List<News> newsList = new ArrayList<>();
         JsonWriterSettings prettyPrint = JsonWriterSettings.builder().indent(true).build();
 
@@ -63,12 +60,12 @@ public class NewsRepository {
                 try {
                     Document doc = cursor.next();
 
-                    System.out.println("原始文档:\n" + doc.toJson(prettyPrint));
+//                    System.out.println("原始文档:\n" + doc.toJson(prettyPrint));
 
                     News news = convertDocumentToNews(doc);
 
-                    System.out.println("转换后的News对象:\n" + toJson(news));
-                    System.out.println("----------------------------");
+//                    System.out.println("转换后的News对象:\n" + toJson(news));
+//                    System.out.println("----------------------------");
 
                     newsList.add(news);
                 } catch (Exception e) {
