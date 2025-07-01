@@ -1,6 +1,6 @@
-package com.example.mongodemo.repository;
+package com.example.mongo.repository;
 
-import com.example.mongodemo.model.News;
+import com.example.model.News;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mongodb.client.MongoClient;
@@ -13,9 +13,7 @@ import org.bson.types.ObjectId;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class NewsRepository {
@@ -28,9 +26,6 @@ public class NewsRepository {
         System.out.println("NewsRepository 初始化完成，连接集合: " + collection.getNamespace());
     }
 
-    /**
-     * 插入新闻文档（已匹配新的字段结构）
-     */
     public News insertNews(News news) {
         Document doc = new Document()
                 .append("title", news.getTitle())
@@ -59,13 +54,7 @@ public class NewsRepository {
             while (cursor.hasNext()) {
                 try {
                     Document doc = cursor.next();
-
-//                    System.out.println("原始文档:\n" + doc.toJson(prettyPrint));
-
                     News news = convertDocumentToNews(doc);
-
-//                    System.out.println("转换后的News对象:\n" + toJson(news));
-//                    System.out.println("----------------------------");
 
                     newsList.add(news);
                 } catch (Exception e) {
