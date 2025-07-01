@@ -77,7 +77,7 @@
 
         <div class="hot-content-list">
           <div
-              v-for="item in filteredTopics"
+              v-for="item in filteredTopics.slice(-10)"
               :key="item.id"
               class="content-item"
               @click="load(item)"
@@ -199,7 +199,6 @@ const initCategoryCounts = () => {
 }
 //
 const load = (item) =>{
-  console.log(item.url)
   window.open(item.url)
 }
 // 趋势数据

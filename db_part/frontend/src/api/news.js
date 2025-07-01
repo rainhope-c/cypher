@@ -71,10 +71,10 @@ function normalizeNewsList(data) {
 function normalizeNewsItem(item) {
     return {
         // 处理MongoDB的ObjectId
-        id: item._id?.$oid || item._id || item.id,
-        date: item.date || '',
+        // id: item._id?.$oid || item._id || item.id,
+        time: item.time || '',
         title: item.title || '无标题',
-        source: item.source || '未知来源',
+        from: item.from || '未知来源',
         content: item.content || '',
         url: item.url || '#',
         // 格式化日期
