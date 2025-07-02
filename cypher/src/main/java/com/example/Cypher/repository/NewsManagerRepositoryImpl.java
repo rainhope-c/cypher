@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
 import java.util.Date;
+import java.util.Map;
 
 @Repository
 public class NewsManagerRepositoryImpl implements NewsManagerRepository {
@@ -51,5 +52,31 @@ public class NewsManagerRepositoryImpl implements NewsManagerRepository {
             return false;
         }
     }
+    @Override
+    public boolean updateNewsByTitle(String title, Map<String, Object> updates) {
+        try {
+            // 创建更新文档
+            Document updateDoc = new Document();
+            Document setDoc = new Document();
 
+            // 将更新字段添加到 $set 操作符中
+            for (Map.Entry<String, Object> entry : updates.entrySet()) {
+                setDoc.append(entry.getKey(), entry.getValue());
+            }
+
+            updateDoc.append("$set", setDoc);
+
+            // 执行更新
+            long modifiedCount = collection.updateMany(
+                    new Document("title", title),
+                    updateDoc
+            ).getModifiedCount();
+
+            System.out.println("已更新新闻条数: " + modifiedCount);
+            return modifiedCount > 0;
+        } catch (Exception e) {
+            System.err.println("更新新闻失败: " + e.getMessage());
+            return false;
+        }
+    }
 }
