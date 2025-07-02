@@ -89,7 +89,7 @@ export function useHotContentData() {
             const data = await NewsService.getAllNews();
             console.log('获取数据成功:', data);
             hotTopics.value=data;
-            console.log('hotList:',hotList.value);
+            console.log('hotList:',hotTopics.value);
             console.log('data',data);
         } catch (err) {
             console.error('完整错误详情:', err);

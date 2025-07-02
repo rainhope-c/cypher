@@ -1,3 +1,8 @@
+<<<<<<< HEAD
 com\example\mongodemo\controller\NewsController.class
 com\example\mongodemo\config\MongoConfig.class
 com\example\mongodemo\MongodemoApplication.class
+=======
+>>>>>>> db
+com\example\elastic\service\TagDataAnalysisService.class
+com\example\elastic\service\KeywordDataAnalysisService.class

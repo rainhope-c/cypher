@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
-import{onMounted, ref} from "vue";
+import{onMounted, ref,watch} from "vue";
+import WordCloudService from '@/api/wordcloudvalue';
 
 const wordCloudChart = ref(null)
+
+const props = defineProps<{tag:string}>()
+
+const wordCloudInstance = ref<echarts.EChartsType | null>(null)
 
 const wordCloudData = ref([
   { value: 60, name: '人工智能' },
@@ -38,21 +43,45 @@ const wordCloudData = ref([
   { value: 8, name: '多模态学习' }
 ])
 
-onMounted(() => {
-  const wordcloud = echarts.init(wordCloudChart.value)
-  wordcloud.setOption({
+// ✅ 加载词云数据函数
+const loadWordCloudData = async (tag: string) => {
+  try {
+    const data = await WordCloudService.getWordValue(tag)
+    wordCloudData.value = data
+    updateChart()
+  } catch (error) {
+    console.error('词云数据加载失败：', error)
+  }
+}
+
+const updateChart = () => {
+  if (!wordCloudChart.value) return
+
+  if (!wordCloudInstance.value) {
+    wordCloudInstance.value = echarts.init(wordCloudChart.value)
+  }
+
+  wordCloudInstance.value.setOption({
     series: [{
       type: 'wordCloud',
       gridSize: 15,
-      sizeRange: [10, 60],
+      sizeRange: [20, 60],
       rotationRange: [0, 0],
       shape: 'circle',
       textStyle: {
         color: () => '#' + Math.floor(Math.random() * 0xffffff).toString(16),
       },
-      data: wordCloudData.value,
+      data: wordCloudData.value
     }]
   })
+}
+
+onMounted(() => {
+  loadWordCloudData(props.tag)
+})
+
+watch(() => props.tag, (newTag) => {
+  loadWordCloudData(newTag)
 })
 </script>
 

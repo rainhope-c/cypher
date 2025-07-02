@@ -9,7 +9,6 @@ import org.jsoup.select.Elements;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
@@ -19,7 +18,7 @@ import java.util.*;
 
 @Component
 public class sina {
-    public static News getDetails(String link,String htmltext) throws IOException {
+    public static SpiderNews getDetails(String link, String htmltext) throws IOException {
         System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
@@ -54,7 +53,7 @@ public class sina {
                 {
                     body=body.substring(0,20);
                 }*/
-                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
@@ -85,7 +84,7 @@ public class sina {
                 /*if(body.length()>20){
                     body=body.substring(0,20);
                 }*/
-                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
@@ -94,16 +93,16 @@ public class sina {
                 /* if(body.length()>20){
                     body=body.substring(0,20);
                 }*/
-                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
         return null;
     }
 
-    public static List<News> getSinaNews(String url) throws IOException {
+    public static List<SpiderNews> getSinaNews(String url) throws IOException {
         System.out.println(url);
-        List<News> newsList = new ArrayList<>();
+        List<SpiderNews> newsList = new ArrayList<>();
 
 
         WebDriver driver;
@@ -151,7 +150,7 @@ public class sina {
                         e.printStackTrace();
                     }
                     String htmltext = driver.getPageSource();
-                    News details = getDetails(link, htmltext);
+                    SpiderNews details = getDetails(link, htmltext);
                     if (details != null) {
                         newsList.add(details);
                     }
@@ -182,7 +181,7 @@ public class sina {
                         e.printStackTrace();
                     }
                     String htmltext = driver.getPageSource();
-                    News details = getDetails(link, htmltext);
+                    SpiderNews details = getDetails(link, htmltext);
                     if (details != null) {
                         newsList.add(details);
                     }
@@ -213,7 +212,7 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                        News details = getDetails(link, htmltext);
+                        SpiderNews details = getDetails(link, htmltext);
                         if (details != null) {
                             newsList.add(details);
                         }
@@ -238,7 +237,7 @@ public class sina {
         return newsList;
     }
 
-    private static void getEachNews(List<News> newsList, WebDriver driver, Elements listItems) throws IOException {
+    private static void getEachNews(List<SpiderNews> newsList, WebDriver driver, Elements listItems) throws IOException {
         for (Element item : listItems) {
             Elements linkElements = item.getElementsByClass("list_14");
             for (Element linkElement : linkElements) {
@@ -257,7 +256,7 @@ public class sina {
                     }
                     String htmltext = driver.getPageSource();
                     // 调用 getDetails 仅一次，将结果存储到一个临时变量中
-                    News details = getDetails(link, htmltext);
+                    SpiderNews details = getDetails(link, htmltext);
                     if (details != null) {
                         newsList.add(details);
                     }
@@ -282,10 +281,10 @@ public class sina {
 
                 // 爬取上午的新闻
                 String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
-                List<News> newsList = getSinaNews(amUrl);
+                List<SpiderNews> newsList = getSinaNews(amUrl);
                 // 爬取下午的新闻
                 String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
-                List<News> newsList2 = getSinaNews(pmUrl);
+                List<SpiderNews> newsList2 = getSinaNews(pmUrl);
                 //合并两个list
                 newsList.addAll(newsList2);
 
@@ -322,10 +321,10 @@ public class sina {
 
                 // 爬取上午的新闻
                 String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
-                List<News> newsList = getSinaNews(amUrl);
+                List<SpiderNews> newsList = getSinaNews(amUrl);
                 // 爬取下午的新闻
                 String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
-                List<News> newsList2 = getSinaNews(pmUrl);
+                List<SpiderNews> newsList2 = getSinaNews(pmUrl);
                 //合并两个list
                 newsList.addAll(newsList2);
 

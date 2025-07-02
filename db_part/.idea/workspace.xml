@@ -10,22 +10,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/../.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher_face/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher_face/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher/cypher/src/main/resources/out/ai-2025-07-01_10-12-27.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher/src/main/resources/crawl/cnNews20250702.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/resources/crawl/cnNews20250702.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/MongoConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/config/WebConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/controller/NewsController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/mongodemo/repository/NewsRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/MongodemoApplication.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/MongoConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/config/WebConfig.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/HomeController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,8 +61,10 @@
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.Application.executor": "Run",
+    "Spring Boot.ElasticApplication.executor": "Run",
+    "Spring Boot.MongoApplication.executor": "Run",
     "Spring Boot.MongodemoApplication.executor": "Run",
-    "git-widget-placeholder": "cypher__face",
+    "git-widget-placeholder": "cyx",
     "last_opened_file_path": "C:/Users/19272/Desktop/cypher/db_part",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -103,9 +93,9 @@
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="MongodemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <configuration name="MongoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="backend" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.mongodemo.MongodemoApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.mongo.MongoApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -123,10 +113,26 @@
       <workItem from="1751246473146" duration="6841000" />
       <workItem from="1751254025775" duration="12223000" />
       <workItem from="1751332073484" duration="2916000" />
+      <workItem from="1751335946653" duration="84000" />
+      <workItem from="1751336161577" duration="6508000" />
+      <workItem from="1751352805748" duration="2398000" />
+      <workItem from="1751355613896" duration="1174000" />
+      <workItem from="1751356803919" duration="2303000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/backend/src/main/java/com/example/model/News.java</url>
+          <line>76</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

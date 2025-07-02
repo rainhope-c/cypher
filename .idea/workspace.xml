@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
       <change afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/people.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/backend_manage/.idea/backend_manage.iml" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/backend_manage/.idea/misc.xml" afterDir="false" />
@@ -94,12 +96,19 @@
       <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" afterDir="false" />
 >>>>>>> cyx
 =======
+>>>>>>> wr
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
 <<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
 =======
 >>>>>>> cypher_face
+<<<<<<< HEAD
+=======
+      <change beforePath="$PROJECT_DIR$/db_part/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/.idea/workspace.xml" afterDir="false" />
+>>>>>>> db
+=======
 >>>>>>> cyx
+>>>>>>> wr
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,6 +145,9 @@
     <option name="showLibraryContents" value="true" />
   </component>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> db
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
@@ -150,8 +162,14 @@
     &quot;Spring Boot.CypherApplication (1).executor&quot;: &quot;Run&quot;,
     &quot;Spring Boot.CypherApplication.executor&quot;: &quot;Run&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+<<<<<<< HEAD
     &quot;git-widget-placeholder&quot;: &quot;cyx&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/Code/DaEr_shixun/task/cypher&quot;,
+=======
+    &quot;git-widget-placeholder&quot;: &quot;cypher__face&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/19272/Desktop/cypher&quot;,
+>>>>>>> db
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -160,6 +178,7 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
     &quot;应用程序.CypherApplication.executor&quot;: &quot;Run&quot;
+<<<<<<< HEAD
 =======
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
@@ -196,8 +215,10 @@
     "vue.rearranger.settings.migration": "true",
     "应用程序.CypherApplication.executor": "Run"
 >>>>>>> cypher_face
+=======
+>>>>>>> db
   }
-}]]></component>
+}</component>
   <component name="ReactorSettings">
     <option name="notificationShown" value="true" />
   </component>
@@ -270,8 +291,15 @@
       <workItem from="1751331397535" duration="1019000" />
 =======
       <workItem from="1751332021911" duration="51000" />
+<<<<<<< HEAD
 >>>>>>> cypher_face
+<<<<<<< HEAD
+=======
+      <workItem from="1751336031830" duration="8000" />
+>>>>>>> db
+=======
 >>>>>>> cyx
+>>>>>>> wr
     </task>
     <servers />
   </component>
