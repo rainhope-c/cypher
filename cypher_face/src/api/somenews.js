@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const apiClient = axios.create({
-    baseURL: 'http://localhost:8080/api',
+const elasticPartNewsClient = axios.create({
+    baseURL: 'http://localhost:8080/api/elastic',
     timeout: 10000, // 延长超时时间
     headers: {
         'Content-Type': 'application/json',
@@ -9,7 +9,7 @@ const apiClient = axios.create({
 });
 
 // 请求拦截器（增强日志）
-apiClient.interceptors.request.use(config => {
+elasticPartNewsClient.interceptors.request.use(config => {
     console.debug(`[Request] ${config.method.toUpperCase()} ${config.url}`, {
         params: config.params,
         data: config.data
@@ -21,7 +21,7 @@ apiClient.interceptors.request.use(config => {
 });
 
 // 响应拦截器（核心改进）
-apiClient.interceptors.response.use(response => {
+elasticPartNewsClient.interceptors.response.use(response => {
     console.debug(`[Response ${response.status}] ${response.config.url}`, response.data);
 
     // 标准化数据格式
@@ -82,34 +82,23 @@ function normalizeNewsItem(item) {
     };
 }
 
-// 日期格式化辅助函数
-function formatDate(dateString) {
-    try {
-        const date = new Date(dateString);
-        return date.toLocaleString('zh-CN', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit'
-        });
-    } catch (e) {
-        console.warn('日期格式转换失败:', dateString);
-        return dateString;
-    }
-}
 
-const NewsService = {
+const SomeNewsService = {
     /**
      * 获取所有新闻（自动标准化数据）
      * @returns {Promise<Array>} 标准化后的新闻数组
      */
-    async getAllNews() {
+
+    async getSomeNews(tag) {
+        if (!tag || typeof tag !== 'string' || tag.trim() === '') {
+            throw new Error('必须提供有效的 tag 参数');
+        }
         try {
-            const response = await apiClient.get('/news');
+            const response = await elasticPartNewsClient.get('/searchByTag',
+                {params:{tag},});
             return response.data;
         } catch (error) {
-            console.error('[getAllNews Failed]', error);
+            console.error('[getSomeNews Failed]', error);
             throw new Error(`获取新闻失败: ${error.message}`);
         }
     }
@@ -118,4 +107,4 @@ const NewsService = {
 
 
 
-export default NewsService;
+export default SomeNewsService;

@@ -25,7 +25,7 @@
     </div>
 
     <!-- 右侧分析区域 -->
-    <div class="analysis-content">
+    <div class="analysis-content" ref="rightPanel">
       <!-- 分类标题 -->
       <div class="category-title">
         <h2>{{ currentCategory?.name }} 分析</h2>
@@ -42,7 +42,7 @@
             <h3>热门词云</h3>
           </div>
         </template>
-        <word-cloud style="height: 300px"/>
+        <word-cloud style="height: 300px" :tag="currentCategory?.name"/>
       </el-card>
 
       <!-- 情感分析 -->
@@ -121,10 +121,12 @@ import { useSentimentData } from "@/composables/useSentimentData.js";
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
 import ElasticServiceforSentiment from "@/api/setimentvalue.js";
+import SomeNewsService from "@/api/somenews.js";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
+const rightPanel = ref(null)
 // 使用 composable 函数
 const { sentimentChartData, updateSentimentData } = useSentimentData()
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
@@ -146,6 +148,7 @@ const categories = ref([
 
 const activeCategory = ref('全部')
 const currentCategory = ref(null)
+const topicCache = ref({})
 
 // 分类标签颜色映射
 const getCategoryTagType = (category) => {
@@ -245,24 +248,36 @@ const initCharts = () => {
 }
 
 // 切换分类
-const changeCategory = async (categoryId)  => {
-  activeCategory.value = categoryId
-  currentCategory.value = categories.value.find(c => c.id === categoryId)
+const changeCategory = async (categoryId) => {
+  activeCategory.value = categoryId;
+  currentCategory.value = categories.value.find(c => c.id === categoryId);
 
-  // 1. 获取真实分类名
-  const currentType = currentCategory.value?.type || ''
+  const currentType = currentCategory.value?.type || '';
 
-  // 2. 调用后端接口获取情感值
+  // 👇 加载内容数据
+  if (currentType === '全部') {
+    // “全部”默认使用 fetchNews 中的数据（hotTopics 就是全部内容）
+    await fetchNews()
+  } else {
+    if (!topicCache.value[currentType]) {
+      const news = await SomeNewsService.getSomeNews(currentType)
+      topicCache.value[currentType] = news
+    }
+
+    hotTopics.value = topicCache.value[currentType]
+  }
+
+  // 👇 加载对应情感数据
   const sentimentArray = await ElasticServiceforSentiment.getSentimentStatsByTag(currentType)
-
-  console.log(sentimentArray)
-  // 3. 转换为对象格式并更新图表展示数据
   updateSentimentData({
     positive: sentimentArray[0],
     negative: sentimentArray[1],
     neutral: sentimentArray[2]
   })
+
   refreshCharts()
+  window.scrollTo(0,0)
+  rightPanel.value.scrollTo(0,0)
 }
 
 // 刷新图表
@@ -284,6 +299,7 @@ const getTagType = (count) => {
 // 初始化
 onMounted(async () => {
   await fetchNews()
+  hotTopics.value = hotTopics.value
   await initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
