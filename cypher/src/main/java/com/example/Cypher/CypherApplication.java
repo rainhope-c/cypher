@@ -25,7 +25,7 @@ public class CypherApplication implements CommandLineRunner {
 	@Bean
 	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
-			//aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
+			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
 	}
 

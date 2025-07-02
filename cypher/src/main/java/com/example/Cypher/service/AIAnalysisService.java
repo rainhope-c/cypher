@@ -10,7 +10,6 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus; // 导入 HttpStatus
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StreamUtils;
@@ -23,9 +22,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 // AIAnalysisResult 是你自定义的类，假设它有 setSummary 方法
@@ -208,15 +204,19 @@ public class AIAnalysisService {
 
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
                 String timestamp = LocalDateTime.now().format(formatter);
-                String filename = "ai-" + timestamp + ".json";
-                String filePath = filename;
+                String filename =  "cypher/src/main/resources/out/" + "ai-" + timestamp + ".json";
                 //String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
-                File file = new File(filePath);
+                File file = new File(filename);
 
+                try {
+                    boolean created = file.createNewFile();
+                }catch (IOException e) {
+                    e.printStackTrace();
+                }
 
                 try {
                     objectMapper.writeValue(file, objectMapper.readTree(content));
-                    System.out.println("AI原始JSON响应已成功保存到: " + filePath);
+                    System.out.println("AI原始JSON响应已成功保存到: " + filename);
                 } catch (IOException e) {
                     System.err.println("保存JSON文件时发生错误: " + e.getMessage());
                     e.printStackTrace();
@@ -233,7 +233,7 @@ public class AIAnalysisService {
 
     public void testStructuredAnalysis() {
         String jsonContent = null;
-        String resourceName = "cnNews20250702.json";
+        String resourceName = "crawl/cnNews20250702.json";
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
 
