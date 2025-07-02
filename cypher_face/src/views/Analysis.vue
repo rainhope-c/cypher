@@ -185,19 +185,19 @@ const filteredTopics = computed(() => {
   return formattedHotTopics.value.filter(item => item.category === currentType)
 })
 
-// 初始化分类计数
+// 初始化每个分类的总条数（通过情感分布统计 + hotTopics）
 const initCategoryCounts = () => {
   categories.value.forEach(cat => {
     if (cat.id === '全部') {
       cat.count = hotTopics.value.length
     } else {
-      cat.count = hotTopics.value.filter(
-          item => item.categoryType === cat.type
-      ).length
+      const tag = cat.type
+      cat.count = hotTopics.value.filter(topic => topic.tag === tag).length
     }
   })
 }
-//
+
+
 const load = (item) =>{
   window.open(item.url)
 }
@@ -255,6 +255,7 @@ const changeCategory = async (categoryId)  => {
   // 2. 调用后端接口获取情感值
   const sentimentArray = await ElasticServiceforSentiment.getSentimentStatsByTag(currentType)
 
+  console.log(sentimentArray)
   // 3. 转换为对象格式并更新图表展示数据
   updateSentimentData({
     positive: sentimentArray[0],
@@ -282,7 +283,8 @@ const getTagType = (count) => {
 
 // 初始化
 onMounted(async () => {
-  initCategoryCounts()
+  await fetchNews()
+  await initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
 
@@ -294,7 +296,7 @@ onMounted(async () => {
     negative: defaultSentiment[1],
     neutral: defaultSentiment[2]
   })
-  fetchNews()
+
 })
 
 </script>

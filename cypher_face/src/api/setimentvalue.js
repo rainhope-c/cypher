@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const elasticSentimentApiClient = axios.create({
-    baseURL: 'http://localhost:8081/api/elastic',
+    baseURL: 'http://localhost:8080/api/elastic',
     timeout: 10000, // 延长超时时间
     headers: {
         'Content-Type': 'application/json',
@@ -81,14 +81,19 @@ const ElasticServiceforSentiment = {
             });
             const raw = response.data || {}
 
-            // 用默认值 0 补全
-            return {
-                positive: raw['正面'] ?? 0,
-                negative: raw['负面'] ?? 0,
-                neutral:  raw['中立'] ?? 0
+            // 合并默认值，确保返回顺序固定 [正面, 负面, 中立]
+            const sentimentMap = {
+                '正面': 0,
+                '负面': 0,
+                '中立': 0,
+                ...raw
             }
 
-            return result; // 返回服务端响应数据
+            return [
+                sentimentMap['正面'],
+                sentimentMap['负面'],
+                sentimentMap['中立']
+            ]// 返回服务端响应数据
         } catch (error) {
             console.error('[getSentimentStatsByTag Failed]', error.message);
             throw new Error(`获取情感统计失败：${error.message}`);
