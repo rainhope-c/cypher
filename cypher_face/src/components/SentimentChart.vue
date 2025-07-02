@@ -1,92 +1,123 @@
-<script setup lang="ts">
-import { ref, watch, onMounted, nextTick } from 'vue'
+<script setup>
+import { ref, onMounted, watch, nextTick } from 'vue'
 import * as echarts from 'echarts'
-import  {useSentimentData} from '@/composables/useSentimentData'
-
-const {
-  positivePercent,
-  negativePercent,
-  neutralPercent,
-  sentimentChartData,
-  updateSentimentData
-} = useSentimentData()
+import ElasticServiceforSentiment from '@/api/setimentvalue.js' // 改成你真实路径
 
 const props = defineProps({
-  data: {
-    type: Array,
-    required: true
+  tag: String,
+  keyword: String,
+  height: {
+    type: Number,
+    default: 250
   },
   showLegend: {
     type: Boolean,
     default: true
-  },
-  height: {
-    type: Number,
-    default: 250
   }
 })
 
-const chartRef = ref(null)
+const emit = defineEmits(['update:sentiment'])
 
-const initChart = () => {
+const chartRef = ref(null)
+let chartInstance = null
+
+const chartData = ref([
+  { name: '正面', value: 0 },
+  { name: '负面', value: 0 },
+  { name: '中立', value: 0 }
+])
+
+const labelColors = {
+  '正面': '#67C23A',
+  '负面': '#F56C6C',
+  '中立': '#909399'
+}
+
+// ✅ 拉取情感数据
+const fetchSentimentData = async () => {
+  try {
+    const param = props.keyword ? { keyword: props.keyword } : { tag: props.tag }
+    const result = await ElasticServiceforSentiment.getSentimentStats(param)
+
+    // result like: [12,4,6]
+    chartData.value = [
+      { name: '正面', value: result[0], itemStyle: { color: labelColors['正面'] } },
+      { name: '负面', value: result[1], itemStyle: { color: labelColors['负面'] } },
+      { name: '中立', value: result[2], itemStyle: { color: labelColors['中立'] } }
+    ]
+
+    emit('update:sentiment',result)
+    renderChart()
+  } catch (err) {
+    console.error('情感数据加载失败', err)
+    chartData.value = []
+    renderChart()
+  }
+}
+
+const renderChart = () => {
   if (!chartRef.value) return
-  const chartInstance = echarts.init(chartRef.value)
+  if (!chartInstance) {
+    chartInstance = echarts.init(chartRef.value)
+  }
+
   chartInstance.setOption({
     tooltip: {
-      trigger: 'item'
+      trigger: 'item',
+      formatter: '{b}: {c} ({d}%)'
     },
     legend: props.showLegend ? {
       top: '0%',
       left: 'center',
       itemGap: 20
     } : undefined,
-    series: [
-      {
-        name: '情感分布',
-        type: 'pie',
-        radius: ['40%', '65%'],
-        avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 10,
-          borderColor: '#fff',
-          borderWidth: 2
-        },
+    series: [{
+      name: '情感分布',
+      type: 'pie',
+      radius: ['40%', '65%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderColor: '#fff',
+        borderWidth: 2,
+        borderRadius: 10
+      },
+      label: {
+        show: false,
+        position: 'center'
+      },
+      emphasis: {
         label: {
-          show: false,
-          position: 'center'
-        },
-        emphasis: {
-          label: {
-            show: true,
-            fontSize: '18',
-            fontWeight: 'bold'
-          }
-        },
-        labelLine: {
-          show: false
-        },
-        data: props.data
-      }
-    ]
+          show: true,
+          fontSize: 18,
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: chartData.value
+    }]
   })
 }
 
-watch(() => props.data, () => nextTick(() => initChart()), { deep: true })
+const resizeChart = () => {
+  chartInstance?.resize()
+}
 
-onMounted(() => {
-  initChart()
-  window.addEventListener('resize', resizeChart)
+watch(() => [props.tag, props.keyword], () => {
+  nextTick(() => {
+    fetchSentimentData()
+  })
 })
 
-const resizeChart = () => {
-  if (chartRef.value) {
-    echarts.getInstanceByDom(chartRef.value)?.resize()
-  }
-}
+onMounted(() => {
+  fetchSentimentData()
+  window.addEventListener('resize', resizeChart)
+})
 </script>
 
 <template>
-  <div class="sentiment-chart-wrapper" :style="{ height: height + 'px' }" ref="chartRef"></div>
+  <div class="sentiment-chart-wrapper" :style="{ height: height + 'px' }" ref="chartRef" />
 </template>
 
 <style scoped>
