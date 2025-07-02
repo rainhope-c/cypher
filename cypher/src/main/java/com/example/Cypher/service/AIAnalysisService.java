@@ -19,6 +19,7 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 import reactor.core.publisher.Mono;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -155,7 +156,9 @@ public class AIAnalysisService {
           "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
         }...]
 
-
+            请严格只输出纯JSON，不要任何额外的说明或文字。
+            请严格只输出纯JSON，不要任何额外的说明或文字。
+            请严格只输出纯JSON，不要任何额外的说明或文字。
         下面是输入内容：
         """ + jsonInput;
 
@@ -235,35 +238,29 @@ public class AIAnalysisService {
     }
 
 
-    public void testStructuredAnalysis() {
+    public void testStructuredAnalysis(String filePath) {
         String jsonContent = null;
-        String resourceName = "crawl/cnNews20250702.json";
         try {
-            ClassPathResource resource = new ClassPathResource(resourceName);
-            try (InputStream inputStream = resource.getInputStream()) {
-                if (inputStream == null) {
-                    throw new IOException("Resource not found: " + resourceName);
-                }
+            File file = new File(filePath);
+            if (!file.exists()) {
+                throw new IOException("文件不存在: " + filePath);
+            }
+
+            try (InputStream inputStream = new FileInputStream(file)) {
                 jsonContent = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
-                System.out.println("成功从类路径读取到 JSON 内容，准备调用AI分析...");
-
-                // **【核心修复】调用分析方法并阻塞等待结果**
+                System.out.println("成功从磁盘文件读取到 JSON 内容，准备调用AI分析...");
                 AIAnalysisResult result = this.analyzeStructuredText(jsonContent).block();
-
-                // 可选：打印收到的结果，确认整个流程走完
                 if (result != null) {
                     System.out.println("AI分析流程执行完毕。");
                     // 你可以在这里添加对 result 对象的进一步处理
                 } else {
                     System.out.println("AI分析流程执行完毕，但未返回有效结果。");
                 }
-
             }
         } catch (IOException e) {
             System.err.println("读取或处理 JSON 文件时发生错误: " + e.getMessage());
             e.printStackTrace();
         } catch (Exception e) {
-            // block() 可能会抛出运行时异常，例如网络请求失败后
             System.err.println("调用AI分析时发生错误: " + e.getMessage());
             e.printStackTrace();
         }
