@@ -145,13 +145,38 @@ public class chinaNews {
             List<News> newsList2 = getCnNews(pmUrl);
             //合并两个list
             newsList.addAll(newsList2);
+            String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
+            File file = new File(filePath);
 
-            // 使用 Jackson 将 List 转换为 JSON
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
             ObjectMapper objectMapper = new ObjectMapper();
-            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("cnNews"+dateStr+".json"), newsList);
+            List<News> existingNewsList = new ArrayList<>();
 
-            return "src/main/resources/"+"cnNews"+dateStr+".json";
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+            }
+
+            // 提取已存在的 URL
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<News> newNewsList = newsList.stream()
+                    .filter(news -> !existingUrls.contains(news.getUrl()))
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            return filePath;
         }catch (Exception e){
             e.printStackTrace();
         }
@@ -192,10 +217,11 @@ public class chinaNews {
 
             // 合并新内容
             existingNewsList.addAll(newNewsList);
+            existingNewsList.removeIf(Objects::isNull);
 
             // 最后统一写入，防止前面覆盖
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
-            return "src/main/resources/"+"cnNews"+dateStr+".json";
+            return filePath;
         } catch (Exception e) {
             e.printStackTrace();
         }
