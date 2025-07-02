@@ -10,6 +10,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
+<<<<<<< HEAD
       <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/MainApplication.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/ElasticApplication.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/config/ElasticConfig.java" afterDir="false" />
@@ -36,10 +37,13 @@
       <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/controller/NewsController.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/model/News.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/target/classes/com/example/mongodemo/repository/NewsRepository.class" beforeDir="false" />
+=======
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/service/KeywordDataAnalysisService.java" afterDir="false" />
+>>>>>>> db
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/MainApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/controller/ElasticSearchController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/controller/ElasticSearchController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/service/GetDataByTagService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/service/GetDataByTagService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/service/GetDataByTagService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/example/elastic/service/TagDataAnalysisService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,6 +147,7 @@
       <workItem from="1751336161577" duration="6508000" />
       <workItem from="1751352805748" duration="2398000" />
       <workItem from="1751355613896" duration="1174000" />
+      <workItem from="1751356803919" duration="2303000" />
     </task>
     <servers />
   </component>

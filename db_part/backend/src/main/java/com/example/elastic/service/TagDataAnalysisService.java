@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
-public class GetDataByTagService {
+public class TagDataAnalysisService {
 
     @Autowired
     private ElasticsearchClient client;
@@ -103,4 +103,39 @@ public Map<String, Long> getSentimentStatsByTag(String tag) throws IOException {
     return result;
 }
 
+    public Map<String, Long> getKeywordStatsByTag(String tag) throws IOException {
+        // 构建查询请求
+        SearchRequest request = SearchRequest.of(s -> s
+                .index("news")
+                .size(0)
+                .query(q -> q
+                        .term(t -> t
+                                .field("tag.keyword")
+                                .value(tag)
+                        )
+                )
+                .aggregations("keywords_stats", a -> a
+                        .terms(t -> t
+                                .field("keywords.keyword")
+                                .size(10000)
+                        )
+                )
+        );
+
+        // 执行查询
+        SearchResponse<Void> response = client.search(request, Void.class);
+
+        // 处理聚合结果
+        StringTermsAggregate keywordsAgg = response.aggregations()
+                .get("keywords_stats")
+                .sterms();
+
+        // 构建返回结果
+        return keywordsAgg.buckets().array()
+                .stream()
+                .collect(Collectors.toMap(
+                        b -> b.key().stringValue(),
+                        b -> b.docCount()
+                ));
+    }
 }
