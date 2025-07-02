@@ -18,12 +18,6 @@ public class NewsController {
     public NewsController(NewsRepository newsRepository) {
         this.newsRepository = newsRepository;
     }
-
-//    @PostMapping
-//    public News createNews(@RequestBody News news) {
-//        return newsRepository.insertNews(news);
-//    }
-
     @GetMapping
     public List<News> getAllNews() {
         System.out.println("方法被调用了！"); // 添加日志
