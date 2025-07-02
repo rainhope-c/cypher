@@ -269,71 +269,103 @@ public class sina {
         }
     }
     public static String getPastNews(String date) {
-        //获取不同时期的sina新闻
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+
         try{
             Date date1 = sdf.parse(date);
 
             Calendar calendar = Calendar.getInstance();
             calendar.setTime(date1);
+
             // 获取当前日期的字符串格式 yyyyMMdd
             String dateStr = new SimpleDateFormat("yyyyMMdd").format(calendar.getTime());
-
+            String yearStr = new SimpleDateFormat("yyyy").format(calendar.getTime());
+            String monthStr = new SimpleDateFormat("MM").format(calendar.getTime());
+            //https://news.sina.com.cn/head/news20250701am.shtml
             // 爬取上午的新闻
             String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
+            System.out.println(amUrl);
             List<News> newsList = getSinaNews(amUrl);
             // 爬取下午的新闻
-            String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";
+            String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";;
             List<News> newsList2 = getSinaNews(pmUrl);
             //合并两个list
             newsList.addAll(newsList2);
+            newsList.removeIf(Objects::isNull);
+            String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
+            File file = new File(filePath);
 
-            // 使用 Jackson 将 List 转换为 JSON
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
             ObjectMapper objectMapper = new ObjectMapper();
-            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/"+"sina"+dateStr+".json"), newsList);
-            return "src/main/resources/"+"sina"+dateStr+".json";
+            List<News> existingNewsList = new ArrayList<>();
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+            }
+
+            // 提取已存在的 URL
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<News> newNewsList = newsList.stream()
+                    .filter(news -> !existingUrls.contains(news.getUrl()))
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            return filePath;
         }catch (Exception e){
             e.printStackTrace();
         }
-return null;
+        return null;
     }
     public  static String updata() {
         Date date = new Date();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
-
         String url="https://news.sina.com.cn/";
-        try{
-            List<News>update_news;
-            update_news=getSinaNews(url);
-            String filePath="src/main/resources/"+"sina"+dateStr+".json";
-            File file=new File(filePath);
+        try {
+            List<News> update_news = getSinaNews(url);
+            String filePath = "src/main/resources/" + "sinaNews" + dateStr + ".json";
+            File file = new File(filePath);
+
             // 检查文件是否存在，如果不存在，则创建
             if (!file.exists()) {
                 file.createNewFile();
             }
-            // 使用 Jackson 将 List 转换为 JSON
+
             ObjectMapper objectMapper = new ObjectMapper();
-            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), update_news);
-            // 读取现有文件内容，解析为 List<News>
             List<News> existingNewsList = new ArrayList<>();
-            if(file.length()>0){
-                existingNewsList = Arrays.asList(objectMapper.readValue(file, News[].class));
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
             }
-            // 提取现有的 URL 列表
+
+            // 提取已存在的 URL
             Set<String> existingUrls = existingNewsList.stream()
                     .map(News::getUrl)
                     .collect(Collectors.toSet());
-            // 过滤出不存在于现有列表中的新闻
+
+            // 过滤出新内容
             List<News> newNewsList = update_news.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
-            // 将新新闻添加到现有新闻列表中
+            // 合并新内容
             existingNewsList.addAll(newNewsList);
-            // 将更新后的 List<News> 写入 JSON 文件
+
+            // 最后统一写入，防止前面覆盖
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
             return filePath;
         }catch (Exception e){
@@ -343,5 +375,6 @@ return null;
     }
     public static void main(String[] args) {
         System.out.println(updata());
+
     }
 }
