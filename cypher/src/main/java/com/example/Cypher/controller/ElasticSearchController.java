@@ -1,8 +1,8 @@
 package com.example.Cypher.controller;
 
-import com.example.elastic.service.KeywordDataAnalysisService;
-import com.example.elastic.service.TagDataAnalysisService;
-import com.example.model.News;
+import com.example.Cypher.model.News;
+import com.example.Cypher.service.KeywordDataAnalysisService;
+import com.example.Cypher.service.TagDataAnalysisService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
