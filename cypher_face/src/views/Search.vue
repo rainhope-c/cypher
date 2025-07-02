@@ -33,26 +33,21 @@
       <div class="stats-cards">
         <el-card class="stat-card">
           <div class="stat-title">相关数据量</div>
-          <div class="stat-value">{{ formatNumber(totalCount) }}</div>
+          <div class="stat-value">{{ formatNumber(sentimentTotal) }}</div>
           <div class="stat-compare">
-            <span>较昨日
-              <el-tag :type="trend > 0 ? 'danger' : trend < 0 ? 'success' : 'info'">
-                {{ trend > 0 ? '↑' : trend < 0 ? '↓' : '→' }}
-                {{ Math.abs(trend) || 0 }}%
-              </el-tag>
-            </span>
           </div>
         </el-card>
 
         <el-card class="stat-card">
           <div class="stat-title">情绪分布</div>
           <div class="sentiment-chart-wrapper">
-            <SentimentChart :data="sentimentChartData" :height="150" />
+            <SentimentChart :keyword="searchKeyword" :height="150"
+            @update:sentiment="updateSentiment" />
           </div>
         </el-card>
         <el-card class="stat-card">
           <div class="stat-title">相关词云</div>
-          <word-cloud style="height: 150px"/>
+          <word-cloud style="height: 150px" :keyword="searchKeyword"/>
         </el-card>
       </div>
     </div>
@@ -63,10 +58,11 @@
         <el-tab-pane label="热门话题" name="topics">
           <div class="topic-list">
             <el-card
-                v-for="topic in hotTopics"
+                v-for="topic in hotTopics.slice(-6)"
                 :key="topic.id"
                 class="topic-card"
-                shadow="hover">
+                shadow="hover"
+            @click="switchtoweb(topic)">
               <div class="topic-content">
                 <h3>{{ topic.title }}</h3>
                 <p class="topic-desc">{{ topic.desc }}</p>
@@ -92,26 +88,15 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import {
   Search,
   Clock
 } from '@element-plus/icons-vue'
 import WordCloud from "@/components/WordCloud.vue";
 import SentimentChart from "@/components/SentimentChart.vue";
-import { useSentimentData } from "@/composables/useSentimentData";
 import { useHotContentData } from "@/composables/useHotContentData";
-
-// 情感数据
-const {
-  positivePercent,
-  negativePercent,
-  neutralPercent,
-  sentimentChartData,
-  updateSentimentData
-} = useSentimentData()
-
-updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
+import SomeNewsService from "@/api/somenews.js";
 
 //搜索框输入
 const inputKeyword = ref('人工智能')  //输入框实时值
@@ -120,18 +105,6 @@ const searchKeyword = ref('人工智能') //展示用关键词
 // 热门内容数据
 const {
   hotTopics,
-  hotPosts,
-  postPage,
-  postPageSize,
-  postTotal,
-  commentPage,
-  commentPageSize,
-  commentTotal,
-  updateHotTopics,
-  appendHotTopics,
-  updateHotPosts,
-  appendHotPosts,
-  updatePagination,
   getSentimentLabel,
   getSentimentText
 } = useHotContentData()
@@ -139,45 +112,38 @@ const {
 const activeTab = ref('topics')
 
 // 关键词概览数据
-const totalCount = ref(12543)
-const trend = ref(12.5)
+const sentimentNumbers = ref([0,0,0])
+const updateSentiment = (arr) => {
+  sentimentNumbers.value = arr
+}
+const sentimentTotal = computed(() => {
+  return sentimentNumbers.value.reduce((sum, val) => sum + val, 0)
+})
 
+const totalCount = ref(12543)
+
+const switchtoweb = (topic)=>{
+  window.open(topic.url)
+}
 
 // 处理搜索
-const handleSearch = () => {
+const handleSearch = async () => {
   const trimmed = inputKeyword.value.trim()
 
   if(!trimmed) return
 
   searchKeyword.value = inputKeyword.value
 
-    // 实际项目中这里应该是API调用
-   console.log('搜索关键词:', searchKeyword.value)
+  try {
+    const data = await SomeNewsService.getSomeNews({ keyword: searchKeyword.value })
+
+    hotTopics.value = data // 将结果放入用于展现的变量
+  } catch (err) {
+    console.error('关键词搜索失败：', err.message)
+    hotTopics.value = [] // 显示空状态
+  }
 }
 
-// 刷新数据
-const refreshData = () => {
-  // 模拟API请求后更新数据
-  nextTick(() => {
-    initCharts()
-  })
-}
-
-// 分页变化
-const handlePostPageChange = (val) => {
-  postPage.value = val
-  // 实际项目中这里应该是API调用
-}
-
-const handleCommentPageChange = (val) => {
-  commentPage.value = val
-  // 实际项目中这里应该是API调用
-}
-
-// Tab切换
-const handleTabChange = (tab) => {
-  console.log('切换到标签:', tab.props.name)
-}
 
 // 格式化数字
 const formatNumber = (num) => {
@@ -186,7 +152,7 @@ const formatNumber = (num) => {
 
 // 初始化
 onMounted(() => {
-
+  handleSearch()
 })
 
 
@@ -254,7 +220,8 @@ onMounted(() => {
   font-size: 28px;
   font-weight: bold;
   color: #1a1a1a;
-  margin-bottom: 5px;
+  margin-top: 50px;
+  margin-bottom: 10px;
 }
 
 .stat-compare {

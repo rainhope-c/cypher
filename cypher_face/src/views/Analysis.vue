@@ -53,7 +53,7 @@
               <h3>情感分布</h3>
             </div>
           </template>
-          <SentimentChart :data="sentimentChartData" :height="250"/>
+          <SentimentChart :tag="currentCategory?.name" :height="250"/>
         </el-card>
 
         <el-card class="analysis-card half">
@@ -117,7 +117,7 @@ import { ref, onMounted, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
-import { useSentimentData } from "@/composables/useSentimentData.js";
+
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
 import ElasticServiceforSentiment from "@/api/setimentvalue.js";
@@ -128,7 +128,7 @@ const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
 const rightPanel = ref(null)
 // 使用 composable 函数
-const { sentimentChartData, updateSentimentData } = useSentimentData()
+
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
 
@@ -267,13 +267,6 @@ const changeCategory = async (categoryId) => {
     hotTopics.value = topicCache.value[currentType]
   }
 
-  // 👇 加载对应情感数据
-  const sentimentArray = await ElasticServiceforSentiment.getSentimentStatsByTag(currentType)
-  updateSentimentData({
-    positive: sentimentArray[0],
-    negative: sentimentArray[1],
-    neutral: sentimentArray[2]
-  })
 
   refreshCharts()
   window.scrollTo(0,0)
@@ -312,7 +305,6 @@ onMounted(async () => {
     negative: defaultSentiment[1],
     neutral: defaultSentiment[2]
   })
-
 })
 
 </script>

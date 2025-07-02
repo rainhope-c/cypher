@@ -6,52 +6,35 @@ import WordCloudService from '@/api/wordcloudvalue';
 
 const wordCloudChart = ref(null)
 
-const props = defineProps<{tag:string}>()
+const props = defineProps<{tag?: string,
+  keyword?: string}>()
 
 const wordCloudInstance = ref<echarts.EChartsType | null>(null)
 
-const wordCloudData = ref([
-  { value: 60, name: '人工智能' },
-  { value: 52, name: '机器学习' },
-  { value: 47, name: '深度学习' },
-  { value: 43, name: '大数据' },
-  { value: 40, name: '算法' },
-  { value: 38, name: '数据挖掘' },
-  { value: 36, name: '神经网络' },
-  { value: 34, name: '自然语言处理' },
-  { value: 33, name: '计算机视觉' },
-  { value: 30, name: '模式识别' },
-  { value: 28, name: '强化学习' },
-  { value: 27, name: '迁移学习' },
-  { value: 25, name: '联邦学习' },
-  { value: 24, name: '自动驾驶' },
-  { value: 23, name: '语音识别' },
-  { value: 22, name: '智能推荐' },
-  { value: 21, name: '图神经网络' },
-  { value: 20, name: '机器翻译' },
-  { value: 19, name: '云计算' },
-  { value: 18, name: '边缘计算' },
-  { value: 17, name: '区块链' },
-  { value: 16, name: '物联网' },
-  { value: 15, name: '数字孪生' },
-  { value: 14, name: 'AIGC' },
-  { value: 13, name: '图像生成' },
-  { value: 12, name: 'Transformer' },
-  { value: 11, name: 'BERT' },
-  { value: 10, name: '自动化运维' },
-  { value: 9, name: 'AI芯片' },
-  { value: 8, name: '多模态学习' }
-])
+const wordCloudData = ref([])
 
 // ✅ 加载词云数据函数
-const loadWordCloudData = async (tag: string) => {
+const loadWordCloudData = async () => {
   try {
-    const data = await WordCloudService.getWordValue(tag)
+    const data = await WordCloudService.getWordValue({
+      tag: props.tag,
+      keyword: props.keyword
+    })
     wordCloudData.value = data
     updateChart()
   } catch (error) {
     console.error('词云数据加载失败：', error)
   }
+}
+
+const getSizeRangeByContext = () => {
+  if (props.keyword) {
+    return [15,25] // 推荐词的权重一般比较接近
+  }
+  if (!props.tag || props.tag === '全部') {
+    return [20, 60] // 全部常常数据多但权重小
+  }
+  return [20, 80] // 默认 tag 情况
 }
 
 const updateChart = () => {
@@ -65,7 +48,7 @@ const updateChart = () => {
     series: [{
       type: 'wordCloud',
       gridSize: 15,
-      sizeRange: [20, 60],
+      sizeRange: getSizeRangeByContext(),
       rotationRange: [0, 0],
       shape: 'circle',
       textStyle: {
@@ -77,11 +60,11 @@ const updateChart = () => {
 }
 
 onMounted(() => {
-  loadWordCloudData(props.tag)
+  loadWordCloudData()
 })
 
-watch(() => props.tag, (newTag) => {
-  loadWordCloudData(newTag)
+watch(() => [props.tag,props.keyword], () => {
+  loadWordCloudData()
 })
 </script>
 
