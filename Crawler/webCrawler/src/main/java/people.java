@@ -73,6 +73,9 @@ public class people {
         for(Element li:body.getElementsByTag("li")) {
             Element a=li.getElementsByTag("a").first();
             String link=a.absUrl("href");
+            if(!link.endsWith("html")){
+                continue;
+            }
             driver.get(link);
             try{
                 JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;

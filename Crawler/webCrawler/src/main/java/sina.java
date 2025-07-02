@@ -375,6 +375,5 @@ public class sina {
     }
     public static void main(String[] args) {
         System.out.println(updata());
-        System.out.println(getPastNews("2025-07-01"));
     }
 }

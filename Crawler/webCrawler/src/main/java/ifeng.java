@@ -154,6 +154,14 @@ private static List<News> getIfengNews(){
     if (list6 != null) {
         newsList.addAll(getNewsByClass(list6,driver));
     }
+    Element list7 =doc.getElementsByClass("index_hot_box_Ztoic").first();
+    if (list7 != null) {
+        newsList.addAll(getNewsByClass(list7,driver));
+    }
+    Element list8 =doc.getElementsByClass("index_yaowen_center_box_WZYJV").first();
+    if (list8 != null) {
+        newsList.addAll(getNewsByClass(list8,driver));
+    }
     driver.quit();
     return newsList;
 }
