@@ -62,6 +62,7 @@ public class News {
     private String trend;
 
 
+
     public News(String id, String title, String url, String time, String from,
                 String summary, List<String> keywords, String sentiment, String tag, String trend) {
         this.id = isValidObjectId(id) ? new ObjectId(id) : new ObjectId();
@@ -79,4 +80,5 @@ public class News {
     private boolean isValidObjectId(String id) {
         return id != null && ObjectId.isValid(id);
     }
+
 }

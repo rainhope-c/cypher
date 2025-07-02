@@ -1,3 +1,27 @@
+<<<<<<< HEAD
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\config\MongoConfig.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\config\WebConfig.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\controller\HomeController.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\controller\NewsController.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\model\News.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\MongodemoApplication.java
+E:\Projects\project\Cypher\db_part\backend\src\main\java\com\example\mongodemo\repository\NewsRepository.java
+=======
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\config\ElasticConfig.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\controller\ElasticSearchController.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\ElasticApplication.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\exception\GlobalExceptionHandler.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\service\KeywordDataAnalysisService.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\service\TagDataAnalysisService.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\elastic\util\NewsConverter.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\model\News.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\config\MongoConfig.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\config\WebConfig.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\controller\HomeController.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\controller\NewsController.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\MongoApplication.java
+C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\repository\NewsRepository.java
+>>>>>>> db
 D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\config\ElasticConfig.java
 D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\controller\ElasticSearchController.java
 D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\ElasticApplication.java

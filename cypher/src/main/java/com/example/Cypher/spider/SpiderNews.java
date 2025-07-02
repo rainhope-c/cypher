@@ -1,12 +1,12 @@
 package com.example.Cypher.spider;
 
-public class News {
+public class SpiderNews {
     private String title;
     private String source;
     private String date;
     private String content;
     private String url;
-    public News(String title, String source, String time, String content,String url) {
+    public SpiderNews(String title, String source, String time, String content, String url) {
         this.title = title;
         this.source = source;
         this.date = time;

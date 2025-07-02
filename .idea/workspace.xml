@@ -5,7 +5,110 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bbc1ff14-aecd-4a73-9c1e-5d26a17a7e05" name="更改" comment="">
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+      <change afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/people.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/.idea/backend_manage.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/.vscode/extensions.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/public/vite.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/server/server.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/App.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/api/hotspot.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/assets/vue.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/main.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/router/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/style.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/src/views/HotspotManagement.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend_manage/backend_manage/vite.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher/src/main/resources/out/ai-2025-06-30_10-33-47.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/assets/images/news1.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/assets/images/news2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/assets/images/news3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/assets/images/news4.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/composables/useHotContentData.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cypher_face/src/composables/useHotSearchData.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/.idea/db_part.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/Application.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/MongoDBController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/backend/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/.vscode/extensions.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/public/vite.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/src/App.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/src/api/mongoApi.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/src/assets/vue.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/src/components/MongoImporter.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/src/main.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db_part/frontend/vite.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< HEAD
+      <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/chinaNews.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/sina.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/sina.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/xueXI.java" beforeDir="false" afterPath="$PROJECT_DIR$/Crawler/webCrawler/src/main/java/xueXI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/ai.json" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/ai.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/resources/out/ai.json" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/resources/out/ai.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/App.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/App.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/assets/images/news1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/components/RefreshButton.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/components/RefreshButton.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/store/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/store/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/views/Analysis.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/views/Analysis.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/views/HeadLine.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/views/HeadLine.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/views/Home.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/views/Home.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher_face/src/views/Search.vue" beforeDir="false" afterPath="$PROJECT_DIR$/cypher_face/src/views/Search.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/backend_manage/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/src/main/java/es_part/es_search.java" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/es_part/es_search.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/src/main/java/mongod_part/MongoDBExample.java" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/MongoDBExample.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/src/main/java/mongod_part/MongoDBJsonImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/java/mongod_part/MongoDBJsonImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db_part/src/main/resources/sina20250501.json" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/backend/src/main/resources/sina20250501.json" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/cnNews20250630.json" beforeDir="false" afterPath="$PROJECT_DIR$/cnNews20250630.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" afterDir="false" />
+>>>>>>> cyx
+=======
+>>>>>>> wr
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+<<<<<<< HEAD
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+=======
+>>>>>>> cypher_face
+<<<<<<< HEAD
+=======
       <change beforePath="$PROJECT_DIR$/db_part/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/db_part/.idea/workspace.xml" afterDir="false" />
+>>>>>>> db
+=======
+>>>>>>> cyx
+>>>>>>> wr
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,6 +144,10 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> db
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
@@ -55,9 +162,14 @@
     &quot;Spring Boot.CypherApplication (1).executor&quot;: &quot;Run&quot;,
     &quot;Spring Boot.CypherApplication.executor&quot;: &quot;Run&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+<<<<<<< HEAD
+    &quot;git-widget-placeholder&quot;: &quot;cyx&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Code/DaEr_shixun/task/cypher&quot;,
+=======
     &quot;git-widget-placeholder&quot;: &quot;cypher__face&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/19272/Desktop/cypher&quot;,
+>>>>>>> db
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -66,6 +178,45 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
     &quot;应用程序.CypherApplication.executor&quot;: &quot;Run&quot;
+<<<<<<< HEAD
+=======
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Notification.DisplayName-DoNotAsk-DatabaseConfigFileWatcher.found": "找到数据库连接形参",
+    "Notification.DoNotAsk-DatabaseConfigFileWatcher.found": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.CypherApplication (1).executor": "Run",
+    "Spring Boot.CypherApplication.executor": "Run",
+<<<<<<< HEAD
+<<<<<<< HEAD
+    "git-widget-placeholder": "正在合并 master",
+=======
+    "git-widget-placeholder": "cyx",
+>>>>>>> cyx
+    "last_opened_file_path": "E:/Projects/project/Cypher/cypher/src/main/resources",
+=======
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "cypher__face",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/19272/Desktop/cypher",
+>>>>>>> cyx
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true",
+    "应用程序.CypherApplication.executor": "Run"
+>>>>>>> cypher_face
+=======
+>>>>>>> db
   }
 }</component>
   <component name="ReactorSettings">
@@ -84,7 +235,7 @@
   <component name="RunManager" selected="Spring Boot.CypherApplication (1)">
     <configuration name="CypherApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
-      <module name="Cypher" />
+      <module name="cypher" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.Cypher.CypherApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -104,14 +255,6 @@
       <item itemvalue="Spring Boot.CypherApplication (1)" />
       <item itemvalue="Spring Boot.CypherApplication" />
     </list>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
-        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="默认任务">
@@ -135,11 +278,28 @@
       <workItem from="1751072360873" duration="15744000" />
       <workItem from="1751100524706" duration="2009000" />
       <workItem from="1751185495713" duration="1212000" />
+<<<<<<< HEAD
+      <workItem from="1751245426710" duration="5466000" />
+=======
       <workItem from="1751245426710" duration="17483000" />
+<<<<<<< HEAD
+>>>>>>> cyx
+=======
       <workItem from="1751276933592" duration="28000" />
       <workItem from="1751277000362" duration="1258000" />
+<<<<<<< HEAD
+      <workItem from="1751331397535" duration="1019000" />
+=======
       <workItem from="1751332021911" duration="51000" />
+<<<<<<< HEAD
+>>>>>>> cypher_face
+<<<<<<< HEAD
+=======
       <workItem from="1751336031830" duration="8000" />
+>>>>>>> db
+=======
+>>>>>>> cyx
+>>>>>>> wr
     </task>
     <servers />
   </component>

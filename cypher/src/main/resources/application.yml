@@ -1,0 +1,15 @@
+server:
+  port: 8080  # 指定端口，避免与Mongo应用冲突
+
+spring:
+  elasticsearch:
+    uris: https://8.148.74.44:9200
+    username: elastic
+    password: vS-f449_ukiyJ2e9A7if
+    ssl:
+      verification-mode: none  # 禁用SSL证书验证(开发环境使用)
+
+# 自定义配置(可选)
+app:
+  elasticsearch:
+    index: news

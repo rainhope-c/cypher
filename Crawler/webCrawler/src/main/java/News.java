@@ -11,7 +11,9 @@ public class News {
         this.content = content;
         this.url = url;
     }
-
+    // 无参构造函数
+    public News() {
+    }
     // Getters and Setters
     public String getTitle() {
         return title;
