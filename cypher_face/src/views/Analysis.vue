@@ -120,6 +120,7 @@ import SentimentChart from "@/components/SentimentChart.vue";
 import { useSentimentData } from "@/composables/useSentimentData.js";
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
+import ElasticServiceforSentiment from "@/api/setimentvalue.js";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
@@ -128,23 +129,22 @@ const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 const { sentimentChartData, updateSentimentData } = useSentimentData()
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
-// 初始化情感数据
-updateSentimentData({ positive: 65, neutral: 15, negative: 20 })
+
 
 // 分类数据（包含分类映射关系）
 const categories = ref([
-  { id: 'all', name: '全部', count: 0, type: 'all' },
-  { id: 'life', name: '民生', count: 0, type: '民生' },
-  { id: 'policy', name: '时政', count: 0, type: '时政' },
-  { id: 'finance', name: '财经', count: 0, type: '财经' },
-  { id: 'tech', name: '科技', count: 0, type: '科技' },
-  { id: 'ent', name: '文娱', count: 0, type: '文娱' },
-  { id: 'disaster', name: '灾害', count: 0, type: '灾害' },
-  { id: 'env', name: '环保', count: 0, type: '环保' },
-  { id: 'military', name: '军事', count: 0, type: '军事' }
+  { id: '全部', name: '全部', count: 0, type: '全部' },
+  { id: '民生', name: '民生', count: 0, type: '民生' },
+  { id: '时政', name: '时政', count: 0, type: '时政' },
+  { id: '财经', name: '财经', count: 0, type: '财经' },
+  { id: '科技', name: '科技', count: 0, type: '科技' },
+  { id: '文娱', name: '文娱', count: 0, type: '文娱' },
+  { id: '灾害', name: '灾害', count: 0, type: '灾害' },
+  { id: '环保', name: '环保', count: 0, type: '环保' },
+  { id: '军事', name: '军事', count: 0, type: '军事' }
 ])
 
-const activeCategory = ref('all')
+const activeCategory = ref('全部')
 const currentCategory = ref(null)
 
 // 分类标签颜色映射
@@ -178,7 +178,7 @@ const formattedHotTopics = computed(() => {
 
 // 筛选后的主题数据
 const filteredTopics = computed(() => {
-  if (activeCategory.value === 'all') {
+  if (activeCategory.value === '全部') {
     return formattedHotTopics.value
   }
   const currentType = categories.value.find(c => c.id === activeCategory.value)?.type
@@ -188,7 +188,7 @@ const filteredTopics = computed(() => {
 // 初始化分类计数
 const initCategoryCounts = () => {
   categories.value.forEach(cat => {
-    if (cat.id === 'all') {
+    if (cat.id === '全部') {
       cat.count = hotTopics.value.length
     } else {
       cat.count = hotTopics.value.filter(
@@ -245,9 +245,22 @@ const initCharts = () => {
 }
 
 // 切换分类
-const changeCategory = (categoryId) => {
+const changeCategory = async (categoryId)  => {
   activeCategory.value = categoryId
   currentCategory.value = categories.value.find(c => c.id === categoryId)
+
+  // 1. 获取真实分类名
+  const currentType = currentCategory.value?.type || ''
+
+  // 2. 调用后端接口获取情感值
+  const sentimentArray = await ElasticServiceforSentiment.getSentimentStatsByTag(currentType)
+
+  // 3. 转换为对象格式并更新图表展示数据
+  updateSentimentData({
+    positive: sentimentArray[0],
+    negative: sentimentArray[1],
+    neutral: sentimentArray[2]
+  })
   refreshCharts()
 }
 
@@ -268,10 +281,19 @@ const getTagType = (count) => {
 }
 
 // 初始化
-onMounted(() => {
+onMounted(async () => {
   initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
+
+  // 初始化情感数据（默认分类类型）
+  const defaultType = currentCategory.value?.type || ''
+  const defaultSentiment = await ElasticServiceforSentiment.getSentimentStatsByTag(defaultType)
+  updateSentimentData({
+    positive: defaultSentiment[0],
+    negative: defaultSentiment[1],
+    neutral: defaultSentiment[2]
+  })
   fetchNews()
 })
 
