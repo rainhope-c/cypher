@@ -292,7 +292,7 @@ public class sina {
             //合并两个list
             newsList.addAll(newsList2);
             newsList.removeIf(Objects::isNull);
-            String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
+            String filePath = "src/main/resources/" + "SinaNews" + dateStr + ".json";
             File file = new File(filePath);
 
             // 检查文件是否存在，如果不存在，则创建
@@ -375,6 +375,6 @@ public class sina {
     }
     public static void main(String[] args) {
         System.out.println(updata());
-
+        System.out.println(getPastNews("2025-07-01"));
     }
 }
