@@ -22,3 +22,17 @@ C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\co
 C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\MongoApplication.java
 C:\Users\19272\Desktop\cypher\db_part\backend\src\main\java\com\example\mongo\repository\NewsRepository.java
 >>>>>>> db
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\config\ElasticConfig.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\controller\ElasticSearchController.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\ElasticApplication.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\exception\GlobalExceptionHandler.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\service\KeywordDataAnalysisService.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\service\TagDataAnalysisService.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\elastic\util\NewsConverter.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\model\News.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\config\MongoConfig.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\config\WebConfig.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\controller\HomeController.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\controller\NewsController.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\MongoApplication.java
+D:\Code\DaEr_shixun\task\cypher\db_part\backend\src\main\java\com\example\mongo\repository\NewsRepository.java
