@@ -1,7 +1,7 @@
 <template>
   <el-card >
       <div class="card-header">
-        <h1>📰 新闻数据管理系统</h1>
+        <h1>新闻数据管理系统</h1>
       </div>
     <div class="two_button">
       <button class="slice_button" @click="fetchData" :disabled="loading">
@@ -13,9 +13,10 @@
     </div>
   </el-card>
     <div class="article-manager">
-
-
-
+  <AddNewsForm 
+    v-model="showAddForm"
+    @success="handleAddSuccess"
+  />
     <div v-if="error" class="error-message">
       {{ error }}
     </div>
@@ -62,47 +63,66 @@
 <script>
 import { ref } from 'vue';
 import NewsService from '@/api/news.js';
+import AddNewsForm from '@/components/AddNewsForm.vue';
+
 
 export default {
-  setup() {
-    const articles = ref([]);
-    const loading = ref(false);
-    const error = ref(null);
+  components:{
+    AddNewsForm,
+  },
+setup() {
+  const articles = ref([]);
+  const loading = ref(false);
+  const error = ref(null);
+  const showAddForm = ref(false);
 
-    const fetchData = async () => {
-      loading.value = true;
-      error.value = null;
-      try {
-        const data = await NewsService.getAllNews();
-        console.log('API返回数据:', data); // 添加这行
-        articles.value = data;
-      } catch (err) {
-        console.error('完整错误:', err);
-      } finally {
-        loading.value = false;
-      }
-    };
-    // 在调用API的地方添加
-    NewsService.getAllNews()
-        .then(data => console.log('获取数据成功:', data))
-        .catch(err => console.error('完整错误详情:', err));
-
-    fetchData();
-
-    const addDummy = () =>{
-      console.log("添加数据调用正确")
+  const fetchData = async () => {
+    loading.value = true;
+    error.value = null;
+    try {
+      const data = await NewsService.getAllNews();
+      console.log('API返回数据:', data);
+      articles.value = data;
+    } catch (err) {
+      console.error('完整错误:', err);
+    } finally {
+      loading.value = false;
     }
+  };
 
-    const edit = (article) =>{
-      console.log("编辑数据调用正确:article ",article.id)
-    }
+  fetchData();
 
-    const remove = (article) => {
-      console.log("删除数据调用正确:article ",article.id)
-    }
+  const addDummy = () => {
+    console.log("点击了添加按钮"); // ✅ 现在能看到这条日志了
+    showAddForm.value = true;
+  };
 
-    return { articles, loading, error, fetchData, remove, addDummy, edit };
-  }
+  const handleAddSuccess = () => {
+    showAddForm.value = false;  // ✅ 添加成功后关闭表单
+    fetchData();                // ✅ 刷新数据
+  };
+
+  const edit = (article) => {
+    console.log("编辑数据调用正确:article ", article.id);
+  };
+
+  const remove = (article) => {
+    console.log("删除数据调用正确:article ", article.id);
+  };
+
+  return {
+    articles,
+    loading,
+    error,
+    fetchData,
+    remove,
+    addDummy,
+    edit,
+    showAddForm,
+    handleAddSuccess // ✅ 别忘了也要返回这个函数
+  };
+}
+
 
 };
 </script>

@@ -13,13 +13,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class people {
     private static News getDetails(String link,String html) {
-        System.out.println("inside getDetails");
+        System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
         String titleOfNews = "";
@@ -31,7 +30,6 @@ public class people {
         if(article==null) {return null;}
         Element h1=article.getElementsByTag("h1").first();
         titleOfNews=h1.text();
-        System.out.println(titleOfNews);
         Element timeToDeal=article.getElementsByClass("col-1-1").first();
         dateOfNews=timeToDeal.text();
         Element source=timeToDeal.getElementsByTag("a").first();
@@ -39,14 +37,14 @@ public class people {
             sourceOfNews=source.text();
         }
         Element content=article.getElementsByClass("rm_txt_con cf").first();
-        String con="";
+        String text = "";
         if (content != null) {
-            con=content.text();
+            text = content.text();
         }
-        if(!con.isEmpty()) {
-            return new News(titleOfNews, sourceOfNews, dateOfNews, content.text(), link);
+        if(text.length()>80) {
+           text=text.substring(0,80);
         }
-        return null;
+        return new News(titleOfNews,sourceOfNews,dateOfNews,text,linkOfNews);
     }
     private static List<News> getPeople(){
         List<News> peopleNews=new ArrayList<>();
@@ -118,19 +116,52 @@ public class people {
         return peopleNews;
     }
 
-    public static void main(String[] args) {
+    public static String update(){
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+        String dateStr = formatter.format(date);
         try {
-            Date date = new Date();
-            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-            String dateStr = formatter.format(date);
-            List<News> newsList = getPeople();
-            // 使用 Jackson 将 List 转换为 JSON
+            List<News> update_news = getPeople();
+            update_news.removeIf(Objects::isNull);
+            String filePath = "src/main/resources/" + "peopleNews" + dateStr + ".json";
+            File file = new File(filePath);
+
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
             ObjectMapper objectMapper = new ObjectMapper();
-            // 使用 writerWithDefaultPrettyPrinter() 来格式化输出
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File("people" + dateStr + ".json"), newsList);
-        }catch (Exception e) {
+            List<News> existingNewsList = new ArrayList<>();
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+            }
+
+            // 提取已存在的 URL
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<News> newNewsList = update_news.stream()
+                    .filter(news -> !existingUrls.contains(news.getUrl()))
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            return filePath;
+        } catch (Exception e) {
             e.printStackTrace();
         }
+        return null;
+    }
+    public static void main(String[] args) {
+        System.out.println(update());
 
     }
 }

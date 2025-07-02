@@ -35,7 +35,7 @@ public class CypherApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		//spiderService.Spider();
-		//System.out.println("启动自动爬虫任务" );
+		spiderService.Spider();
+		System.out.println("启动自动爬虫任务" );
 	}
 }
