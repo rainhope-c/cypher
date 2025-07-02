@@ -11,12 +11,12 @@ import org.springframework.stereotype.Repository;
 import java.util.Date;
 
 @Repository
-public class NewsInsertRepositoryImpl implements NewsInsertRepository {
+public class NewsManagerRepositoryImpl implements NewsManagerRepository {
 
     private final MongoCollection<Document> collection;
 
-    public NewsInsertRepositoryImpl(MongoClient mongoClient,
-                                    @Value("${spring.data.mongodb.database}") String dbName) {
+    public NewsManagerRepositoryImpl(MongoClient mongoClient,
+                                     @Value("${spring.data.mongodb.database}") String dbName) {
         MongoDatabase database = mongoClient.getDatabase(dbName);
         this.collection = database.getCollection("news");
         System.out.println("NewsInsertRepositoryImpl 初始化完成，集合名: news");
@@ -40,4 +40,16 @@ public class NewsInsertRepositoryImpl implements NewsInsertRepository {
             return null;
         }
     }
+    @Override
+    public boolean deleteNewsByTitle(String title) {
+        try {
+            long deletedCount = collection.deleteMany(new Document("title", title)).getDeletedCount();
+            System.out.println("已删除新闻条数: " + deletedCount);
+            return deletedCount > 0;
+        } catch (Exception e) {
+            System.err.println("删除新闻失败: " + e.getMessage());
+            return false;
+        }
+    }
+
 }
