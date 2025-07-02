@@ -233,7 +233,7 @@ public class AIAnalysisService {
 
     public void testStructuredAnalysis() {
         String jsonContent = null;
-        String resourceName = "cnNews20250701.json";
+        String resourceName = "cnNews20250702.json";
         try {
             ClassPathResource resource = new ClassPathResource(resourceName);
 

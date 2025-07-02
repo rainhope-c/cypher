@@ -1,5 +1,5 @@
 server:
-  port: 8081  # 指定端口，避免与Mongo应用冲突
+  port: 8080  # 指定端口，避免与Mongo应用冲突
 
 spring:
   elasticsearch:
