@@ -1,0 +1,60 @@
+package com.example.Cypher.controller;
+
+import com.example.Cypher.repository.NewsManagerRepository;
+import org.bson.Document;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/news/manager")
+public class NewsManagerController {
+
+    private final NewsManagerRepository newsManagerRepository;
+
+    public NewsManagerController(NewsManagerRepository newsManagerRepository) {
+        this.newsManagerRepository = newsManagerRepository;
+    }
+
+    /**
+     * 插入新闻数据（JSON -> Document）
+     */
+    //插入数据接口
+    //输入数据信息
+//    {
+//        "title": "测试标题",
+//            "url": "https://example.com",
+//            "time": "2025年07月02日",
+//            "from": "人民日报",
+//            "summary": "测试摘要",
+//            "keywords": ["测试", "关键词"],
+//        "sentiment": "正面",
+//            "tag": "测试"
+//    }
+    @PostMapping("/insert")
+    public String insertNews(@RequestBody Map<String, Object> requestBody) {
+        System.out.println("接收到插入请求: " + requestBody);
+
+        Document doc = new Document();
+
+        // 将 Map 中的键值对全部写入 Document
+        for (Map.Entry<String, Object> entry : requestBody.entrySet()) {
+            doc.append(entry.getKey(), entry.getValue());
+        }
+
+        String insertedId = newsManagerRepository.insertNews(doc);
+        return insertedId != null ? "插入成功，ID: " + insertedId : "插入失败";
+    }
+
+    //删除数据接口
+    //输入 数据的title
+    //用户选择数据并点击删除->调用该接口并把数据的title传进来
+    //参数报错可能是因为需要对参数进行URL编码
+    @DeleteMapping("/delete")
+    public String deleteByTitle(@RequestParam("title") String title) {
+        System.out.println("接收到删除请求，title: " + title);
+        boolean success = newsManagerRepository.deleteNewsByTitle(title);
+        return success ? "删除成功: " + title : "删除失败或未找到: " + title;
+    }
+
+}
