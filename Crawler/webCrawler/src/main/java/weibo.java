@@ -1,19 +1,35 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.openqa.selenium.Cookie;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
+import java.time.Duration;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class weibo {
+    static class Answer {
+        public String name;
+        public String summary;
 
+        public Answer(String name, String summary) {
+            this.name = name;
+            this.summary = summary;
+        }
+    }
+
+    private String name;
+    private String summary;
     private static Set<Cookie> getCookies(){
 
         String cookieString="SCF: Ao0vQjX2pRmst8_QY9Bw-p_XuurW_QDNmvfB9hnq1Zk_YfBIMmQo9YzB87ur4UTCPEq_UGI5MVGxh-uJVP5Jzyc.\n" +
@@ -45,15 +61,28 @@ public class weibo {
 
         return cookies;
     }
-    private static String[] getHot(String html){
+    private static List<String> getHot(String html){
+       List<String> hots = new ArrayList<>();
         Document doc= Jsoup.parse(html);
-        
-
-        return null;
+        Elements topics=doc.getElementsByTag("tr");
+        for(Element topic:topics){
+            Element a=topic.getElementsByTag("a").first();
+            if (a != null) {
+                String text=a.text();
+                hots.add(text);
+            }
+        }
+        return hots;
     }
-    //
-    public static String getAIansner(){
-
+    private static Answer getAIanswer(String name,String html){
+        Document doc= Jsoup.parse(html);
+        Element body=doc.getElementsByClass("summarize_text_content").first();
+        if (body != null) {
+            System.out.println("YES");
+            String summary=body.text();
+            return new Answer(name,summary);
+        }
+        return new Answer("","");
     }
     public static void toFile(){
 
@@ -66,15 +95,12 @@ public class weibo {
         try {
             // 打开微博首页
             driver.get(" https://weibo.com/favicon.ico");
-
             // 加载并设置之前保存的 Cookie
             Set<Cookie> cookies = getCookies();  // 假设你从文件或数据库加载了 cookies
-
             // 注入每个 Cookie
             for (Cookie cookie : cookies) {
                 driver.manage().addCookie(cookie);
             }
-
             // 刷新页面，确保 Cookie 生效
             driver.get("https://weibo.com");
 
@@ -82,10 +108,31 @@ public class weibo {
             e.printStackTrace();
         }
         driver.get("https://s.weibo.com/top/summary?click_from=index_rank_more&cate=realtimehot");
-
         String html=driver.getPageSource();
-        String[] hots=getHot(html);
+        List<String> hots=getHot(html);
+        List<Answer> answers=new ArrayList<>();
+        for (String hot:hots){
+            System.out.println(hot);
+            driver.get("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
+            try{
+                JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
+                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+                wait.until(driver1 -> jsExecutor.executeScript("return document.readyState").equals("complete"));
+            }catch(Exception e){
+                e.printStackTrace();
+            }
+            html=driver.getPageSource();
+            answers.add(getAIanswer(hot,html));
+        }
+
         driver.quit();
+
+        // 使用 Jackson 序列化 List 为 JSON 并写入文件
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+        String dateStr = formatter.format(date);
+      
     }
 
     public static void main(String[] args) {
