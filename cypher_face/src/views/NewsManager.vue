@@ -98,6 +98,7 @@
 import { ref, onMounted } from 'vue'
 import NewsForm from '@/components/NewsForm.vue'
 import NewsService from '@/api/news.js'
+import {ElMessage,ElMessageBox} from "element-plus";
 
 // 数据
 const articles = ref([])
@@ -158,8 +159,34 @@ const edit = (article) => {
 }
 
 // 删除新闻（暂未实现）
-const remove = (article) => {
-  console.log('删除数据调用正确: article.title =', article.title)
+const remove = async (article) => {
+  try {
+    await ElMessageBox.confirm(
+        `确定要删除《${article.title}》这条新闻吗？`,
+        '删除确认',
+        {
+          confirmButtonText: '删除',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }
+    )
+
+    const result = await NewsService.deleteNewsByTitle(article.title)
+    console.log("删除接口返回：", result)
+
+    if (result.includes('删除成功')) {
+      ElMessage.success(result)
+      fetchData() // 刷新表格数据
+    } else {
+      ElMessage.warning(result)
+    }
+
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('删除请求失败:', error)
+      ElMessage.error('删除失败，请稍后重试')
+    }
+  }
 }
 </script>
 

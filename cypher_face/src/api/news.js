@@ -113,8 +113,15 @@ const NewsService = {
             console.error('[getAllNews Failed]', error);
             throw new Error(`获取新闻失败: ${error.message}`);
         }
-    }
-
+    },
+    async deleteNewsByTitle(title) {
+        const res = await axios.delete('/api/news/manager/delete', {
+            params: {
+                title // ?title=...
+            }
+        })
+        return res.data // 👉 这里是字符串
+    },
 };
 
 
