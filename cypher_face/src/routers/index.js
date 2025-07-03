@@ -12,10 +12,10 @@ import NewsManager from "@/views/NewsManager.vue";
 const routes = [
     {path: '/',component: MainLayout,
         children :[    {path: '',component:Home },
-            {path: '/search', component:Search},
-            {path:'/timeline',component: TimeLine},
-            {path:'/headline',component: HeadLine},
-            {path:'/analysis',component: Analysis}]
+            {path: 'search', component:Search},
+            {path:'timeline',component: TimeLine},
+            {path:'headline',component: HeadLine},
+            {path:'analysis',component: Analysis}]
     },
     {path: '/back',component: EmptyLayout,
     children:

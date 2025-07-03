@@ -61,7 +61,7 @@
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in internationalHotList" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in internationalHotList.slice(-3).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -75,7 +75,7 @@
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in entertainmentHotList" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in entertainmentHotList.slice(-3).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -89,7 +89,7 @@
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in techHotList" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in techHotList.slice(-3).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -103,27 +103,14 @@
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in civilHotList" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in civilHotList.slice(-3).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
           </div>
         </div>
       </div>
-      <footer class="site-footer">
-        <div class="footer-container">
-          <div class="footer-links">
-            <a href="#">关于我们</a>
-            <a href="#">联系方式</a>
-            <a href="#">版权声明</a>
-            <a href="#">广告服务</a>
 
-          </div>
-          <div class="copyright">
-            Copyright © 2025 珞珈 All Rights Reserved
-          </div>
-        </div>
-      </footer>
     </div>
 
   </div>

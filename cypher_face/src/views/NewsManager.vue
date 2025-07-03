@@ -4,7 +4,9 @@
     <div class="card-header">
       <h1 class="title">新闻数据管理系统</h1>
     </div>
-
+    <el-button @click="goBackHome">
+      返回首页
+    </el-button>
     <div class="two_button">
       <el-button :loading="loading" @click="fetchData">
         🔄 刷新数据
@@ -99,7 +101,12 @@ import { ref, onMounted } from 'vue'
 import NewsForm from '@/components/NewsForm.vue'
 import NewsService from '@/api/news.js'
 import {ElMessage,ElMessageBox} from "element-plus";
+import {useRouter} from "vue-router";
+const router = useRouter()
 
+const goBackHome =() =>{
+  router.push('/')
+}
 // 数据
 const articles = ref([])
 const loading = ref(false)
