@@ -25,9 +25,7 @@ public class SpiderController {
     @PostMapping("/crawl")
     public ResponseEntity<Map<String,Object>> crawl(@RequestBody SpiderRequest request){
         try{
-            //String taskId=spiderService.submitCrawlTask(request);
             Map<String,Object> response = new HashMap<>();
-            //response.put("data", Collections.singletonMap("taskId", taskId));
             return ResponseEntity.ok(response);
         }catch(Exception e){
             Map<String, Object> errorResponse = new HashMap<>();
