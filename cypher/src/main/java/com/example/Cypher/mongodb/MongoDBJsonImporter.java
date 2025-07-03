@@ -1,33 +1,38 @@
 package com.example.Cypher.mongodb;
 
-import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
+import org.springframework.stereotype.Component;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.JSONTokener;
 import java.io.File;
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.json.JSONTokener;
 
+@Component
 public class MongoDBJsonImporter {
 
-    public static void ImportJson() {
-        String mongoUri = "mongodb://admin:123456@8.148.74.44:27017/admin?authSource=admin";
-        String dbName = "cypher_db";
-        String collectionName = "test_collection";
-        String jsonFilePath = "ai-2025-07-01_10-22-18.json";
+    private final MongoClient mongoClient;
 
-        try (MongoClient mongoClient = MongoClients.create(mongoUri)) {
-            MongoDatabase database = mongoClient.getDatabase(dbName);
+    // 通过构造函数注入MongoClient
+    public MongoDBJsonImporter(MongoClient mongoClient) {
+        this.mongoClient = mongoClient;
+    }
+
+    public ImportResult importJson(String collectionName, String jsonFilePath) {
+        ImportResult result = new ImportResult();
+
+        try {
+            MongoDatabase database = mongoClient.getDatabase("cypher_db");
             MongoCollection<Document> collection = database.getCollection(collectionName);
 
             // 验证文件路径
             File jsonFile = new File(jsonFilePath);
-            System.out.println("文件绝对路径: " + jsonFile.getAbsolutePath());
+            result.setFilePath(jsonFile.getAbsolutePath());
 
             if (!jsonFile.exists()) {
                 throw new RuntimeException("文件不存在: " + jsonFile.getAbsolutePath());
@@ -36,34 +41,51 @@ public class MongoDBJsonImporter {
             List<Document> documents = readJsonFile(jsonFilePath);
             if (!documents.isEmpty()) {
                 collection.insertMany(documents);
-                System.out.println("成功插入 " + documents.size() + " 条文档");
+                result.setSuccess(true);
+                result.setDocumentCount(documents.size());
             }
         } catch (Exception e) {
-            System.err.println("发生错误: " + e.getMessage());
+            result.setSuccess(false);
+            result.setError(e.getMessage());
             e.printStackTrace();
         }
+
+        return result;
     }
 
-    private static List<Document> readJsonFile(String filePath) throws Exception {
+    private List<Document> readJsonFile(String filePath) throws Exception {
         List<Document> documents = new ArrayList<>();
-        FileReader fileReader = new FileReader(filePath);
+        try (FileReader fileReader = new FileReader(filePath)) {
+            JSONTokener tokener = new JSONTokener(fileReader);
+            Object json = tokener.nextValue();
 
-        // 使用JSONTokener解析文件内容
-        JSONTokener tokener = new JSONTokener(fileReader);
-        Object json = tokener.nextValue();
-
-        if (json instanceof JSONObject) {
-            // 处理单个JSON对象
-            documents.add(Document.parse(json.toString()));
-        } else if (json instanceof JSONArray) {
-            // 处理JSON数组
-            JSONArray array = (JSONArray) json;
-            for (int i = 0; i < array.length(); i++) {
-                documents.add(Document.parse(array.getJSONObject(i).toString()));
+            if (json instanceof JSONObject) {
+                documents.add(Document.parse(json.toString()));
+            } else if (json instanceof JSONArray) {
+                JSONArray array = (JSONArray) json;
+                for (int i = 0; i < array.length(); i++) {
+                    documents.add(Document.parse(array.getJSONObject(i).toString()));
+                }
             }
         }
-
-        fileReader.close();
         return documents;
+    }
+
+    // 结果封装类
+    public static class ImportResult {
+        private boolean success;
+        private int documentCount;
+        private String filePath;
+        private String error;
+
+        // getters and setters
+        public boolean isSuccess() { return success; }
+        public void setSuccess(boolean success) { this.success = success; }
+        public int getDocumentCount() { return documentCount; }
+        public void setDocumentCount(int documentCount) { this.documentCount = documentCount; }
+        public String getFilePath() { return filePath; }
+        public void setFilePath(String filePath) { this.filePath = filePath; }
+        public String getError() { return error; }
+        public void setError(String error) { this.error = error; }
     }
 }
