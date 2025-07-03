@@ -57,7 +57,7 @@
         <!-- 国际热搜 -->
         <div class="category-panel">
           <div class="category-header">
-            <h3>国际热搜</h3>
+            <h3>财经热搜</h3>
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
@@ -71,7 +71,7 @@
         <!-- 娱乐热搜 -->
         <div class="category-panel">
           <div class="category-header">
-            <h3>娱乐热搜</h3>
+            <h3>文娱热搜</h3>
             <a href="#" @click.prevent="loadMore">更多 ></a>
           </div>
           <div class="hot-list-content">
