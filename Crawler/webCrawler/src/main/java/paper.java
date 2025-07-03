@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class paper {
-    public static News getDetails(String link, String htmltext) throws IOException{
+    public static SpiderNews getDetails(String link, String htmltext) throws IOException{
         Document doc= Jsoup.parse(htmltext);
         Element text=doc.getElementsByClass("index_wrapper__L_zqV").first();
         if (text != null) {
@@ -29,8 +29,8 @@ public class paper {
         return null;
     }
 
-    public static List<News> getSinaNews() throws IOException{
-        List<News> newsList = new ArrayList<>();
+    public static List<SpiderNews> getSinaNews() throws IOException{
+        List<SpiderNews> spiderNewsList = new ArrayList<>();
 
 
         WebDriver driver = null;
