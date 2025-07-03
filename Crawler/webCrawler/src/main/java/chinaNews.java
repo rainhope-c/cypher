@@ -89,6 +89,9 @@ public class chinaNews {
             Elements newsList1 = newsPart1.getElementsByTag("a");
             for (Element item : newsList1) {
                 String link=item.absUrl("href");
+                if(!link.endsWith("shtml")){
+                    continue;
+                }
                 News news = getDetails(link);
                 if(news!=null){
                     newsList.add(news);
@@ -104,6 +107,9 @@ public class chinaNews {
                     String link= null;
                     if (a != null) {
                         link = a.absUrl("href");
+                        if(!link.endsWith("shtml")){
+                            continue;
+                        }
                         if(!link.isEmpty()){
                             News news = getDetails(link);
                             if(news!=null){
@@ -236,6 +242,7 @@ public class chinaNews {
 
     public static void main(String[] args) {
         System.out.println(update());
+        System.out.println(getPastNews("2025-07-02"));
     }
 
 
