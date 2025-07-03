@@ -17,7 +17,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class ifeng {
-private  static News getDetails(String link,String html){
+private  static SpiderNews getDetails(String link, String html){
 
     System.out.println(link);
     String dateOfNews = "";
@@ -47,7 +47,7 @@ private  static News getDetails(String link,String html){
         if (text != null && text.length() > 80) {
             text = text.substring(0, 80);
         }
-        return new News(titleOfNews,sourceOfNews,dateOfNews,text,link);
+        return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,text,link);
     }
     body=doc.getElementsByClass("index_artical_-6O-z").first();
     if(body!=null){
@@ -72,12 +72,12 @@ private  static News getDetails(String link,String html){
         if (text != null && text.length() > 80) {
             text = text.substring(0, 80);
         }
-        return new News(titleOfNews,sourceOfNews,dateOfNews,text,link);
+        return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,text,link);
     }
     return null;
 }
-private static List<News> getNewsByClass(Element list,WebDriver driver) {
-    List<News> newsList = new ArrayList<>();
+private static List<SpiderNews> getNewsByClass(Element list, WebDriver driver) {
+    List<SpiderNews> spiderNewsList = new ArrayList<>();
     Elements elements = list.getElementsByTag("a");
     for (Element element : elements) {
         String link = element.attr("href");
@@ -103,12 +103,12 @@ private static List<News> getNewsByClass(Element list,WebDriver driver) {
             e.printStackTrace();
         }
         String html = driver.getPageSource();
-        newsList.add(getDetails(link, html));
+        spiderNewsList.add(getDetails(link, html));
     }
-    return newsList;
+    return spiderNewsList;
 }
-private static List<News> getIfengNews(){
-    List<News> newsList = new ArrayList<>();
+private static List<SpiderNews> getIfengNews(){
+    List<SpiderNews> spiderNewsList = new ArrayList<>();
     String url="https://www.ifeng.com/";
     WebDriver driver = null;
     //webDriver
@@ -132,37 +132,37 @@ private static List<News> getIfengNews(){
     String className="index_news_box_pyoJA clearfix";
     Element list1=doc.getElementsByClass("index_news_box_pyoJA clearfix").first();
     if (list1 != null) {
-        newsList.addAll(getNewsByClass(list1,driver));
+        spiderNewsList.addAll(getNewsByClass(list1,driver));
     }
     Element lsit2=doc.getElementsByClass("index_news_box_Q-yW- clearfix").first();
     if (lsit2 != null) {
-        newsList.addAll(getNewsByClass(lsit2,driver));
+        spiderNewsList.addAll(getNewsByClass(lsit2,driver));
     }
     Element list3=doc.getElementsByClass("index_news_box_vSZIT clearfix").first();
     if (list3 != null) {
-        newsList.addAll(getNewsByClass(list3,driver));
+        spiderNewsList.addAll(getNewsByClass(list3,driver));
     }
     Element lsit4=doc.getElementsByClass("index_news_box_vXDGr clearfix").first();
     if (lsit4 != null) {
-        newsList.addAll(getNewsByClass(lsit4,driver));
+        spiderNewsList.addAll(getNewsByClass(lsit4,driver));
     }
     Element list5=doc.getElementsByClass("index_news_box_e0RBP clearfix").first();
     if (list5 != null) {
-        newsList.addAll(getNewsByClass(list5,driver));
+        spiderNewsList.addAll(getNewsByClass(list5,driver));
     }
     Element list6 =doc.getElementsByClass("index_news_box_-bQNm clearfix").first();
     if (list6 != null) {
-        newsList.addAll(getNewsByClass(list6,driver));
+        spiderNewsList.addAll(getNewsByClass(list6,driver));
     }
     driver.quit();
-    return newsList;
+    return spiderNewsList;
 }
 public static String update(){
     Date date = new Date();
     SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
     String dateStr = formatter.format(date);
     try {
-        List<News> update_news = getIfengNews();
+        List<SpiderNews> update_news = getIfengNews();
         update_news.removeIf(Objects::isNull);
 
 
@@ -175,28 +175,28 @@ public static String update(){
         }
 
         ObjectMapper objectMapper = new ObjectMapper();
-        List<News> existingNewsList = new ArrayList<>();
+        List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
 
         // 如果文件非空，先读取已有内容
         if (file.length() > 0) {
-            existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+            existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
         }
 
         // 提取已存在的 URL
-        Set<String> existingUrls = existingNewsList.stream()
-                .map(News::getUrl)
+        Set<String> existingUrls = existingSpiderNewsList.stream()
+                .map(SpiderNews::getUrl)
                 .collect(Collectors.toSet());
 
         // 过滤出新内容
-        List<News> newNewsList = update_news.stream()
+        List<SpiderNews> newSpiderNewsList = update_news.stream()
                 .filter(news -> !existingUrls.contains(news.getUrl()))
                 .toList();
 
         // 合并新内容
-        existingNewsList.addAll(newNewsList);
+        existingSpiderNewsList.addAll(newSpiderNewsList);
 
         // 最后统一写入，防止前面覆盖
-        objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+        objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
         return filePath;
     } catch (Exception e) {
         e.printStackTrace();
