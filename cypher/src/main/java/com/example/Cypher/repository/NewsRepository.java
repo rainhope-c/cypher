@@ -93,7 +93,7 @@ public class NewsRepository {
         news.setKeywords(doc.getList("keywords", String.class, new ArrayList<>()));
         news.setSentiment(getStringOrNull(doc, "sentiment"));
         news.setTag(getStringOrNull(doc, "tag"));
-        news.setTrend(getStringOrNull(doc, "trend"));
+        news.setEvent_analysis(getStringOrNull(doc, "event_analysis"));
 
         return news;
     }
