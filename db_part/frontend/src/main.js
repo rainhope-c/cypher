@@ -1,7 +1,7 @@
 import 'modern-css-reset/dist/reset.min.css'
 import { createApp } from 'vue'
 import App from './App.vue'
-import NewsManager from './views/NewsManager.vue'
+import NewsManager from '../../../cypher_face/src/views/NewsManager.vue'
 import router from '@/router/index.js'
 //添加ELement Plus
 import ElementPlus from 'element-plus'
