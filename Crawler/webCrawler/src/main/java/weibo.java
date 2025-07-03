@@ -1,0 +1,94 @@
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.openqa.selenium.Cookie;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Scanner;
+import java.util.Set;
+
+public class weibo {
+
+    private static Set<Cookie> getCookies(){
+
+        String cookieString="SCF: Ao0vQjX2pRmst8_QY9Bw-p_XuurW_QDNmvfB9hnq1Zk_YfBIMmQo9YzB87ur4UTCPEq_UGI5MVGxh-uJVP5Jzyc.\n" +
+                "SUB: _2A25FYZNSDeRhGe5O61UX9yzLzDSIHXVmHqqarDV8PUNbmtAbLVnckW9NdbOYX5Zrdab8MXzo4eh6BC6kKJnXqdb6\n" +
+                "SUBP: 0033WrSXqPxfM725Ws9jqgMF55529P9D9WFQkFrKXoj4Z8OA_ILVc_Jk5JpX5KzhUgL.Fon7ehMcS0zNS0n2dJLoI7_adJH_qPxoIh57S7tt\n" +
+                "ALF: 02_1754099714\n";
+        String domain="weibo.com";
+        Set<Cookie> cookies = new HashSet<>();
+
+        // 将 cookie 字符串按换行符分割成多个键值对
+        String[] cookieArray = cookieString.split("\n");
+
+        for (String cookie : cookieArray) {
+            if (cookie.trim().isEmpty()) continue;
+
+            // 假设每个 cookie 的格式为 "name=value"
+            String[] cookieParts = cookie.split(": ");
+            if (cookieParts.length == 2) {
+                String name = cookieParts[0].trim();
+                String value = cookieParts[1].trim();
+
+                Cookie c = new Cookie.Builder(name, value)
+                        .domain("weibo.com")  // 正确设置 domain
+                        .path("/")            // 合理的路径
+                        .build();
+                cookies.add(c);
+            }
+        }
+
+        return cookies;
+    }
+    private static String[] getHot(String html){
+        Document doc= Jsoup.parse(html);
+        
+
+        return null;
+    }
+    //
+    public static String getAIansner(){
+
+    }
+    public static void toFile(){
+
+        WebDriver driver = null;
+        //webDriver
+        WebDriverManager.chromedriver().setup();
+        ChromeOptions options = new ChromeOptions();
+        driver = new ChromeDriver(options);
+
+        try {
+            // 打开微博首页
+            driver.get(" https://weibo.com/favicon.ico");
+
+            // 加载并设置之前保存的 Cookie
+            Set<Cookie> cookies = getCookies();  // 假设你从文件或数据库加载了 cookies
+
+            // 注入每个 Cookie
+            for (Cookie cookie : cookies) {
+                driver.manage().addCookie(cookie);
+            }
+
+            // 刷新页面，确保 Cookie 生效
+            driver.get("https://weibo.com");
+
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        driver.get("https://s.weibo.com/top/summary?click_from=index_rank_more&cate=realtimehot");
+
+        String html=driver.getPageSource();
+        String[] hots=getHot(html);
+        driver.quit();
+    }
+
+    public static void main(String[] args) {
+        toFile();
+    }
+}
