@@ -1,11 +1,14 @@
 package com.example.Cypher.service; // 假设你的服务包是 service
 
+import com.example.Cypher.config.MongoConfig;
 import com.example.Cypher.model.AIAnalysisResult;
+import com.example.Cypher.mongodb.MongoDBJsonImporter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.mongodb.client.MongoClient;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
@@ -41,6 +44,16 @@ public class AIAnalysisService {
     private String aiModelName;
 
     private WebClient webClient;
+
+    //使用方法
+    // 手动创建MongoClient
+    MongoConfig mongoConfig = new MongoConfig();
+    MongoClient mongoClient = mongoConfig.mongoClient();
+    // 创建依赖组件
+    MongoDBJsonImporter importer = new MongoDBJsonImporter(mongoClient);
+    DataImportService importService = new DataImportService(importer);
+    // 测试文件路径
+
 
     @PostConstruct
     public void init() {
@@ -95,7 +108,7 @@ public class AIAnalysisService {
             2. 格式要求：
                - 严格输出纯JSON数组，无任何额外文本
                - 确保JSON语法正确：双引号、逗号分隔、括号闭合
-               - 若数据量过大导致截断风险，优先保证前N条完整格式（N>=50）
+               - 若数据量过大导致截断风险，优先保证前N条完整格式（N>=20）
             
             3. 内容要求：
                - 摘要补全：用简洁语言概括事件核心（20-50字）
@@ -122,7 +135,7 @@ public class AIAnalysisService {
             
             **重要指令：**
             1. 只输出JSON格式结果，不要任何说明文字
-            2. 如遇截断风险，优先保证至少前50条完整输出
+            2. 如遇截断风险，优先保证至少前20条完整输出
             3. 确保每个字段值都使用双引号包裹
             4. 严格校验JSON语法完整性
             
@@ -189,8 +202,14 @@ public class AIAnalysisService {
                 // 解析并写入文件
                 JsonNode parsedJson = objectMapper.readTree(content);
                 objectMapper.writeValue(filePath.toFile(), parsedJson);
-
+                try{
+                    importService.importNewsData(String.valueOf(filePath));
+                    System.out.println("已成功存入数据库");
+                }catch(Exception e){
+                    System.out.println("存入数据库失败");
+                }
                 System.out.println("AI 原始 JSON 响应已成功保存到: " + filePath);
+
             } else {
                 System.err.println("未找到有效的 content 字段，跳过保存。");
             }
@@ -206,7 +225,7 @@ public class AIAnalysisService {
 
 
     public void testStructuredAnalysis(String filePath) {
-        String jsonContent = null;
+        String jsonContent;
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -219,7 +238,6 @@ public class AIAnalysisService {
                 AIAnalysisResult result = this.analyzeStructuredText(jsonContent).block();
                 if (result != null) {
                     System.out.println("AI分析流程执行完毕。");
-                    // 你可以在这里添加对 result 对象的进一步处理
                 } else {
                     System.out.println("AI分析流程执行完毕，但未返回有效结果。");
                 }

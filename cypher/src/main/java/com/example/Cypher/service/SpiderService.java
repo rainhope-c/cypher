@@ -1,8 +1,11 @@
 package com.example.Cypher.service;
 
+import com.example.Cypher.config.MongoConfig;
+import com.example.Cypher.mongodb.MongoDBJsonImporter;
 import com.example.Cypher.spider.chinaNews;
 import com.example.Cypher.spider.ifeng;
 import com.example.Cypher.spider.sina;
+import com.mongodb.client.MongoClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
@@ -30,6 +33,7 @@ public class SpiderService {
     @Autowired
     private AIAnalysisService aiAnalysisService;
 
+
     @PostMapping("/start_Spider")
     public ResponseEntity<Map<String, Object>> Spider() {
         Map<String, Object> result = new HashMap<>();
@@ -41,6 +45,7 @@ public class SpiderService {
             String filepath2 = ifeng.update();
             System.out.println( "<UNK>" + filepath2 );
             aiAnalysisService.testStructuredAnalysis(filepath2);
+
             return ResponseEntity.ok(result);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代
