@@ -26,6 +26,13 @@ public class weibo {
             this.name = name;
             this.summary = summary;
         }
+        public String getName() {
+            return name;
+        }
+
+        public String getSummary() {
+            return summary;
+        }
     }
 
     private String name;
@@ -76,13 +83,15 @@ public class weibo {
     }
     private static Answer getAIanswer(String name,String html){
         Document doc= Jsoup.parse(html);
-        Element body=doc.getElementsByClass("summarize_text_content").first();
-        if (body != null) {
-            System.out.println("YES");
-            String summary=body.text();
-            return new Answer(name,summary);
+        Elements body=doc.getElementsByClass("summarize_text_content");
+        String summary="";
+        for (Element bodyElement : body) {
+            if (bodyElement != null) {
+                summary+=bodyElement.text();
+            }
         }
-        return new Answer("","");
+        System.out.println(summary);
+        return new Answer(name,summary);
     }
     public static void toFile(){
 
@@ -90,6 +99,7 @@ public class weibo {
         //webDriver
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless");
         driver = new ChromeDriver(options);
 
         try {
@@ -107,32 +117,76 @@ public class weibo {
         }catch (Exception e){
             e.printStackTrace();
         }
+        //ALink_default_2ibt1 HotTopic_tit_eS4fv
+        //https://weibo.com/hot/search
         driver.get("https://s.weibo.com/top/summary?click_from=index_rank_more&cate=realtimehot");
         String html=driver.getPageSource();
         List<String> hots=getHot(html);
         List<Answer> answers=new ArrayList<>();
+        int index=0;
         for (String hot:hots){
+            index++;
+            System.out.println(index);
             System.out.println(hot);
+            System.out.println("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
             driver.get("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
-            try{
-                JavascriptExecutor jsExecutor = (JavascriptExecutor) driver;
-                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+         try{
+             Thread.sleep(2000);
+         }catch (Exception e){
+             e.printStackTrace();
+         }
 
-                wait.until(driver1 -> jsExecutor.executeScript("return document.readyState").equals("complete"));
-            }catch(Exception e){
-                e.printStackTrace();
-            }
             html=driver.getPageSource();
             answers.add(getAIanswer(hot,html));
         }
-
+        for(Answer answer:answers){
+            System.out.println(answer.name);
+            if (answer.summary.isEmpty()) continue;
+            System.out.println(answer.summary);
+        }
         driver.quit();
-
         // 使用 Jackson 序列化 List 为 JSON 并写入文件
         Date date = new Date();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
-      
+        try {
+            String filePath = "src/main/resources/" + "weiboHot" + dateStr + ".json";
+            File file = new File(filePath);
+
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            List<Answer> existingNewsList = new ArrayList<>();
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, Answer[].class)));
+            }
+
+            // 提取已存在的 name（或 summary）
+            Set<String> existingNames = existingNewsList.stream()
+                    .map(Answer::getName)  // 获取 name
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<Answer> update_answer = new ArrayList<>();  // 假设这是新的新闻列表
+            List<Answer> newNewsList = update_answer.stream()
+                    .filter(news -> !existingNames.contains(news.getName()))  // 基于 name 过滤
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            System.out.println("Data written to file: " + filePath);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
     public static void main(String[] args) {
