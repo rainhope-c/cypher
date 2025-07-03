@@ -79,6 +79,7 @@ function normalizeNewsItem(item) {
         keywords: Array.isArray(item.keywords) ? item.keywords : [],
         sentiment: item.sentiment || '中性',
         tag: item.tag || '未分类',
+        analysis: item.event_analysis || '暂无分析',
     };
 }
 
