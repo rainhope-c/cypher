@@ -77,7 +77,7 @@
 
         <div class="hot-content-list">
           <div
-              v-for="item in filteredTopics.slice(-10)"
+              v-for="item in hotTopics.slice(-10).reverse()"
               :key="item.id"
               class="content-item"
               @click="load(item)"
@@ -88,12 +88,13 @@
                 <el-tag
                     size="small"
                     effect="plain"
-                    :type="getCategoryTagType(item.category)"
+                    :type="getCategoryTagType(item.tag)"
+                    style="margin-top: -6px"
                 >
-                  {{ item.category }}
+                  {{ item.tag}}
                 </el-tag>
               </div>
-              <p>{{ item.content }}</p>
+              <p>{{ item.desc }}</p>
               <div class="content-footer">
                 <span class="time">{{ item.time }}</span>
                 <el-tag
@@ -165,28 +166,8 @@ const getCategoryTagType = (category) => {
   return typeMap[category] || ''
 }
 
-// 格式化热门话题数据
-const formattedHotTopics = computed(() => {
-  return hotTopics.value.map(topic => ({
-    id: topic.id,
-    title: topic.title,
-    content: topic.desc,
-    author: topic.author || '系统话题',
-    sentiment: topic.sentiment,
-    time: topic.time,
-    category: topic.tag || '未分类', // 确保有分类字段
-    url:topic.url
-  }))
-})
 
-// 筛选后的主题数据
-const filteredTopics = computed(() => {
-  if (activeCategory.value === '全部') {
-    return formattedHotTopics.value
-  }
-  const currentType = categories.value.find(c => c.id === activeCategory.value)?.type
-  return formattedHotTopics.value.filter(item => item.category === currentType)
-})
+
 
 // 初始化每个分类的总条数（通过情感分布统计 + hotTopics）
 const initCategoryCounts = () => {
@@ -254,13 +235,20 @@ const changeCategory = async (categoryId) => {
 
   const currentType = currentCategory.value?.type || '';
 
-  // 👇 加载内容数据
+  window.scrollTo(0,0)
+  rightPanel.value.scrollTo(0,0)
+
   if (currentType === '全部') {
-    // “全部”默认使用 fetchNews 中的数据（hotTopics 就是全部内容）
-    await fetchNews()
+    // ✅ 在切换到“全部”时，查看是否已经有缓存
+    if (topicCache.value["全部"]) {
+      hotTopics.value = topicCache.value["全部"]
+    } else {
+      const allData = await fetchNews()
+      topicCache.value["全部"] = allData
+    }
   } else {
     if (!topicCache.value[currentType]) {
-      const news = await SomeNewsService.getSomeNews(currentType)
+      const news = await SomeNewsService.getSomeNews({tag:currentType})
       topicCache.value[currentType] = news
     }
 
@@ -268,17 +256,10 @@ const changeCategory = async (categoryId) => {
   }
 
 
-  refreshCharts()
-  window.scrollTo(0,0)
-  rightPanel.value.scrollTo(0,0)
+
 }
 
-// 刷新图表
-const refreshCharts = () => {
-  nextTick(() => {
-    initCharts()
-  })
-}
+
 
 
 // 获取标签类型
@@ -291,20 +272,12 @@ const getTagType = (count) => {
 
 // 初始化
 onMounted(async () => {
-  await fetchNews()
-  hotTopics.value = hotTopics.value
+  const allData = await fetchNews()
+  topicCache.value["全部"] = allData
   await initCategoryCounts()
   currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
   initCharts()
 
-  // 初始化情感数据（默认分类类型）
-  const defaultType = currentCategory.value?.type || ''
-  const defaultSentiment = await ElasticServiceforSentiment.getSentimentStatsByTag(defaultType)
-  updateSentimentData({
-    positive: defaultSentiment[0],
-    negative: defaultSentiment[1],
-    neutral: defaultSentiment[2]
-  })
 })
 
 </script>
@@ -312,7 +285,7 @@ onMounted(async () => {
 <style scoped>
 .topic-analysis-container {
   display: flex;
-  height: 100vh;
+  height: 100%;
   background-color: #f5f7fa;
 }
 
@@ -395,10 +368,6 @@ onMounted(async () => {
   margin: 0;
 }
 
-.total-count {
-  font-size: 14px;
-  color: #909399;
-}
 
 .chart-container {
   width: 100%;
