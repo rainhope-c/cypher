@@ -1,6 +1,7 @@
 package com.example.Cypher.service;
 
 import com.example.Cypher.spider.chinaNews;
+import com.example.Cypher.spider.ifeng;
 import com.example.Cypher.spider.sina;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -24,6 +25,7 @@ import java.util.Map;
 @RequestMapping("/api")
 public class SpiderService {
     private chinaNews chinaNews;
+    private ifeng ifeng;
 
     @Autowired
     private AIAnalysisService aiAnalysisService;
@@ -33,9 +35,12 @@ public class SpiderService {
         Map<String, Object> result = new HashMap<>();
         try {
             // 调用爬虫服务
-            String filepath = chinaNews.update();
-            System.out.println( "<UNK>" + filepath );
-            aiAnalysisService.testStructuredAnalysis(filepath);
+            //String filepath1 = chinaNews.update();
+            //System.out.println( "<UNK>" + filepath1 );
+            //aiAnalysisService.testStructuredAnalysis(filepath1);
+            String filepath2 = ifeng.update();
+            System.out.println( "<UNK>" + filepath2 );
+            aiAnalysisService.testStructuredAnalysis(filepath2);
             return ResponseEntity.ok(result);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代
