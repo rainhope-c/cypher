@@ -21,6 +21,7 @@ public class NewsController {
     @GetMapping
     public List<News> getAllNews() {
         System.out.println("方法被调用了！"); // 添加日志
+
         return newsRepository.findAllNews();
     }
 

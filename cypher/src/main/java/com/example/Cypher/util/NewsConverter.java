@@ -27,7 +27,7 @@ public class NewsConverter {
         news.setKeywords(getListValue(map, "keywords"));
         news.setSentiment(getStringValue(map, "sentiment"));
         news.setTag(getStringValue(map, "tag"));
-        news.setTrend(getStringValue(map, "trend"));
+        news.setEvent_analysis(getStringValue(map, "event_analysis"));
 
         return news;
     }

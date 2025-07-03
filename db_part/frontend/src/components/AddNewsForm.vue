@@ -26,13 +26,7 @@
 
 <script setup>
 import { reactive } from 'vue';
-
-// const props = defineProps({
-//   modelValue: Boolean
-// });
-
 const emit = defineEmits(['update:modelValue', 'success']);
-
 const form = reactive({
   title: '',
   from: '',
