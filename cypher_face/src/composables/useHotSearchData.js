@@ -13,7 +13,7 @@ export function useHotSearchData() {
             const data = await NewsService.getAllNews();
             console.log('获取数据成功:', data);
             console.log('',hotList.value);
-            hotList.value=data.slice(-10);
+            hotList.value=data.slice(-10).reverse();
             console.log('hotList:',hotList.value);
             console.log('data',data);
         } catch (err) {

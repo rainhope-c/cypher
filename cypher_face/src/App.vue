@@ -1,8 +1,5 @@
 <script setup>
-//顶部导航栏
-import NavBar from "@/components/NavBar.vue";
-//数据库更新提示
-import TimeNotification from "@/components/TimeNotification.vue";
+
 //更新定时器
 import {onMounted} from "vue";
 import { runDatabaseUpdate } from '@/utils/updateData'
@@ -33,14 +30,12 @@ onMounted(() => {
 
 <template>
   <div class="app">
-    <TimeNotification/>
-    <NavBar />
     <RouterView></RouterView>
   </div>
 </template>
 
 <style>
 .app {
-  min-height: 100vh;
+  height: 800px;
 }
 </style>

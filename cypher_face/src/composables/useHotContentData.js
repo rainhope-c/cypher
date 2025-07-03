@@ -5,32 +5,10 @@ import NewsService from "@/api/news.js";
  */
 export function useHotContentData() {
     // 热门话题数据
-    const hotTopics = ref([
-        {
-            desc: '中国新能源企业赴海外建厂，给当地带去就业机会，互利共赢提升供应链韧性。',
-            from:"中国新闻网",
-            keywords:["新能源","海外建厂","供应链"],
-            sentiment:'正面',
-            tag: '财经',
-            time:"2025年06月29日13:03",
-            title: '（活力中国调研行）中国新能源企业加速海外建厂 互利共赢提升供应链韧性',
-            url:'https://www.chinanews.com.cn/cj/2025/06-29/10439919.shtml',
-        }
-    ])
+    const hotTopics = ref([])
 
     // 热门贴文数据
-    const hotPosts = ref([
-        {
-            desc: '中国新能源企业赴海外建厂，给当地带去就业机会，互利共赢提升供应链韧性。',
-            from:"中国新闻网",
-            keywords:["新能源","海外建厂","供应链"],
-            sentiment:'正面',
-            tag: '财经',
-            time:"2025年06月29日13:03",
-            title: '（活力中国调研行）中国新能源企业加速海外建厂 互利共赢提升供应链韧性',
-            url:'https://www.chinanews.com.cn/cj/2025/06-29/10439919.shtml',
-        }
-    ])
+    const hotPosts = ref([])
 
     const loading = ref(false)
     // 分页数据
