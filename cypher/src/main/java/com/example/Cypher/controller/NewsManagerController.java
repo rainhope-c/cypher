@@ -52,7 +52,6 @@ public class NewsManagerController {
         boolean success = newsManagerRepository.deleteNewsByTitle(title);
         return success ? "删除成功: " + title : "删除失败或未找到: " + title;
     }
-    // 在 NewsManagerController 类中添加
     /**
      * 更新新闻接口
      * 输入:
