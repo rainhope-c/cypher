@@ -16,7 +16,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class sina {
-    public static SpiderNews getDetails(String link, String htmltext) throws IOException {
+    public static News getDetails(String link, String htmltext) throws IOException {
         System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
@@ -51,7 +51,7 @@ public class sina {
                 {
                     body=body.substring(0,80);
                 }
-                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
@@ -82,7 +82,7 @@ public class sina {
                 if(body.length()>80){
                     body=body.substring(0,80);
                 }
-                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
             Element content2=article2.getElementById("artibody");
             if(content2!=null){
@@ -91,16 +91,16 @@ public class sina {
                  if(body.length()>80){
                     body=body.substring(0,80);
                 }
-                return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
+                return new News(titleOfNews,sourceOfNews,dateOfNews,body,linkOfNews);
             }
 
         }
         return null;
     }
 
-    public static List<SpiderNews> getSinaNews(String url) throws IOException {
+    public static List<News> getSinaNews(String url) throws IOException {
         System.out.println(url);
-        List<SpiderNews> spiderNewsList = new ArrayList<>();
+        List<News> newsList = new ArrayList<>();
 
 
         WebDriver driver;
@@ -148,9 +148,9 @@ public class sina {
                         e.printStackTrace();
                     }
                     String htmltext = driver.getPageSource();
-                    SpiderNews details = getDetails(link, htmltext);
+                    News details = getDetails(link, htmltext);
                             if (details != null) {
-                                spiderNewsList.add(details);
+                                newsList.add(details);
                             }
                 }
             } else {
@@ -179,9 +179,9 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                        SpiderNews details = getDetails(link, htmltext);
+                        News details = getDetails(link, htmltext);
                             if (details != null) {
-                                spiderNewsList.add(details);
+                                newsList.add(details);
                             }
 
                     }
@@ -210,9 +210,9 @@ public class sina {
                             e.printStackTrace();
                         }
                         String htmltext = driver.getPageSource();
-                       SpiderNews details = getDetails(link, htmltext);
+                       News details = getDetails(link, htmltext);
                             if (details != null) {
-                                spiderNewsList.add(details);
+                                newsList.add(details);
                             }
                     }
 
@@ -224,9 +224,9 @@ public class sina {
             }
                 //分类获取新闻
                 Elements listItems = doc.getElementsByClass("part_02 pt_8 clearfix");
-            getEachNews(spiderNewsList, driver, listItems);
+            getEachNews(newsList, driver, listItems);
             listItems = doc.getElementsByClass("part_02 clearfix");
-            getEachNews(spiderNewsList, driver, listItems);
+            getEachNews(newsList, driver, listItems);
         }catch (Exception e) {
                 e.printStackTrace();}
         finally {
@@ -237,10 +237,10 @@ public class sina {
         }
 
         driver.quit();
-        return spiderNewsList;
+        return newsList;
     }
 
-    private static void getEachNews(List<SpiderNews> spiderNewsList, WebDriver driver, Elements listItems) throws IOException {
+    private static void getEachNews(List<News> newsList, WebDriver driver, Elements listItems) throws IOException {
         for (Element item : listItems) {
             Elements linkElements = item.getElementsByClass("list_14");
             for (Element linkElement : linkElements) {
@@ -259,9 +259,9 @@ public class sina {
                     }
                     String htmltext = driver.getPageSource();
                     // 调用 getDetails 仅一次，将结果存储到一个临时变量中
-                    SpiderNews details = getDetails(link, htmltext);
+                    News details = getDetails(link, htmltext);
                     if (details != null) {
-                        spiderNewsList.add(details);
+                        newsList.add(details);
                     }
 
                 }
@@ -285,13 +285,13 @@ public class sina {
             // 爬取上午的新闻
             String amUrl = "https://news.sina.com.cn/head/news" + dateStr + "am.shtml";
             System.out.println(amUrl);
-            List<SpiderNews> spiderNewsList = getSinaNews(amUrl);
+            List<News> newsList = getSinaNews(amUrl);
             // 爬取下午的新闻
             String pmUrl = "https://news.sina.com.cn/head/news" + dateStr + "pm.shtml";;
-            List<SpiderNews> spiderNewsList2 = getSinaNews(pmUrl);
+            List<News> newsList2 = getSinaNews(pmUrl);
             //合并两个list
-            spiderNewsList.addAll(spiderNewsList2);
-            spiderNewsList.removeIf(Objects::isNull);
+            newsList.addAll(newsList2);
+            newsList.removeIf(Objects::isNull);
             String filePath = "src/main/resources/" + "SinaNews" + dateStr + ".json";
             File file = new File(filePath);
 
@@ -301,28 +301,28 @@ public class sina {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
+            List<News> existingNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingSpiderNewsList.stream()
-                    .map(SpiderNews::getUrl)
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<SpiderNews> newSpiderNewsList = spiderNewsList.stream()
+            List<News> newNewsList = newsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingSpiderNewsList.addAll(newSpiderNewsList);
+            existingNewsList.addAll(newNewsList);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
             return filePath;
         }catch (Exception e){
             e.printStackTrace();
@@ -335,7 +335,7 @@ public class sina {
         String dateStr = formatter.format(date);
         String url="https://news.sina.com.cn/";
         try {
-            List<SpiderNews> update_news = getSinaNews(url);
+            List<News> update_news = getSinaNews(url);
             String filePath = "src/main/resources/" + "sinaNews" + dateStr + ".json";
             File file = new File(filePath);
 
@@ -345,28 +345,28 @@ public class sina {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
+            List<News> existingNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingSpiderNewsList.stream()
-                    .map(SpiderNews::getUrl)
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<SpiderNews> newSpiderNewsList = update_news.stream()
+            List<News> newNewsList = update_news.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingSpiderNewsList.addAll(newSpiderNewsList);
+            existingNewsList.addAll(newNewsList);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
             return filePath;
         }catch (Exception e){
             e.printStackTrace();
@@ -374,7 +374,6 @@ public class sina {
         return null;
     }
     public static void main(String[] args) {
-        System.out.println(updata());
-        System.out.println(getPastNews("2025-07-01"));
+        System.out.println(getPastNews("2025-07-02"));
     }
 }

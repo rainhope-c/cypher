@@ -32,7 +32,7 @@ public class xueXI {
         driver = new ChromeDriver(options);
         driver.get("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html");
         try{
-           Thread.sleep(8000);
+           Thread.sleep(5000);
         }catch(Exception e){
             e.printStackTrace();
         }

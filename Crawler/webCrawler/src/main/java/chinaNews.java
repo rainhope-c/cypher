@@ -35,7 +35,7 @@ public class chinaNews {
 
         return null;
     }
-    public static SpiderNews getDetails(String link){
+    public static News getDetails(String link){
         String htmltext="";
         try {
             Document doc = Jsoup.connect(link)
@@ -71,12 +71,12 @@ public class chinaNews {
         {
             bodyText=bodyText.substring(0,80);
         }
-        return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,bodyText,linkOfNews);
+        return new News(titleOfNews,sourceOfNews,dateOfNews,bodyText,linkOfNews);
     }
 
-    public static List<SpiderNews> getCnNews(String url) {
+    public static List<News> getCnNews(String url) {
 
-        List<SpiderNews> spiderNewsList = new ArrayList<>();
+        List<News> newsList = new ArrayList<>();
         try {
             Document doc = Jsoup.connect(url)
                     .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36")
@@ -89,9 +89,13 @@ public class chinaNews {
             Elements newsList1 = newsPart1.getElementsByTag("a");
             for (Element item : newsList1) {
                 String link=item.absUrl("href");
-                SpiderNews spiderNews = getDetails(link);
-                if(spiderNews !=null){
-                    spiderNewsList.add(spiderNews);
+
+                if(!link.endsWith("shtml")){
+                    continue;
+                }
+                News news = getDetails(link);
+                if(news!=null){
+                    SpiderNewsList.add(news);
                 }
             }
 
@@ -104,10 +108,13 @@ public class chinaNews {
                     String link= null;
                     if (a != null) {
                         link = a.absUrl("href");
+                        if(!link.endsWith("shtml")){
+                            continue;
+                        }
                         if(!link.isEmpty()){
-                            SpiderNews spiderNews = getDetails(link);
-                            if(spiderNews !=null){
-                                spiderNewsList.add(spiderNews);
+                            News news = getDetails(link);
+                            if(news !=null){
+                                newsList.add(news);
                             }
                         }
                     }
@@ -120,7 +127,7 @@ public class chinaNews {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return spiderNewsList;
+        return newsList;
     }
     public static String getPastNews(String date) {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -139,12 +146,12 @@ public class chinaNews {
             // 爬取上午的新闻
             String amUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexam.shtml";
             System.out.println(amUrl);
-            List<SpiderNews> spiderNewsList = getCnNews(amUrl);
+            List<News> newsList = getCnNews(amUrl);
             // 爬取下午的新闻
             String pmUrl = "https://www.chinanews.com.cn/history/index/" +yearStr+"/"+monthStr+"/"+ dateStr + "indexpm.shtml";
-            List<SpiderNews> spiderNewsList2 = getCnNews(pmUrl);
+            List<News> newsList2 = getCnNews(pmUrl);
             //合并两个list
-            spiderNewsList.addAll(spiderNewsList2);
+            newsList.addAll(newsList2);
             String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
             File file = new File(filePath);
 
@@ -154,28 +161,28 @@ public class chinaNews {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
+            List<News> existingNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingSpiderNewsList.stream()
-                    .map(SpiderNews::getUrl)
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<SpiderNews> newSpiderNewsList = spiderNewsList.stream()
+            List<News> newNewsList = newsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingSpiderNewsList.addAll(newSpiderNewsList);
+            existingNewsList.addAll(newNewsList);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
             return filePath;
         }catch (Exception e){
             e.printStackTrace();
@@ -188,7 +195,7 @@ public class chinaNews {
         String dateStr = formatter.format(date);
         String url="https://www.chinanews.com.cn/";
         try {
-            List<SpiderNews> update_news = getCnNews(url);
+            List<News> update_news = getCnNews(url);
             String filePath = "src/main/resources/" + "cnNews" + dateStr + ".json";
             File file = new File(filePath);
 
@@ -198,29 +205,29 @@ public class chinaNews {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
+            List<News> existingNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingSpiderNewsList.stream()
-                    .map(SpiderNews::getUrl)
+            Set<String> existingUrls = existingNewsList.stream()
+                    .map(News::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<SpiderNews> newSpiderNewsList = update_news.stream()
+            List<News> newNewsList = update_news.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingSpiderNewsList.addAll(newSpiderNewsList);
-            existingSpiderNewsList.removeIf(Objects::isNull);
+            existingNewsList.addAll(newNewsList);
+            existingNewsList.removeIf(Objects::isNull);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
             return filePath;
         } catch (Exception e) {
             e.printStackTrace();
@@ -236,6 +243,7 @@ public class chinaNews {
 
     public static void main(String[] args) {
         System.out.println(update());
+        System.out.println(getPastNews("2025-07-02"));
     }
 
 

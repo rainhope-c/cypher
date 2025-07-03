@@ -1,10 +1,10 @@
-public class SpiderNews {
+public class News {
     private String title;
     private String source;
     private String date;
     private String content;
     private String url;
-    public SpiderNews(String title, String source, String time, String content, String url) {
+    public News(String title, String source, String time, String content, String url) {
         this.title = title;
         this.source = source;
         this.date = time;
@@ -12,7 +12,7 @@ public class SpiderNews {
         this.url = url;
     }
     // 无参构造函数
-    public SpiderNews() {
+    public News() {
     }
     // Getters and Setters
     public String getTitle() {
