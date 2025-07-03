@@ -52,9 +52,7 @@ public class weibo {
         return null;
     }
     //
-    public static String getAIansner(){
 
-    }
     public static void toFile(){
 
         WebDriver driver = null;

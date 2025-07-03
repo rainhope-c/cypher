@@ -95,7 +95,7 @@ public class chinaNews {
                 }
                 News news = getDetails(link);
                 if(news!=null){
-                    SpiderNewsList.add(news);
+                    newsList.add(news);
                 }
             }
 
