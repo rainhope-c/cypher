@@ -151,8 +151,8 @@ const formatNumber = (num) => {
 }
 
 // 初始化
-onMounted(() => {
-  handleSearch()
+onMounted(async () => {
+   await handleSearch()
 })
 
 

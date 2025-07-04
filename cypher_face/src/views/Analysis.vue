@@ -300,8 +300,7 @@ onMounted(async () => {
   topicCache.value["全部"] = allData
   await initCategoryCounts()
   await initCategoryFromRoute()
-  initCharts()
-
+  await initCharts()
 })
 
 </script>

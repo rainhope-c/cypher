@@ -156,7 +156,7 @@ const loadMore = (category ='全部') => {
 onMounted(async () => {
   await fetchHotSearchNews();
   await initCategoryHotLists();
-  fetchNews()
+  await fetchNews()
 })
 
 </script>
@@ -247,7 +247,6 @@ onMounted(async () => {
   height: 8px;
   border-radius: 50%;
   background-color: #e4e6eb;
-  cursor: pointer;
   transition: all 0.3s ease;
 }
 
