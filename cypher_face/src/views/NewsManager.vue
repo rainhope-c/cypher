@@ -4,10 +4,11 @@
     <div class="card-header">
       <h1 class="title">新闻数据管理系统</h1>
     </div>
-    <el-button @click="goBackHome">
-      返回首页
-    </el-button>
+
     <div class="two_button">
+      <el-button @click="goBackHome" style="background: #0084ff">
+        返回首页
+      </el-button>
       <el-button :loading="loading" @click="fetchData">
         🔄 刷新数据
       </el-button>
