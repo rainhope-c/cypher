@@ -21,6 +21,11 @@ import org.apache.http.nio.conn.ssl.SSLIOSessionStrategy;
 import org.apache.http.ssl.SSLContexts;
 import org.bson.Document;
 import org.elasticsearch.client.RestClient;
+import co.elastic.clients.elasticsearch.core.DeleteResponse;
+import com.mongodb.client.model.changestream.OperationType;
+import org.bson.BsonDocument;
+import org.bson.BsonValue;
+
 
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
@@ -95,27 +100,22 @@ public class MongoToElasticSync implements AutoCloseable {
 
             while (cursor.hasNext()) {
                 ChangeStreamDocument<Document> change = cursor.next();
-                Document fullDoc = change.getFullDocument();
 
+                // 处理删除操作
+                if (change.getOperationType() == OperationType.DELETE) {
+                    handleDeleteOperation(change, collectionName);
+                    continue;
+                }
+
+                // 处理插入和更新操作
+                Document fullDoc = change.getFullDocument();
                 if (fullDoc == null) {
                     System.out.println("无完整文档，跳过...");
                     continue;
                 }
 
-                // 关键修复：处理 _id 字段 ----------------------------
-                String docId;
-                Object idValue = fullDoc.get("_id");
-
-                if (idValue instanceof org.bson.types.ObjectId) {
-                    docId = ((org.bson.types.ObjectId) idValue).toHexString();
-                } else {
-                    // 非ObjectId类型时转换为字符串
-                    docId = idValue.toString();
-                }
-
-                // 移除文档中的原始 _id 字段，避免冲突
+                String docId = processDocumentId(fullDoc);
                 fullDoc.remove("_id");
-                // ---------------------------------------------------
 
                 try {
                     Map<String, Object> docMap = fullDoc.entrySet().stream()
@@ -126,15 +126,12 @@ public class MongoToElasticSync implements AutoCloseable {
 
                     IndexResponse response = esClient.index(i -> i
                             .index(collectionName)
-                            .id(docId)  // 使用处理后的简单ID
+                            .id(docId)
                             .document(docMap)
                     );
 
-                    if (response.result() == Result.Created || response.result() == Result.Updated) {
-                        System.out.println("同步成功，文档ID: " + docId);
-                    } else {
-                        System.out.println("同步结果: " + response.result());
-                    }
+                    System.out.println("同步成功，操作类型: " + change.getOperationType() +
+                            ", 文档ID: " + docId);
                 } catch (IOException e) {
                     System.err.println("Elasticsearch 索引失败: " + e.getMessage());
                 }
@@ -143,6 +140,47 @@ public class MongoToElasticSync implements AutoCloseable {
             System.err.println("MongoDB 操作失败: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+    // 处理删除操作
+    private void handleDeleteOperation(ChangeStreamDocument<Document> change, String indexName) {
+        try {
+            // 获取被删除文档的ID
+            BsonDocument documentKey = change.getDocumentKey();
+            BsonValue idValue = documentKey.get("_id");
+
+            String docId;
+            if (idValue.isObjectId()) {
+                // 直接处理ObjectId情况
+                docId = idValue.asObjectId().getValue().toString();
+            } else if (idValue.isDocument()) {
+                // 处理嵌套文档情况（如 {"_id": {"$oid": "..."}}）
+                docId = idValue.asDocument().getObjectId("$oid").getValue().toString();
+            } else {
+                // 其他类型转为字符串
+                docId = idValue.toString();
+            }
+
+            // 从Elasticsearch中删除对应文档
+            DeleteResponse response = esClient.delete(d -> d
+                    .index(indexName)
+                    .id(docId)
+            );
+
+            System.out.println("删除同步成功，文档ID: " + docId +
+                    ", 结果: " + response.result());
+        } catch (Exception e) {
+            System.err.println("同步删除操作失败: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    // 处理文档ID
+    private String processDocumentId(Document doc) {
+        Object idValue = doc.get("_id");
+        if (idValue instanceof org.bson.types.ObjectId) {
+            return ((org.bson.types.ObjectId) idValue).toHexString();
+        }
+        return idValue.toString();
     }
 
     /**
@@ -178,16 +216,16 @@ public class MongoToElasticSync implements AutoCloseable {
      * 主函数，示例调用
      */
     public static void main(String[] args) {
-    try (MongoToElasticSync sync = new MongoToElasticSync()) {
-        // 使用认证信息连接
-        String mongoUri = "mongodb://admin:123456@localhost:27017/admin?authSource=admin";
-        String dbName = "testdb";
-        String collectionName = "testcollection";
-        
-        sync.sync(mongoUri, dbName, collectionName);
-    } catch (Exception e) {
-        System.err.println("同步服务启动失败: " + e.getMessage());
-        e.printStackTrace();
+        try (MongoToElasticSync sync = new MongoToElasticSync()) {
+            // 使用认证信息连接
+            String mongoUri = "mongodb://admin:123456@localhost:27017/admin?authSource=admin";
+            String dbName = "cypher_db";
+            String collectionName = "news";
+
+            sync.sync(mongoUri, dbName, collectionName);
+        } catch (Exception e) {
+            System.err.println("同步服务启动失败: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
-}
 }
