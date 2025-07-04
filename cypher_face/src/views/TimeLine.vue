@@ -3,43 +3,39 @@
     <!-- 事件列表页 -->
     <div v-if="!selectedEvent" class="event-list-page">
       <h2 class="page-title">热点事件时间轴</h2>
-      <div class="category-filter">
-        <el-radio-group v-model="activeCategory" @change="filterEvents">
-          <el-radio-button label="all">全部</el-radio-button>
-          <el-radio-button
-              v-for="category in categories"
-              :key="category.id"
-              :label="category.id">
-            {{ category.name }}
-          </el-radio-button>
-        </el-radio-group>
-      </div>
 
       <div class="event-list">
         <el-card
-            v-for="event in filteredEvents"
+            v-for="event in paginatedEvents"
             :key="event.id"
             class="event-card"
             shadow="hover"
-            @click="selectEvent(event)">
-          <div class="event-header">
-            <h3>{{ event.title }}</h3>
-            <el-tag :type="getEventTagType(event.category)" size="small">
-              {{ getCategoryName(event.category) }}
-            </el-tag>
-          </div>
-          <p class="event-desc">{{ event.description }}</p>
-          <div class="event-footer">
-            <span class="time-range">
-              <el-icon><Clock /></el-icon>
-              {{ formatDate(event.startTime) }} 至 {{ formatDate(event.endTime) }}
-            </span>
-            <span class="heat">
-              <el-icon><TrendCharts /></el-icon>
-              峰值热度: {{ event.peakHeat }}万
-            </span>
+            @click="selectEvent(event)"
+            :style="{backgroundColor: getRandomColor(index)}">
+          <div class="event-card-content">
+            <div class="event-header">
+              <h3>{{ event.title }}</h3>
+            </div>
+            <div class="event-footer">
+              <span class="time-range">
+                <el-icon><Clock /></el-icon>
+                {{ formatDate(event.startTime) }} 至 {{ formatDate(event.endTime) }}
+              </span>
+            </div>
           </div>
         </el-card>
+      </div>
+
+      <!-- 分页组件 -->
+      <div class="pagination">
+        <el-pagination
+            background
+            layout="prev, pager, next"
+            :total="events.length"
+            :page-size="pageSize"
+            :current-page="currentPage"
+            @current-change="handlePageChange"
+        />
       </div>
     </div>
 
@@ -50,18 +46,6 @@
           <el-icon><ArrowLeft /></el-icon> 返回列表
         </el-button>
         <h2>{{ selectedEvent.title }}</h2>
-        <div class="event-tags">
-          <el-tag :type="getEventTagType(selectedEvent.category)" size="medium">
-            {{ getCategoryName(selectedEvent.category) }}
-          </el-tag>
-          <el-tag
-              v-for="tag in selectedEvent.tags"
-              :key="tag"
-              type="info"
-              size="small">
-            {{ tag }}
-          </el-tag>
-        </div>
       </div>
 
       <div class="detail-content">
@@ -78,88 +62,14 @@
                 :key="index"
                 :timestamp="formatDetailDate(node.time)"
                 placement="top"
-                :type="getTimelineNodeType(node.importance)"
+                :color="getRandomColor(nodeIndex + selectedEvent.id)"
                 :hollow="index === selectedEvent.timeline.length - 1">
               <el-card shadow="hover">
                 <h4>{{ node.title }}</h4>
                 <p>{{ node.description }}</p>
-                <div class="node-stats" v-if="node.stats">
-                  <el-tag
-                      v-for="stat in node.stats"
-                      :key="stat.label"
-                      size="small"
-                      :type="stat.type">
-                    {{ stat.label }}: {{ stat.value }}
-                  </el-tag>
-                </div>
               </el-card>
             </el-timeline-item>
           </el-timeline>
-        </el-card>
-
-        <!-- 情绪变化图 -->
-        <el-card class="chart-card">
-          <template #header>
-            <div class="card-header">
-              <h3>📊 情绪变化趋势</h3>
-              <div class="chart-legend">
-                <span><el-tag size="small" type="success">正面</el-tag></span>
-                <span><el-tag size="small" type="danger">负面</el-tag></span>
-                <span><el-tag size="small" type="info">中性</el-tag></span>
-              </div>
-            </div>
-          </template>
-          <div ref="sentimentChart" class="chart-container"></div>
-        </el-card>
-
-        <!-- 事件标签分析 -->
-        <el-card class="tag-analysis-card">
-          <template #header>
-            <div class="card-header">
-              <h3>📄 标签归类分析</h3>
-            </div>
-          </template>
-          <div class="tag-categories">
-            <div class="tag-category">
-              <h4>话题分类</h4>
-              <div class="tag-cloud">
-                <el-tag
-                    v-for="tag in selectedEvent.topicTags"
-                    :key="'topic-'+tag.name"
-                    :type="tag.type"
-                    size="medium"
-                    effect="dark">
-                  {{ tag.name }}
-                </el-tag>
-              </div>
-            </div>
-
-            <div class="tag-category">
-              <h4>传播平台</h4>
-              <div class="platform-tags">
-                <el-tag
-                    v-for="platform in selectedEvent.platforms"
-                    :key="'platform-'+platform.name"
-                    :type="platform.type"
-                    size="medium">
-                  {{ platform.name }} ({{ platform.percent }}%)
-                </el-tag>
-              </div>
-            </div>
-
-            <div class="tag-category">
-              <h4>热门城市</h4>
-              <div class="city-tags">
-                <el-tag
-                    v-for="city in selectedEvent.cities"
-                    :key="'city-'+city.name"
-                    :type="city.type"
-                    size="small">
-                  {{ city.name }} ({{ city.heat }})
-                </el-tag>
-              </div>
-            </div>
-          </div>
         </el-card>
       </div>
     </div>
@@ -167,124 +77,619 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick, computed } from 'vue'
-import * as echarts from 'echarts'
-import {
-  Clock,
-  TrendCharts,
-  ArrowLeft
-} from '@element-plus/icons-vue'
+import { ref, computed } from 'vue'
+import { Clock, ArrowLeft } from '@element-plus/icons-vue'
 
-// 事件分类
-const categories = ref([
-  { id: 'ai', name: 'AI事件' },
-  { id: 'celebrity', name: '明星事件' },
-  { id: 'campus', name: '高校热点' },
-  { id: 'politics', name: '时政要闻' },
-  { id: 'tech', name: '科技动态' }
-])
+const getRandomColor = (seed) => {
+  const hue = Math.floor(Math.random() * 360)
+  const saturation = 80 // 控制鲜艳程度
+  const lightness = 85 // 控制明亮程度 - 越大越白
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`
+}
 
-// 当前选中的分类
-const activeCategory = ref('all')
-
-// 模拟事件数据
 const events = ref([
   {
-    id: 'ai-2025-01',
-    title: '某公司发布新一代AI助手引发伦理争议',
-    description: '新一代AI助手因拟人化程度过高引发社会广泛讨论',
-    category: 'ai',
-    startTime: '2025-05-28',
-    endTime: '2025-06-10',
-    peakHeat: 4560,
-    tags: ['人工智能', '伦理', '科技'],
+    id: "event-1",
+    title: "启动会议",
+    description: "项目正式启动的准备会议。",
+    startTime: "2025-05-03",
+    endTime: "2025-06-01",
     timeline: [
       {
-        time: '2025-05-28',
-        title: '产品发布会',
-        description: '某公司召开全球发布会，展示新一代AI助手"灵犀"',
-        importance: 'high',
-        stats: [
-          { label: '讨论量', value: '12万', type: '' },
-          { label: '正面率', value: '78%', type: 'success' }
-        ]
+        time: "2025-05-03",
+        title: "确认项目目标",
+        description: "明确本阶段目标和交付物。",
+        importance: "high"
       },
       {
-        time: '2025-05-30',
-        title: '伦理争议爆发',
-        description: '多位伦理学家质疑AI过度拟人化可能带来的社会问题',
-        importance: 'high',
-        stats: [
-          { label: '讨论量', value: '56万', type: '' },
-          { label: '负面率', value: '45%', type: 'danger' }
-        ]
-      },
-      {
-        time: '2025-06-02',
-        title: '官方回应',
-        description: '公司CEO出面回应质疑，承诺加强伦理审查',
-        importance: 'normal',
-        stats: [
-          { label: '讨论量', value: '32万', type: '' },
-          { label: '正面率', value: '62%', type: 'success' }
-        ]
-      },
-      {
-        time: '2025-06-05',
-        title: '监管部门介入',
-        description: '国家科技伦理委员会宣布将制定相关规范',
-        importance: 'high'
-      },
-      {
-        time: '2025-06-10',
-        title: '事件逐渐平息',
-        description: '舆论关注度下降，公司宣布成立AI伦理研究院',
-        importance: 'normal'
+        time: "2025-05-10",
+        title: "分配团队任务",
+        description: "任务细化并分配团队负责人。",
+        importance: "normal"
       }
-    ],
-    topicTags: [
-      { name: 'AI伦理', type: 'danger' },
-      { name: '技术发展', type: '' },
-      { name: '人机交互', type: 'info' }
-    ],
-    platforms: [
-      { name: '微博', percent: 45, type: 'danger' },
-      { name: '知乎', percent: 30, type: '' },
-      { name: 'B站', percent: 15, type: 'info' }
-    ],
-    cities: [
-      { name: '北京', heat: '12.5万', type: 'danger' },
-      { name: '上海', heat: '9.8万', type: 'danger' },
-      { name: '深圳', heat: '7.2万', type: 'warning' }
-    ],
-    sentimentData: [
-      ['5/28', '5/29', '5/30', '5/31', '6/1', '6/2', '6/3', '6/4', '6/5', '6/6', '6/7', '6/8', '6/9', '6/10'],
-      [78, 75, 45, 38, 42, 62, 65, 68, 60, 65, 70, 72, 75, 78], // 正面
-      [12, 15, 45, 52, 48, 28, 25, 22, 30, 25, 20, 18, 15, 12], // 负面
-      [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]  // 中性
     ]
   },
-  // 更多事件数据...
+  {
+    id: "event-2",
+    title: "市场调研分析",
+    description: "进行产品市场调研的阶段。",
+    startTime: "2025-05-08",
+    endTime: "2025-06-10",
+    timeline: [
+      {
+        time: "2025-05-09",
+        title: "初步调研",
+        description: "走访用户收集使用习惯。",
+        importance: "normal"
+      },
+      {
+        time: "2025-05-17",
+        title: "数据整理",
+        description: "用户反馈数据分类处理。",
+        importance: "low"
+      },
+      {
+        time: "2025-05-29",
+        title: "形成报告",
+        description: "生成调研报告并内部审阅。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-3",
+    title: "产品设计阶段",
+    description: "UI 设计与交互流程规划。",
+    startTime: "2025-05-15",
+    endTime: "2025-06-20",
+    timeline: [
+      {
+        time: "2025-05-16",
+        title: "需求确认",
+        description: "收集并评审产品需求。",
+        importance: "high"
+      },
+      {
+        time: "2025-05-22",
+        title: "设计草图",
+        description: "手绘草图进行头脑风暴。",
+        importance: "normal"
+      },
+      {
+        time: "2025-06-05",
+        title: "Figma 原型",
+        description: "完成高保真原型稿。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-4",
+    title: "后端结构设计",
+    description: "初始化数据库模型及 API 结构。",
+    startTime: "2025-05-18",
+    endTime: "2025-06-15",
+    timeline: [
+      {
+        time: "2025-05-19",
+        title: "数据库建模",
+        description: "设计数据结构与关系。",
+        importance: "high"
+      },
+      {
+        time: "2025-05-27",
+        title: "接口定义",
+        description: "API 接口文档同步前端。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-5",
+    title: "前端开发",
+    description: "构建页面结构与组件库。",
+    startTime: "2025-05-20",
+    endTime: "2025-06-28",
+    timeline: [
+      {
+        time: "2025-05-21",
+        title: "环境准备",
+        description: "搭建开发环境并初始化仓库。",
+        importance: "normal"
+      },
+      {
+        time: "2025-06-10",
+        title: "组件封装",
+        description: "通用 UI 组件初版完成。",
+        importance: "low"
+      },
+      {
+        time: "2025-06-16",
+        title: "功能开发",
+        description: "实现核心页面逻辑。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-6",
+    title: "用户邀请测试",
+    description: "邀请核心用户参与 UAT 环节。",
+    startTime: "2025-05-25",
+    endTime: "2025-06-30",
+    timeline: [
+      {
+        time: "2025-06-01",
+        title: "邀请名单确定",
+        description: "内部协调，确认用户群。",
+        importance: "normal"
+      },
+      {
+        time: "2025-06-21",
+        title: "测试反馈收集",
+        description: "收集用户测试意见。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-7",
+    title: "部署演练",
+    description: "系统上线前的综合环境演练。",
+    startTime: "2025-06-03",
+    endTime: "2025-06-25",
+    timeline: [
+      {
+        time: "2025-06-05",
+        title: "测试部署",
+        description: "环境模拟并部署验证。",
+        importance: "high"
+      },
+      {
+        time: "2025-06-20",
+        title: "问题复盘",
+        description: "对演练中产生的领域错误追踪。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-8",
+    title: "数据迁移计划",
+    description: "从旧系统安全迁移现有数据。",
+    startTime: "2025-05-30",
+    endTime: "2025-06-18",
+    timeline: [
+      {
+        time: "2025-06-01",
+        title: "数据审查",
+        description: "清洗冗余与异常数据记录。",
+        importance: "high"
+      },
+      {
+        time: "2025-06-15",
+        title: "预演迁移",
+        description: "测试批量迁移到新环境。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-9",
+    title: "安全风险评估",
+    description: "评估系统的安全风险，准备审计报告。",
+    startTime: "2025-06-01",
+    endTime: "2025-07-05",
+    timeline: [
+      {
+        time: "2025-06-05",
+        title: "权限审查",
+        description: "评估各级用户权限设置。",
+        importance: "high"
+      },
+      {
+        time: "2025-06-18",
+        title: "漏洞扫描",
+        description: "进行自动化渗透测试检查。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-10",
+    title: "上线准备",
+    description: "产品功能验收、测试报告签署。",
+    startTime: "2025-06-10",
+    endTime: "2025-07-01",
+    timeline: [
+      {
+        time: "2025-06-15",
+        title: "解决关键 bug",
+        description: "回归测试中的关键性问题。",
+        importance: "high"
+      },
+      {
+        time: "2025-06-28",
+        title: "用户培训",
+        description: "为客户准备使用手册和培训会。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-11",
+    title: "客户验收",
+    description: "客户验收系统上线版本。",
+    startTime: "2025-06-27",
+    endTime: "2025-07-02",
+    timeline: [
+      {
+        time: "2025-07-01",
+        title: "功能演示",
+        description: "向核心客户展示主要功能。",
+        importance: "high"
+      },
+      {
+        time: "2025-07-02",
+        title: "签署验收协议",
+        description: "甲乙双方签署验收文档。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-12",
+    title: "版本规划会议",
+    description: "下一季度迭代进行范围计划。",
+    startTime: "2025-07-05",
+    endTime: "2025-07-06",
+    timeline: [
+      {
+        time: "2025-07-05",
+        title: "规划评审",
+        description: "团队对功能接受与否做评审。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-13",
+    title: "客服系统升级",
+    description: "部署新版在线客服系统。",
+    startTime: "2025-07-01",
+    endTime: "2025-07-10",
+    timeline: [
+      {
+        time: "2025-07-03",
+        title: "版本验证",
+        description: "功能模块操作验证通过。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-07",
+        title: "系统切换",
+        description: "替换原有组件启用新模块。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-14",
+    title: "内容策略制定",
+    description: "为产品制定内容营销策略。",
+    startTime: "2025-06-25",
+    endTime: "2025-07-04",
+    timeline: [
+      {
+        time: "2025-06-26",
+        title: "内容产出计划",
+        description: "确定内容分发平台与数量。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-15",
+    title: "用户活跃度提升",
+    description: "提升用户使用频率和留存。",
+    startTime: "2025-06-20",
+    endTime: "2025-07-10",
+    timeline: [
+      {
+        time: "2025-06-22",
+        title: "活动推广",
+        description: "上线新用户专属功能。",
+        importance: "low"
+      },
+      {
+        time: "2025-07-01",
+        title: "数据观察",
+        description: "分析活跃率与使用路径。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-16",
+    title: "新员工培训周",
+    description: "为7月新入职员工安排培训课程。",
+    startTime: "2025-07-01",
+    endTime: "2025-07-07",
+    timeline: [
+      {
+        time: "2025-07-02",
+        title: "文化介绍",
+        description: "企业文化、制度介绍。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-04",
+        title: "技术体系分享",
+        description: "介绍公司架构与开发流程。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-17",
+    title: "年中预算审批",
+    description: "完成年中财务预算审核。",
+    startTime: "2025-07-03",
+    endTime: "2025-07-14",
+    timeline: [
+      {
+        time: "2025-07-05",
+        title: "部门预算初审",
+        description: "各小组财务汇总。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-10",
+        title: "财务委员会评审",
+        description: "总财务长审批。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-18",
+    title: "平台稳定性优化",
+    description: "优化系统核心服务的稳定性，提高容错能力。",
+    startTime: "2025-07-02",
+    endTime: "2025-07-20",
+    timeline: [
+      {
+        time: "2025-07-05",
+        title: "日志集中管理",
+        description: "整合日志服务方便监控。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-10",
+        title: "降级机制接入",
+        description: "引入服务熔断与限流策略。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-19",
+    title: "API 性能压测",
+    description: "对关键 API 接口进行并发与延迟测试。",
+    startTime: "2025-07-06",
+    endTime: "2025-07-12",
+    timeline: [
+      {
+        time: "2025-07-07",
+        title: "创建测试用例",
+        description: "覆盖所有用户行为路径。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-09",
+        title: "压测执行",
+        description: "使用 JMeter 模拟1000并发。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-20",
+    title: "法律合规审查",
+    description: "确保平台内容与处理流程符合法律法规。",
+    startTime: "2025-07-08",
+    endTime: "2025-07-25",
+    timeline: [
+      {
+        time: "2025-07-10",
+        title: "隐私政策审阅",
+        description: "核对现有政策是否符合GDPR。",
+        importance: "high"
+      },
+      {
+        time: "2025-07-20",
+        title: "审计记录添加",
+        description: "加强审计追责功能记录。",
+        importance: "normal"
+      }
+    ]
+  },
+  {
+    id: "event-21",
+    title: "SEO 优化迭代",
+    description: "通过结构优化和关键词策略提高搜索排名。",
+    startTime: "2025-07-01",
+    endTime: "2025-07-17",
+    timeline: [
+      {
+        time: "2025-07-04",
+        title: "结构化数据添加",
+        description: "使用 schema.org 标签标注页面。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-12",
+        title: "关键词覆盖测试",
+        description: "按转化率评估关键词效果。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-22",
+    title: "社群运营活动",
+    description: "为公众号及社群推出互动活动。",
+    startTime: "2025-07-10",
+    endTime: "2025-07-31",
+    timeline: [
+      {
+        time: "2025-07-12",
+        title: "投票功能上线",
+        description: "群内小程序新增用户投票模块。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-25",
+        title: "抽奖发放",
+        description: "完成活动的奖品发放流程。",
+        importance: "low"
+      }
+    ]
+  },
+  {
+    id: "event-23",
+    title: "品牌合作签约",
+    description: "与A类品牌达成联合营销合作。",
+    startTime: "2025-07-05",
+    endTime: "2025-07-22",
+    timeline: [
+      {
+        time: "2025-07-08",
+        title: "协议初拟",
+        description: "草拟合作协议内容。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-18",
+        title: "对方法务确认",
+        description: "等待品牌方法务部确认。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-21",
+        title: "签署合同",
+        description: "正式签署合作合同。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-24",
+    title: "新功能 A/B 测试",
+    description: "对首页新功能进行 A/B 对比实验。",
+    startTime: "2025-07-09",
+    endTime: "2025-07-30",
+    timeline: [
+      {
+        time: "2025-07-11",
+        title: "实验分组上线",
+        description: "上线 A/B 实验组和控制组。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-16",
+        title: "中期数据监测",
+        description: "观察点击率与转化率变化。",
+        importance: "high"
+      },
+      {
+        time: "2025-07-28",
+        title: "结果评估",
+        description: "确认投放版本。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-25",
+    title: "登录安全机制升级",
+    description: "增强登录接口的防暴力破解机制。",
+    startTime: "2025-07-13",
+    endTime: "2025-07-21",
+    timeline: [
+      {
+        time: "2025-07-14",
+        title: "验证码优化",
+        description: "接入行为验证码。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-18",
+        title: "IP 封禁策略上线",
+        description: "三次失败登录后进行锁定。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-26",
+    title: "内部代码审查制度建立",
+    description: "推动规范代码审查流程。",
+    startTime: "2025-07-14",
+    endTime: "2025-07-20",
+    timeline: [
+      {
+        time: "2025-07-15",
+        title: "发布审查规范",
+        description: "团队内部代码标准文档发布。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-19",
+        title: "首次全员审查",
+        description: "集体审查本周提交代码。",
+        importance: "high"
+      }
+    ]
+  },
+  {
+    id: "event-27",
+    title: "产品上线发布会",
+    description: "举办小型产品发布发布直播。",
+    startTime: "2025-07-25",
+    endTime: "2025-07-28",
+    timeline: [
+      {
+        time: "2025-07-25",
+        title: "演讲彩排",
+        description: "产品经理 PPT 与可演示内容确认。",
+        importance: "normal"
+      },
+      {
+        time: "2025-07-28",
+        title: "正式发布会",
+        description: "上线产品并在直播平台同步亮相。",
+        importance: "high"
+      }
+    ]
+  }
+
 ])
 
-// 当前选中事件
 const selectedEvent = ref(null)
+const currentPage = ref(1)
+const pageSize = 9 // 每页显示9个事件
 
-// 图表引用
-const sentimentChart = ref(null)
-
-// 过滤后的事件列表
-const filteredEvents = computed(() => {
-  if (activeCategory.value === 'all') return events.value
-  return events.value.filter(event => event.category === activeCategory.value)
+// 计算当前页的事件数据
+const paginatedEvents = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  const end = start + pageSize
+  return events.value.slice(start, end)
 })
 
 // 选择事件
 const selectEvent = (event) => {
   selectedEvent.value = event
-  nextTick(() => {
-    initSentimentChart()
-  })
 }
 
 // 返回列表
@@ -292,132 +697,22 @@ const backToList = () => {
   selectedEvent.value = null
 }
 
-// 初始化情绪变化图表
-const initSentimentChart = () => {
-  if (!selectedEvent.value) return
-
-  const chart = echarts.init(sentimentChart.value)
-  chart.setOption({
-    tooltip: {
-      trigger: 'axis'
-    },
-    legend: {
-      data: ['正面', '负面', '中性']
-    },
-    grid: {
-      left: '3%',
-      right: '4%',
-      bottom: '3%',
-      containLabel: true
-    },
-    xAxis: {
-      type: 'category',
-      boundaryGap: false,
-      data: selectedEvent.value.sentimentData[0]
-    },
-    yAxis: {
-      type: 'value',
-      axisLabel: {
-        formatter: '{value}%'
-      }
-    },
-    series: [
-      {
-        name: '正面',
-        type: 'line',
-        stack: 'total',
-        areaStyle: {
-          color: '#e1f3d8'
-        },
-        lineStyle: {
-          color: '#67c23a',
-          width: 2
-        },
-        itemStyle: {
-          color: '#67c23a'
-        },
-        data: selectedEvent.value.sentimentData[1]
-      },
-      {
-        name: '负面',
-        type: 'line',
-        stack: 'total',
-        areaStyle: {
-          color: '#fde2e2'
-        },
-        lineStyle: {
-          color: '#f56c6c',
-          width: 2
-        },
-        itemStyle: {
-          color: '#f56c6c'
-        },
-        data: selectedEvent.value.sentimentData[2]
-      },
-      {
-        name: '中性',
-        type: 'line',
-        stack: 'total',
-        areaStyle: {
-          color: '#f2f6fc'
-        },
-        lineStyle: {
-          color: '#909399',
-          width: 2
-        },
-        itemStyle: {
-          color: '#909399'
-        },
-        data: selectedEvent.value.sentimentData[3]
-      }
-    ]
-  })
+// 切换页面
+const handlePageChange = (page) => {
+  currentPage.value = page
 }
 
-// 获取分类名称
-const getCategoryName = (categoryId) => {
-  const category = categories.value.find(c => c.id === categoryId)
-  return category ? category.name : '其他'
-}
-
-// 获取事件标签类型
-const getEventTagType = (categoryId) => {
-  switch(categoryId) {
-    case 'ai': return 'success'
-    case 'celebrity': return 'warning'
-    case 'campus': return ''
-    case 'politics': return 'danger'
-    case 'tech': return 'info'
-    default: return 'info'
-  }
-}
-
-// 获取时间轴节点类型
-const getTimelineNodeType = (importance) => {
-  return importance === 'high' ? 'primary' : 'info'
-}
-
-// 格式化日期
+// 时间格式化函数
 const formatDate = (dateStr) => {
   const date = new Date(dateStr)
   return `${date.getMonth() + 1}月${date.getDate()}日`
 }
 
-// 格式化详细日期
 const formatDetailDate = (dateStr) => {
   const date = new Date(dateStr)
   const weekdays = ['日', '一', '二', '三', '四', '五', '六']
   return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 周${weekdays[date.getDay()]}`
 }
-
-// 初始化
-onMounted(() => {
-  window.addEventListener('resize', function() {
-    if (sentimentChart.value && selectedEvent.value) {
-      echarts.getInstanceByDom(sentimentChart.value)?.resize()
-    }
-  })
-})
 </script>
 
 <style scoped>
@@ -433,21 +728,27 @@ onMounted(() => {
   color: #303133;
 }
 
-.category-filter {
-  margin-bottom: 20px;
-  display: flex;
-  justify-content: center;
-}
-
 .event-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(3, 1fr); /* 九宫格布局，每行3个 */
   gap: 20px;
 }
 
 .event-card {
   cursor: pointer;
   transition: all 0.3s;
+  height: 150px; /* 固定卡片高度 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.event-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 确保内容分布在顶部和底部 */
+  height: 100%; /* 确保内容占满卡片高度 */
 }
 
 .event-card:hover {
@@ -458,31 +759,23 @@ onMounted(() => {
 .event-header {
   display: flex;
   justify-content: space-between;
+  margin: 0;
   align-items: center;
-  margin-bottom: 10px;
 }
 
 .event-header h3 {
   margin: 0;
   font-size: 16px;
-}
-
-.event-desc {
-  margin: 0 0 15px 0;
-  color: #606266;
-  font-size: 14px;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  justify-content: center;
 }
 
 .event-footer {
+  margin-top: auto; /* 确保时间部分始终在底部 */
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   font-size: 12px;
   color: #909399;
+  align-items: center;
 }
 
 .event-footer span {
@@ -494,7 +787,14 @@ onMounted(() => {
   margin-right: 5px;
 }
 
-/* 详情页样式 */
+/* 分页样式 */
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 详情页 */
 .detail-header {
   margin-bottom: 30px;
   position: relative;
@@ -510,15 +810,6 @@ onMounted(() => {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-}
-
-.event-tags {
-  text-align: center;
-  margin-top: 10px;
-}
-
-.event-tags .el-tag {
-  margin: 0 5px;
 }
 
 .detail-content {
@@ -547,54 +838,9 @@ onMounted(() => {
   line-height: 1.5;
 }
 
-.node-stats {
-  margin-top: 10px;
-}
-
-.node-stats .el-tag {
-  margin-right: 8px;
-}
-
-.chart-card .chart-container {
-  height: 300px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.chart-legend {
-  display: flex;
-  gap: 10px;
-}
-
-.tag-analysis-card .tag-categories {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.tag-category h4 {
-  margin: 0 0 10px 0;
-  font-size: 15px;
-  color: #303133;
-}
-
-.tag-cloud, .platform-tags, .city-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.platform-tags .el-tag {
-  min-width: 100px;
-  text-align: center;
-}
-
-.city-tags .el-tag {
-  min-width: 80px;
-  text-align: center;
+.time-range{
+  margin-top: 70px;
+  margin-left: 70px;
+  color: #1a1a1a;
 }
 </style>
