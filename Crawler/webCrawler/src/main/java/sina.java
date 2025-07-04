@@ -329,7 +329,7 @@ public class sina {
         }
         return null;
     }
-    public  static String updata() {
+    public  static String update() {
         Date date = new Date();
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
@@ -374,6 +374,6 @@ public class sina {
         return null;
     }
     public static void main(String[] args) {
-        System.out.println(getPastNews("2025-07-02"));
+        System.out.println(getPastNews("2025-07-03"));
     }
 }

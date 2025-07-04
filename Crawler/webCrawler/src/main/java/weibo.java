@@ -1,19 +1,42 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 import org.openqa.selenium.Cookie;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
+import java.time.Duration;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class weibo {
+    static class Answer {
+        public String name;
+        public String summary;
 
+        public Answer(String name, String summary) {
+            this.name = name;
+            this.summary = summary;
+        }
+        public String getName() {
+            return name;
+        }
+
+        public String getSummary() {
+            return summary;
+        }
+    }
+
+    private String name;
+    private String summary;
     private static Set<Cookie> getCookies(){
 
         String cookieString="SCF: Ao0vQjX2pRmst8_QY9Bw-p_XuurW_QDNmvfB9hnq1Zk_YfBIMmQo9YzB87ur4UTCPEq_UGI5MVGxh-uJVP5Jzyc.\n" +
@@ -45,45 +68,129 @@ public class weibo {
 
         return cookies;
     }
-    private static String[] getHot(String html){
+    private static List<String> getHot(String html){
+       List<String> hots = new ArrayList<>();
         Document doc= Jsoup.parse(html);
-        
-
-        return null;
+        Elements topics=doc.getElementsByTag("tr");
+        for(Element topic:topics){
+            Element a=topic.getElementsByTag("a").first();
+            if (a != null) {
+                String text=a.text();
+                hots.add(text);
+            }
+        }
+        return hots;
     }
+<<<<<<< HEAD
     //
 
+=======
+    private static Answer getAIanswer(String name,String html){
+        Document doc= Jsoup.parse(html);
+        Elements body=doc.getElementsByClass("summarize_text_content");
+        String summary="";
+        for (Element bodyElement : body) {
+            if (bodyElement != null) {
+                summary+=bodyElement.text();
+            }
+        }
+        System.out.println(summary);
+        return new Answer(name,summary);
+    }
+>>>>>>> wr
     public static void toFile(){
 
         WebDriver driver = null;
         //webDriver
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless");
         driver = new ChromeDriver(options);
 
         try {
             // 打开微博首页
             driver.get(" https://weibo.com/favicon.ico");
-
             // 加载并设置之前保存的 Cookie
             Set<Cookie> cookies = getCookies();  // 假设你从文件或数据库加载了 cookies
-
             // 注入每个 Cookie
             for (Cookie cookie : cookies) {
                 driver.manage().addCookie(cookie);
             }
-
             // 刷新页面，确保 Cookie 生效
             driver.get("https://weibo.com");
 
         }catch (Exception e){
             e.printStackTrace();
         }
+        //ALink_default_2ibt1 HotTopic_tit_eS4fv
+        //https://weibo.com/hot/search
         driver.get("https://s.weibo.com/top/summary?click_from=index_rank_more&cate=realtimehot");
-
         String html=driver.getPageSource();
-        String[] hots=getHot(html);
+        List<String> hots=getHot(html);
+        List<Answer> answers=new ArrayList<>();
+        int index=0;
+        for (String hot:hots){
+            index++;
+            System.out.println(index);
+            System.out.println(hot);
+            System.out.println("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
+            driver.get("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
+         try{
+             Thread.sleep(2000);
+         }catch (Exception e){
+             e.printStackTrace();
+         }
+
+            html=driver.getPageSource();
+            answers.add(getAIanswer(hot,html));
+        }
+        for(Answer answer:answers){
+            System.out.println(answer.name);
+            if (answer.summary.isEmpty()) continue;
+            System.out.println(answer.summary);
+        }
         driver.quit();
+        // 使用 Jackson 序列化 List 为 JSON 并写入文件
+        Date date = new Date();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
+        String dateStr = formatter.format(date);
+        try {
+            String filePath = "src/main/resources/" + "weiboHot" + dateStr + ".json";
+            File file = new File(filePath);
+
+            // 检查文件是否存在，如果不存在，则创建
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            List<Answer> existingNewsList = new ArrayList<>();
+
+            // 如果文件非空，先读取已有内容
+            if (file.length() > 0) {
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, Answer[].class)));
+            }
+
+            // 提取已存在的 name（或 summary）
+            Set<String> existingNames = existingNewsList.stream()
+                    .map(Answer::getName)  // 获取 name
+                    .collect(Collectors.toSet());
+
+            // 过滤出新内容
+            List<Answer> newNewsList = answers.stream()
+                    .filter(news -> !existingNames.contains(news.getName()))  // 基于 name 过滤
+                    .toList();
+
+            // 合并新内容
+            existingNewsList.addAll(newNewsList);
+
+            // 最后统一写入，防止前面覆盖
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            System.out.println("Data written to file: " + filePath);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
     public static void main(String[] args) {
