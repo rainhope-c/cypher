@@ -2,7 +2,8 @@ package com.example.Cypher.service; // 假设你的服务包是 service
 
 import com.example.Cypher.config.MongoConfig;
 import com.example.Cypher.model.AIAnalysisResult;
-import com.example.Cypher.mongodb.MongoDBJsonImporter;
+import com.example.Cypher.mongodb.NewsJsonImporter;
+import com.example.Cypher.mongodb.TimelineJsonImporter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -71,8 +72,9 @@ public class AIAnalysisService {
     MongoConfig mongoConfig = new MongoConfig();
     MongoClient mongoClient = mongoConfig.mongoClient();
     // 创建依赖组件
-    MongoDBJsonImporter importer = new MongoDBJsonImporter(mongoClient);
-    DataImportService importService = new DataImportService(importer);
+    NewsJsonImporter importer = new NewsJsonImporter(mongoClient);
+    TimelineJsonImporter timelineImporter = new TimelineJsonImporter(mongoClient);
+    DataImportService importService = new DataImportService(importer,timelineImporter);
     // 测试文件路径
 
 

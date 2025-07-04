@@ -2,7 +2,8 @@ package com.example.Cypher.service;
 
 import com.example.Cypher.config.MongoConfig;
 import com.example.Cypher.model.AIAnalysisResult;
-import com.example.Cypher.mongodb.MongoDBJsonImporter;
+import com.example.Cypher.mongodb.NewsJsonImporter;
+import com.example.Cypher.mongodb.TimelineJsonImporter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -10,6 +11,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.mongodb.client.MongoClient;
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
@@ -50,6 +52,9 @@ public class AITime{
 
     private WebClient webClient;
 
+    @Autowired
+    private DataImportService dataImportService;
+
     public AITime() {
         // 更推荐的连接池方式（默认最多连接 50）
         ConnectionProvider provider = ConnectionProvider.builder("fixed")
@@ -73,8 +78,9 @@ public class AITime{
     MongoConfig mongoConfig = new MongoConfig();
     MongoClient mongoClient = mongoConfig.mongoClient();
     // 创建依赖组件
-    MongoDBJsonImporter importer = new MongoDBJsonImporter(mongoClient);
-    DataImportService importService = new DataImportService(importer);
+    NewsJsonImporter importer = new NewsJsonImporter(mongoClient);
+    TimelineJsonImporter timelineImporter = new TimelineJsonImporter(mongoClient);
+    DataImportService importService = new DataImportService(importer,timelineImporter);
     // 测试文件路径
 
 
@@ -128,7 +134,7 @@ public class AITime{
                         "events": [
                           {
                             "stage": "第一阶段",
-                            "time": "time1",
+                            "time": "time1", //如果没有时间的话，你随便编一个看上去可信的日期来作为测试数据
                             "summary": "结合传入的summarry来总结，一句话即可"
                           },
                           {
@@ -219,12 +225,13 @@ public class AITime{
                 // 准备文件名和路径
                 String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMAT);
                 Path filePath = OUTPUT_DIR.resolve("ai-" + timestamp + ".json");
+                String path = filePath.toAbsolutePath().toString();
 
                 // 解析并写入文件///////////此处要修改
                 JsonNode parsedJson = objectMapper.readTree(content);
                 objectMapper.writeValue(filePath.toFile(), parsedJson);
                 try{
-                    //importService.importNewsData(String.valueOf(filePath));
+                    dataImportService.importTimelineData(path);
                     System.out.println("已成功存入数据库");
                 }catch(Exception e){
                     System.out.println("存入数据库失败");
