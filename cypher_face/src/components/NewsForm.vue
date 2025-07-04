@@ -118,6 +118,7 @@
 <script setup>
 import { reactive ,watch} from 'vue'
 import { ElMessage } from 'element-plus'
+import axios from 'axios'
 
 // 通信
 const emit = defineEmits(['submitted', 'cancel'])
@@ -146,7 +147,7 @@ const props = defineProps({
 })
 
 // 提交逻辑
-const submit = () => {
+const submit = async () => {
   if (
       !form.title ||
       !form.url ||
@@ -161,15 +162,36 @@ const submit = () => {
     return
   }
 
-  const payload = { ...form }
-
-  if (props.mode === 'edit') {
-    emit('update', payload) // 👈 发 update 事件给编辑弹窗
-  } else {
-    emit('submitted', payload) // 👈 发 submitted 给添加流程
+  const payload = {
+    ...form,
+    summary: form.desc,
+    event_analysis: form.analysis
   }
 
-  resetForm()
+  try {
+    if (props.mode === 'edit') {
+      // 👉 编辑模式：发送 PUT 请求
+      const updatePayload = {
+        title: props.initialData.title, // 原始的 title 作为查询条件
+        updates: payload
+      }
+      await axios.put('/api/news/manager/update', updatePayload)
+      ElMessage.success('新闻更新成功')
+      emit('update', payload)
+    } else {
+      // 👉 添加模式：发送 POST 请求
+      await axios.post('/api/news/manager/insert', payload)
+      ElMessage.success('添加成功')
+      emit('submitted', payload)
+    }
+
+    resetForm()
+    emit('update:modelValue', false)
+
+  } catch (error) {
+    console.error('❌ 操作失败:', error)
+    ElMessage.error('请求失败，请检查服务是否正常')
+  }
 }
 
 // 重置表单

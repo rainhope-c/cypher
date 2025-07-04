@@ -121,8 +121,9 @@ import SentimentChart from "@/components/SentimentChart.vue";
 
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
-import ElasticServiceforSentiment from "@/api/setimentvalue.js";
 import SomeNewsService from "@/api/somenews.js";
+import {useRouter,useRoute} from "vue-router";
+import TrendDataService from "@/api/TrendDataService.js";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
@@ -132,7 +133,8 @@ const rightPanel = ref(null)
 
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
-
+const router =useRouter()
+const route = useRoute()
 
 // 分类数据（包含分类映射关系）
 const categories = ref([
@@ -186,10 +188,7 @@ const load = (item) =>{
   window.open(item.url)
 }
 // 趋势数据
-const trendData = ref([
-  ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
-  [120, 200, 150, 80, 70, 110, 130]
-])
+const trendData = ref([])
 
 // 图表引用
 const trendChart = ref(null)
@@ -254,11 +253,28 @@ const changeCategory = async (categoryId) => {
 
     hotTopics.value = topicCache.value[currentType]
   }
-
+  await updateTrendData(currentType);
 
 
 }
 
+// 更新趋势数据
+const updateTrendData = async (tag) => {
+  try {
+    const trendResponse = await TrendDataService.getTrendData(tag === '全部' ? '' : tag);
+    const dates = Object.keys(trendResponse).sort(); // 按日期排序
+    const values = dates.map(date => trendResponse[date]);
+    trendData.value = [dates, values];
+    initCharts();
+  } catch (error) {
+    console.error('获取趋势数据失败:', error);
+    trendData.value = [
+      ['07月04日', '07月03日', '07月02日', '07月01日', '06月30日', '06月29日', '06月28日'],
+      [0, 0, 0, 0, 0, 0, 0]
+    ];
+    initCharts();
+  }
+}
 
 
 
@@ -270,12 +286,20 @@ const getTagType = (count) => {
   return 'info'
 }
 
+// 根据路由参数切换分类
+const initCategoryFromRoute = async () => {
+  const categoryFromRoute = route.query.category || '全部'; // 从路由参数中获取分类，默认为“全部”
+  const matchedCategory = categories.value.find((c) => c.type === categoryFromRoute);
+  if (matchedCategory) {
+    await changeCategory(matchedCategory.id); // 切换到对应的分类
+  }
+};
 // 初始化
 onMounted(async () => {
   const allData = await fetchNews()
   topicCache.value["全部"] = allData
   await initCategoryCounts()
-  currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
+  await initCategoryFromRoute()
   initCharts()
 
 })

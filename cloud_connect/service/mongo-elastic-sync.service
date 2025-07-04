@@ -1,0 +1,15 @@
+[Unit]
+Description=MongoDB to Elasticsearch Sync Service
+After=network.target elasticsearch.service mongod.service
+
+[Service]
+Type=simple
+User=root
+Environment="PATH=/usr/bin:/usr/local/bin:/bin"
+Environment="JAVA_HOME=/usr/lib/jvm/java-1.21.0-openjdk-amd64"
+ExecStart=/bin/sh -c "cd /mongo-elastic-sync && /usr/bin/java -jar ./target/mongo->
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

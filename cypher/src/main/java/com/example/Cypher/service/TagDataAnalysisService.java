@@ -1,7 +1,5 @@
 package com.example.Cypher.service;
 
-//import co.elastic.clients.elasticsearch._types.aggregations.TermsAggregationOrder;
-
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.aggregations.StringTermsAggregate;
 import co.elastic.clients.elasticsearch.core.SearchRequest;
@@ -11,11 +9,14 @@ import com.example.Cypher.util.NewsConverter;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.LinkedHashMap;
+
 
 @Service
 public class TagDataAnalysisService {
@@ -138,4 +139,58 @@ public Map<String, Long> getSentimentStatsByTag(String tag) throws IOException {
                         b -> b.docCount()
                 ));
     }
+
+
+    public long getTodayDocumentCountByTag(String tag) throws IOException {
+        // 获取当前日期
+        LocalDate today = LocalDate.now();
+
+        // 将日期格式化为"xx月xx日"的格式
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM月dd日");
+        String formattedDate = today.format(formatter);
+
+        // 调用提供的方法
+        return getDocumentCountByTagAndTime(tag, formattedDate);
+    }
+    public long getDocumentCountByTagAndTime(String tag, String time) throws IOException {
+        SearchRequest request = SearchRequest.of(s -> s
+                .index("news")
+                .size(0)
+                .trackTotalHits(t -> t.enabled(true))
+                .query(q -> q
+                        .bool(b -> b
+                                .must(m -> m
+                                        .term(t -> t
+                                                .field("tag.keyword")
+                                                .value(tag)
+                                        )
+                                )
+                                .must(m -> m
+                                        .matchPhrase(mp -> mp
+                                                .field("time")
+                                                .query(time)
+                                        )
+                                )
+                        )
+                )
+        );
+
+        SearchResponse<Void> response = client.search(request, Void.class);
+        return response.hits().total().value();
+    }
+    // 获取过去7天每天的文档数量（包括今天）
+    public Map<String, Long> getDocumentCountLast7DaysByTag(String tag) throws IOException {
+        Map<String, Long> result = new LinkedHashMap<>();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM月dd日");
+
+        for (int i = 0; i < 7; i++) {
+            LocalDate date = LocalDate.now().minusDays(i);
+            String formattedDate = date.format(formatter);
+            long count = getDocumentCountByTagAndTime(tag, formattedDate);
+            result.put(formattedDate, count);
+        }
+
+        return result;
+    }
+
 }
