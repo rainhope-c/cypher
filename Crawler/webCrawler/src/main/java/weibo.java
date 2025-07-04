@@ -172,8 +172,7 @@ public class weibo {
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<Answer> update_answer = new ArrayList<>();  // 假设这是新的新闻列表
-            List<Answer> newNewsList = update_answer.stream()
+            List<Answer> newNewsList = answers.stream()
                     .filter(news -> !existingNames.contains(news.getName()))  // 基于 name 过滤
                     .toList();
 

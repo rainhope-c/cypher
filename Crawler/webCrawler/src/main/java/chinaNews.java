@@ -241,8 +241,7 @@ public class chinaNews {
  */
 
     public static void main(String[] args) {
-        System.out.println(update());
-        System.out.println(getPastNews("2025-07-02"));
+        System.out.println(getPastNews("2025-07-03 "));
     }
 
 
