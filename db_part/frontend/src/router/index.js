@@ -1,6 +1,6 @@
 import {createRouter, createWebHashHistory} from 'vue-router'
 
-import NewsManager from "@/views/NewsManager.vue";
+import NewsManager from "../../../../cypher_face/src/views/NewsManager.vue";
 
 const routes =[
     {path:'/',component:NewsManager}

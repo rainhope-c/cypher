@@ -99,8 +99,8 @@ import { useHotContentData } from "@/composables/useHotContentData";
 import SomeNewsService from "@/api/somenews.js";
 
 //搜索框输入
-const inputKeyword = ref('人工智能')  //输入框实时值
-const searchKeyword = ref('人工智能') //展示用关键词
+const inputKeyword = ref('习近平')  //输入框实时值
+const searchKeyword = ref('习近平') //展示用关键词
 
 // 热门内容数据
 const {

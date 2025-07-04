@@ -10,7 +10,6 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus; // 导入 HttpStatus
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StreamUtils;
@@ -20,6 +19,7 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 import reactor.core.publisher.Mono;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -41,7 +41,6 @@ public class AIAnalysisService {
     private String aiModelName;
 
     private WebClient webClient;
-    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @PostConstruct
     public void init() {
@@ -70,96 +69,65 @@ public class AIAnalysisService {
 
         // 构造 Prompt（结构清晰）
         String prompt = """
-        请对以下所有事件内容进行分析，提取关键词，并以如下 JSON 格式返回：
+            请对以下所有事件内容进行分析，并严格按照以下JSON格式返回结果：
 
-        输入格式：
-        [
-            {
-                "title": "事件标题1",
-                "url": "链接1",
-                "time": "时间1",
-                "from": "来源1",
-                "summary": "摘要内容1"
-            },
-            {
-                "title": "事件标题2",
-                "url": "链接2",
-                "time": "时间2",
-                "from": "来源2",
-                "summary": "摘要内容2"
-            }...
-        ]
-
-
-        输出格式：
-        [
-            {
-            "title": "事件标题1",
-            "url": "链接1",
-            "time": "时间1",
-            "from": "来源1",
-            "summary": "摘要内容1"
-             //前面保留原文
-            "keywords": ["关键词1", "关键词2"],
-            "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
-            "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
-            "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-            },
-            {
-            "title": "事件标题2",
-            "url": "链接2",
-            "time": "时间2",
-            "from": "来源2",
-            "summary": "摘要内容2"
-            //前面保留原文
-            "keywords": ["关键词1", "关键词2"],
-            "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
-            "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
-            "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-            }....
-        ]
-        [{
-          "title": "事件标题",
-          "url": "链接",
-          "time": "时间",
-          "from": "来源",
-          "summary": "摘要内容"
-        },
-        {
-            "title": "事件标题",
-            "url": "链接",
-            "time": "时间",
-            "from": "来源",
-            "summary": "摘要内容"
-        }....]
-
-        输出格式：
-        [{
-          "title": "事件标题",
-          "url": "链接",
-          "time": "时间",
-          "from": "来源",
-          "summary": "摘要内容" //此处可能会因为爬虫问题导致摘要内容不全，请根据标题内容和已知摘要内容生成一份符合内容的摘要
-          "keywords": ["关键词1", "关键词2"],
-          "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
-          "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
-          "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-        },
-        {
-          "title": "事件标题",
-          "url": "链接",
-          "time": "时间",
-          "from": "来源",
-          "summary": "摘要内容" //此处可能会因为爬虫问题导致摘要内容不全，请根据标题内容和已知摘要内容生成一份符合内容的摘要
-          "keywords": ["关键词1", "关键词2"],
-          "sentiment":"正面/中立/负面”, //此处请根据新闻内容选择这三个情绪之间一个即可
-          "tag":"民生/时政/财经/科技/文娱/灾害/环保/军事" //此处请直接给出新闻的分类即可
-          "event_analysis": "对事件的简要分析" //只需要关于事件的分析，尽量多说一点话车轱辘话也行，不需要给与情绪和tag分析相关的内容
-        }...]
-
-
-        下面是输入内容：
-        """ + jsonInput;
+            **输入数据格式：**
+            [
+                {
+                    "title": "事件标题",
+                    "url": "链接",
+                    "time": "时间",
+                    "from": "来源",
+                    "summary": "摘要内容（可能不完整）"
+                },
+                ...
+            ]
+            
+            **输出要求：**
+            1. 每个事件对象必须包含以下字段：
+               - 保留所有原始字段（title, url, time, from）
+               - `summary`：若原始摘要不完整，请基于标题和已有内容生成完整摘要
+               - `keywords`：提取3-5个核心关键词，格式为字符串数组
+               - `sentiment`：从【正面/中立/负面】三选一
+               - `tag`：从【民生/时政/财经/科技/文娱/灾害/环保/军事】中选择最匹配的分类
+               - `event_analysis`：对事件的深入分析（100-150字），仅分析事件本身，不涉及情绪和分类判断
+            
+            2. 格式要求：
+               - 严格输出纯JSON数组，无任何额外文本
+               - 确保JSON语法正确：双引号、逗号分隔、括号闭合
+               - 若数据量过大导致截断风险，优先保证前N条完整格式（N>=75）
+            
+            3. 内容要求：
+               - 摘要补全：用简洁语言概括事件核心（20-50字）
+               - 事件分析：侧重事件背景、影响和关联方，可包含重复表述
+               - 关键词：选择具代表性的实体名词和动词短语
+               - 情绪判断：基于事件内容客观评估
+               - 分类选择：根据事件主体性质确定
+            
+            **输出示例：**
+            [
+                {
+                    "title": "示例标题",
+                    "url": "https://example.com",
+                    "time": "2023-01-01",
+                    "from": "来源",
+                    "summary": "补全后的完整摘要",
+                    "keywords": ["关键词1", "关键词2"],
+                    "sentiment": "中立",
+                    "tag": "时政",
+                    "event_analysis": "此处为详细事件分析..."
+                },
+                ...
+            ]
+            
+            **重要指令：**
+            1. 只输出JSON格式结果，不要任何说明文字
+            2. 如遇截断风险，优先保证至少前75条完整输出
+            3. 确保每个字段值都使用双引号包裹
+            4. 严格校验JSON语法完整性
+            
+            以下是待处理数据：
+            """ + jsonInput;
 
         userMessage.put("content", prompt);
         messages.add(userMessage);
@@ -184,45 +152,51 @@ public class AIAnalysisService {
                 });
     }
 
+    private static final ObjectMapper objectMapper = new ObjectMapper()
+            .enable(SerializationFeature.INDENT_OUTPUT);
+    private static final Path OUTPUT_DIR = Paths.get("src/main/resources/out");
+    private static final DateTimeFormatter TIMESTAMP_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
-    private AIAnalysisResult parseStructuredAIResponse(JsonNode jsonResponse) {
+    public AIAnalysisResult parseStructuredAIResponse(JsonNode jsonResponse) {
         AIAnalysisResult result = new AIAnalysisResult();
         try {
             JsonNode contentNode = jsonResponse.at("/choices/0/message/content");
-
+            if (contentNode == null || contentNode.isMissingNode() || !contentNode.isTextual()) {
+                System.out.println("AI还未返回内容，可能正在处理中...");
+                // 可选：展示loading提示 / 设置状态标志
+            }
             if (contentNode != null && contentNode.isTextual()) {
                 String content = contentNode.asText().trim();
-
                 // 打印原始返回内容
                 System.out.println("原始返回内容:\n" + content);
 
-
                 // 如果是 markdown 代码块，去掉前后的 ```json 或 ```
                 if (content.startsWith("```")) {
-                    content = content.replaceAll("^```[a-zA-Z]*\\s*", "").replaceAll("```$", "").trim();
+                    content = content.replaceFirst("^```[a-zA-Z]*\\s*", "")
+                            .replaceFirst("```$", "").trim();
                 }
 
 
-                ObjectMapper objectMapper = new ObjectMapper();
-                objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
-
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
-                String timestamp = LocalDateTime.now().format(formatter);
-                String filename = "ai-" + timestamp + ".json";
-                String filePath = filename;
-                //String filePath = "cypher/src/main/resources/out/ai.json"; // 你希望保存的文件名
-                File file = new File(filePath);
-
-
-                try {
-                    objectMapper.writeValue(file, objectMapper.readTree(content));
-                    System.out.println("AI原始JSON响应已成功保存到: " + filePath);
-                } catch (IOException e) {
-                    System.err.println("保存JSON文件时发生错误: " + e.getMessage());
-                    e.printStackTrace();
+                if (!Files.exists(OUTPUT_DIR)) {
+                    Files.createDirectories(OUTPUT_DIR);
                 }
 
+                // 准备文件名和路径
+                String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMAT);
+                Path filePath = OUTPUT_DIR.resolve("ai-" + timestamp + ".json");
+
+                // 解析并写入文件
+                JsonNode parsedJson = objectMapper.readTree(content);
+                objectMapper.writeValue(filePath.toFile(), parsedJson);
+
+                System.out.println("AI 原始 JSON 响应已成功保存到: " + filePath);
+            } else {
+                System.err.println("未找到有效的 content 字段，跳过保存。");
             }
+        } catch (IOException e) {
+            System.err.println("保存 JSON 文件时发生错误: " + e.getMessage());
+            e.printStackTrace();
         } catch (Exception e) {
             System.err.println("结构化 JSON 解析失败：" + e.getMessage());
             e.printStackTrace();
@@ -231,31 +205,30 @@ public class AIAnalysisService {
     }
 
 
-    public void testStructuredAnalysis() {
+    public void testStructuredAnalysis(String filePath) {
         String jsonContent = null;
-        String resourceName = "cnNews20250702.json";
         try {
-            ClassPathResource resource = new ClassPathResource(resourceName);
+            File file = new File(filePath);
+            if (!file.exists()) {
+                throw new IOException("文件不存在: " + filePath);
+            }
 
-            // 2. 获取资源的 InputStream
-            try (InputStream inputStream = resource.getInputStream()) {
-                if (inputStream == null) {
-                    // 如果资源不存在，inputStream 会是 null
-                    throw new IOException("Resource not found: " + resourceName +
-                            ". Please ensure 'ai.json' is located in src/main/resources folder " +
-                            "and is included in your build (e.g., Maven/Gradle resources config).");
-                    }
-
+            try (InputStream inputStream = new FileInputStream(file)) {
                 jsonContent = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
-
-                System.out.println("成功从类路径读取到 JSON 内容:");
-                System.out.println(jsonContent);
-
-
-            } // try-with-resources 会自动关闭 inputStream
-
+                System.out.println("成功从磁盘文件读取到 JSON 内容，准备调用AI分析...");
+                AIAnalysisResult result = this.analyzeStructuredText(jsonContent).block();
+                if (result != null) {
+                    System.out.println("AI分析流程执行完毕。");
+                    // 你可以在这里添加对 result 对象的进一步处理
+                } else {
+                    System.out.println("AI分析流程执行完毕，但未返回有效结果。");
+                }
+            }
         } catch (IOException e) {
             System.err.println("读取或处理 JSON 文件时发生错误: " + e.getMessage());
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.err.println("调用AI分析时发生错误: " + e.getMessage());
             e.printStackTrace();
         }
     }
