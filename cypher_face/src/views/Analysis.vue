@@ -123,6 +123,7 @@ import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
 import SomeNewsService from "@/api/somenews.js";
 import {useRouter,useRoute} from "vue-router";
+import TrendDataService from "@/api/TrendDataService.js";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
@@ -187,10 +188,7 @@ const load = (item) =>{
   window.open(item.url)
 }
 // 趋势数据
-const trendData = ref([
-  ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
-  [120, 200, 150, 80, 70, 110, 130]
-])
+const trendData = ref([])
 
 // 图表引用
 const trendChart = ref(null)
@@ -255,11 +253,28 @@ const changeCategory = async (categoryId) => {
 
     hotTopics.value = topicCache.value[currentType]
   }
-
+  await updateTrendData(currentType);
 
 
 }
 
+// 更新趋势数据
+const updateTrendData = async (tag) => {
+  try {
+    const trendResponse = await TrendDataService.getTrendData(tag === '全部' ? '' : tag);
+    const dates = Object.keys(trendResponse).sort(); // 按日期排序
+    const values = dates.map(date => trendResponse[date]);
+    trendData.value = [dates, values];
+    initCharts();
+  } catch (error) {
+    console.error('获取趋势数据失败:', error);
+    trendData.value = [
+      ['07月04日', '07月03日', '07月02日', '07月01日', '06月30日', '06月29日', '06月28日'],
+      [0, 0, 0, 0, 0, 0, 0]
+    ];
+    initCharts();
+  }
+}
 
 
 
