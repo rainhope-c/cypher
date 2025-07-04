@@ -116,17 +116,8 @@ const handlePageChange = (page) => {
   currentPage.value = page
 }
 
-// 时间格式化函数
-const formatDate = (dateStr) => {
-  const date = new Date(dateStr)
-  return `${date.getMonth() + 1}月${date.getDate()}日`
-}
-
-const formatDetailDate = (dateStr) => {
-  const date = new Date(dateStr)
-  const weekdays = ['日', '一', '二', '三', '四', '五', '六']
-  return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 周${weekdays[date.getDay()]}`
-}
+const formatDate = dateStr => dateStr || ''
+const formatDetailDate = dateStr => dateStr || ''
 onMounted(async ()=>{
   try {
     const rawData = await TimelineService.getAllTimelines()
