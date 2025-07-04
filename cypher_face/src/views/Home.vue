@@ -9,25 +9,8 @@
             <div class="ticker-title">最新头条</div>
             <a href="#" class="ticker-more" @click.prevent="loadMoreto">更多 ></a>
           </div>
-          <div class="ticker-container">
-            <Transition name="fade-slide" mode="out-in">
-              <div class="ticker-item" :key="currentIndex">
-                <div class="image-container">
-                  <img :src="newsItems[currentIndex].image" alt="新闻图片" class="news-image" />
-                </div>
-                <h3>{{ newsItems[currentIndex].title }}</h3>
-                <p>{{ newsItems[currentIndex].content }}</p>
-              </div>
-            </Transition>
-          </div>
-          <div class="ticker-indicators">
-            <div
-                v-for="(_, index) in newsItems"
-                :key="index"
-                class="indicator"
-                :class="{ active: index === currentIndex }"
-                @click="goToIndex(index)"
-            ></div>
+          <div class="image-container">
+            <img :src="news" alt="头条图片" class="news-image" />
           </div>
         </div>
       </div>
@@ -119,48 +102,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import news3 from '@/assets/images/news3.png'
+import news from '@/assets/images/news3.png'
 import { useHotSearchData } from '@/composables/useHotSearchData'
 import {useHotContentData} from '@/composables/useHotContentData'
 import SomeNewsService from '@/api/somenews'
 import {useRouter} from "vue-router";
 
-interface NewsItem {
-  title: string
-  content: string
-  image: any
-}
-
-const newsItems = ref<NewsItem[]>([
-  {
-    title: "科学家发现新型环保材料",
-    content: "研究人员近日宣布发现一种可完全降解的新型环保材料，有望替代传统塑料。",
-    image: news3
-  },
-  {
-    title: "全球科技峰会即将召开",
-    content: "2023全球科技峰会将于下月在旧金山举行，预计将有来自50个国家的代表参加。",
-    image: news3
-  },
-  {
-    title: "新能源汽车销量创新高",
-    content: "最新统计数据显示，第三季度新能源汽车销量同比增长65%，创历史新高。",
-    image: news3
-  },
-  {
-    title: "人工智能助力医疗诊断",
-    content: "最新研究表明，AI系统在某些疾病的早期诊断准确率已超过人类专家。",
-    image: news3
-  },
-  {
-    title: "太空旅游商业化迈出重要一步",
-    content: "私营航天公司成功完成首次商业载人太空飞行，标志着太空旅游时代正式开启。",
-    image: news3
-  }
-])
-
-const currentIndex = ref(0)
-let autoScrollInterval: number
 
 // 使用热搜数据(仅包含右侧总热搜栏)
 const { hotList, fetchNews:fetchHotSearchNews, getRankClass } = useHotSearchData()
@@ -191,22 +138,6 @@ const initCategoryHotLists = async () => {
   civilHotList.value = await fetchCategoryNews('民生');
 };
 
-const moveTicker = (direction: number) => {
-  currentIndex.value = (currentIndex.value + direction + newsItems.value.length) % newsItems.value.length
-  resetAutoScroll()
-}
-
-const resetAutoScroll = () => {
-  clearInterval(autoScrollInterval)
-  autoScrollInterval = window.setInterval(() => {
-    moveTicker(1)
-  }, 5000)
-}
-
-const goToIndex = (index: number) => {
-  currentIndex.value = index
-  resetAutoScroll()
-}
 
 const loadMoreto = () => {
   window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
@@ -223,15 +154,11 @@ const loadMore = (category ='全部') => {
 };
 
 onMounted(async () => {
-  resetAutoScroll()
   await fetchHotSearchNews();
   await initCategoryHotLists();
   fetchNews()
 })
 
-onBeforeUnmount(() => {
-  clearInterval(autoScrollInterval)
-})
 </script>
 
 <style scoped>
@@ -253,8 +180,10 @@ onBeforeUnmount(() => {
 .news-ticker {
   background-color: white;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   padding: 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .ticker-header {
@@ -273,26 +202,14 @@ onBeforeUnmount(() => {
 }
 
 
-
-.ticker-container {
-  position: relative;
-  height: 400px; /* 容器固定高度 */
-  overflow: hidden;
-}
-
-.ticker-item {
-  position: absolute;
-  width: 100%;
-  transition: all 0.5s ease;
-}
-
 /* 图片容器设置 - 固定高度，图片自适应 */
 .image-container {
-  width: 60%;
-  height: 300px; /* 图片框固定高度 */
+  width: 100%;
+  height: 320px; /* 图片框固定高度 */
   margin: 10px auto 15px ;
   overflow: hidden;
   border-radius: 4px;
+  flex-grow: 1;
 }
 
 .news-image {
@@ -365,6 +282,8 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
+  max-width: 500px;
+  max-height: 390px;
 }
 
 .hot-search-header {
@@ -495,7 +414,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 15px;
   max-width: 251px;
-  height: 220px;
+  height: 210px;
   display: flex;
   flex-direction: column;
 }
