@@ -15,11 +15,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+//关键词数据分析服务类 提供与新闻标签相关的各类数据查询和分析服务
 @Service
 public class KeywordDataAnalysisService {
 
     @Autowired
     private ElasticsearchClient client;
+
+    /**
+     * 通过关键词来搜索文档
+     * @param keyword
+     * @return 搜索到的文档
+     * @throws IOException
+     */
 
     public List<News> searchByKeyword(String keyword) throws IOException {
         SearchRequest request = SearchRequest.of(s -> s
