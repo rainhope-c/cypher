@@ -14,12 +14,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class MongoDBJsonImporter {
+public class NewsJsonImporter {
 
     private final MongoClient mongoClient;
 
     // 通过构造函数注入MongoClient
-    public MongoDBJsonImporter(MongoClient mongoClient) {
+    public NewsJsonImporter(MongoClient mongoClient) {
         this.mongoClient = mongoClient;
     }
 

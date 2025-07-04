@@ -1,14 +1,14 @@
 package com.example.Cypher.service;
 
-import com.example.Cypher.config.MongoConfig;
-import com.example.Cypher.mongodb.MongoDBJsonImporter;
-import com.mongodb.client.MongoClient;
+import com.example.Cypher.mongodb.NewsJsonImporter;
+import com.example.Cypher.mongodb.TimelineJsonImporter;
 import org.springframework.stereotype.Service;
 
 @Service
 public class DataImportService {
 
-    private final MongoDBJsonImporter jsonImporter;
+    private final NewsJsonImporter NewsjsonImporter;
+    private final TimelineJsonImporter timelineImporter;
 
 
     //使用方法
@@ -21,19 +21,31 @@ public class DataImportService {
 //    // 测试文件路径
 //    String jsonFilePath = "cypher/src/main/resources/out/testjson.json"; // 或绝对路径
 //    importService.importNewsData(jsonFilePath);
-    public DataImportService(MongoDBJsonImporter jsonImporter) {
-        this.jsonImporter = jsonImporter;
+    public DataImportService(NewsJsonImporter NewsjsonImporter, TimelineJsonImporter timelineImporter) {
+        this.NewsjsonImporter = NewsjsonImporter;
+        this.timelineImporter = timelineImporter;
     }
 
     public void importNewsData(String jsonFilePath) {
         String collectionName = "news";
 
-        MongoDBJsonImporter.ImportResult result = jsonImporter.importJson(collectionName, jsonFilePath);
+        NewsJsonImporter.ImportResult result = NewsjsonImporter.importJson(collectionName, jsonFilePath);
 
         if (result.isSuccess()) {
-            System.out.println("成功导入 " + result.getDocumentCount() + " 条数据到 " + collectionName + " 集合");
+            System.out.println("News成功导入 " + result.getDocumentCount() + " 条数据到 " + collectionName + " 集合");
         } else {
-            System.err.println("导入失败: " + result.getError());
+            System.err.println("News导入失败: " + result.getError());
+        }
+    }
+    public void importTimelineData(String jsonFilePath) {
+        String collectionName = "timeline";
+
+        TimelineJsonImporter.ImportResult result = timelineImporter.importJson(collectionName, jsonFilePath);
+
+        if (result.isSuccess()) {
+            System.out.println("timeline成功导入 " + result.getDocumentCount() + " 条数据到 " + collectionName + " 集合");
+        } else {
+            System.err.println("timeline导入失败: " + result.getError());
         }
     }
 }
