@@ -121,8 +121,8 @@ import SentimentChart from "@/components/SentimentChart.vue";
 
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
-import ElasticServiceforSentiment from "@/api/setimentvalue.js";
 import SomeNewsService from "@/api/somenews.js";
+import {useRouter,useRoute} from "vue-router";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
@@ -132,7 +132,8 @@ const rightPanel = ref(null)
 
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
-
+const router =useRouter()
+const route = useRoute()
 
 // 分类数据（包含分类映射关系）
 const categories = ref([
@@ -270,12 +271,20 @@ const getTagType = (count) => {
   return 'info'
 }
 
+// 根据路由参数切换分类
+const initCategoryFromRoute = async () => {
+  const categoryFromRoute = route.query.category || '全部'; // 从路由参数中获取分类，默认为“全部”
+  const matchedCategory = categories.value.find((c) => c.type === categoryFromRoute);
+  if (matchedCategory) {
+    await changeCategory(matchedCategory.id); // 切换到对应的分类
+  }
+};
 // 初始化
 onMounted(async () => {
   const allData = await fetchNews()
   topicCache.value["全部"] = allData
   await initCategoryCounts()
-  currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
+  await initCategoryFromRoute()
   initCharts()
 
 })

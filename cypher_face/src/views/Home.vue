@@ -7,7 +7,7 @@
         <div class="news-ticker">
           <div class="ticker-header">
             <div class="ticker-title">最新头条</div>
-            <a href="#" class="ticker-more" @click.prevent="loadMore">更多 ></a>
+            <a href="#" class="ticker-more" @click.prevent="loadMoreto">更多 ></a>
           </div>
           <div class="ticker-container">
             <Transition name="fade-slide" mode="out-in">
@@ -37,7 +37,7 @@
         <div class="hot-search-header">
 
           <span class="hot-search-title">热搜榜</span>
-          <a href="#" class="ticker-more" @click.prevent="loadMore">更多 ></a>
+          <a href="#" class="ticker-more" @click.prevent="loadMore('全部')">更多 ></a>
         </div>
 
         <div class="hot-search-list">
@@ -58,10 +58,10 @@
         <div class="category-panel">
           <div class="category-header">
             <h3>财经热搜</h3>
-            <a href="#" @click.prevent="loadMore">更多 ></a>
+            <a href="#" @click.prevent="loadMore('财经')">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in internationalHotList.slice(-3).reverse()" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in financeHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -72,10 +72,10 @@
         <div class="category-panel">
           <div class="category-header">
             <h3>文娱热搜</h3>
-            <a href="#" @click.prevent="loadMore">更多 ></a>
+            <a href="#" @click.prevent="loadMore('文娱')">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in entertainmentHotList.slice(-3).reverse()" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in entertainmentHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -86,10 +86,10 @@
         <div class="category-panel">
           <div class="category-header">
             <h3>科技热搜</h3>
-            <a href="#" @click.prevent="loadMore">更多 ></a>
+            <a href="#" @click.prevent="loadMore('科技')">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in techHotList.slice(-3).reverse()" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in techHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -100,10 +100,10 @@
         <div class="category-panel">
           <div class="category-header">
             <h3>民生热搜</h3>
-            <a href="#" @click.prevent="loadMore">更多 ></a>
+            <a href="#" @click.prevent="loadMore('民生')">更多 ></a>
           </div>
           <div class="hot-list-content">
-            <div class="hot-item" v-for="(item, index) in civilHotList.slice(-3).reverse()" :key="item.id">
+            <div class="hot-item" v-for="(item, index) in civilHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
               <a href="#" class="title">{{ item.title }}</a>
             </div>
@@ -121,6 +121,9 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import news3 from '@/assets/images/news3.png'
 import { useHotSearchData } from '@/composables/useHotSearchData'
+import {useHotContentData} from '@/composables/useHotContentData'
+import SomeNewsService from '@/api/somenews'
+import {useRouter} from "vue-router";
 
 interface NewsItem {
   title: string
@@ -160,40 +163,33 @@ const currentIndex = ref(0)
 let autoScrollInterval: number
 
 // 使用热搜数据(仅包含右侧总热搜栏)
-const { hotList, fetchNews, getRankClass } = useHotSearchData()
+const { hotList, fetchNews:fetchHotSearchNews, getRankClass } = useHotSearchData()
+
+const {fetchNews} =useHotContentData()
 
 // 模拟分类热搜数据
-const internationalHotList = ref([
-  { id: 1, title: "俄乌冲突最新进展" },
-  { id: 2, title: "金砖国家领导人会晤" },
-  { id: 3, title: "美国总统发表国情咨文" },
-  { id: 4, title: "日本核污染水排海争议" },
-  { id: 5, title: "联合国气候变化大会" }
-])
+const financeHotList = ref([]);
+const entertainmentHotList = ref([]);
+const techHotList = ref([]);
+const civilHotList = ref([]);
+const topicCache = ref({});
 
-const entertainmentHotList = ref([
-  { id: 1, title: "奥斯卡颁奖典礼举行" },
-  { id: 2, title: "某明星公布恋情" },
-  { id: 3, title: "春节档电影票房破纪录" },
-  { id: 4, title: "知名歌手发布新专辑" },
-  { id: 5, title: "热播剧大结局" }
-])
+// 获取分类热搜数据
+const fetchCategoryNews = async (category: string) => {
+  if (!topicCache.value[category]) {
+    const news = await SomeNewsService.getSomeNews({ tag: category });
+    topicCache.value[category] = news || []; // 如果没有数据，返回空数组
+  }
+  return topicCache.value[category];
+};
 
-const techHotList = ref([
-  { id: 1, title: "ChatGPT发布新版本" },
-  { id: 2, title: "苹果发布新产品" },
-  { id: 3, title: "量子计算新突破" },
-  { id: 4, title: "新能源汽车补贴政策" },
-  { id: 5, title: "太空探索新发现" }
-])
-
-const civilHotList = ref([
-  { id: 1, title: "春运客流量创新高" },
-  { id: 2, title: "新冠疫情防控新政策" },
-  { id: 3, title: "国内油价调整" },
-  { id: 4, title: "高校毕业生就业形势" },
-  { id: 5, title: "养老金上调方案" }
-])
+// 初始化分类热搜数据
+const initCategoryHotLists = async () => {
+  financeHotList.value = await fetchCategoryNews('财经');
+  entertainmentHotList.value = await fetchCategoryNews('文娱');
+  techHotList.value = await fetchCategoryNews('科技');
+  civilHotList.value = await fetchCategoryNews('民生');
+};
 
 const moveTicker = (direction: number) => {
   currentIndex.value = (currentIndex.value + direction + newsItems.value.length) % newsItems.value.length
@@ -212,12 +208,24 @@ const goToIndex = (index: number) => {
   resetAutoScroll()
 }
 
-const loadMore = () => {
+const loadMoreto = () => {
   window.open("https://www.xuexi.cn/72ac54163d26d6677a80b8e21a776cfa/9a3668c13f6e303932b5e0e100fc248b.html")
 }
 
-onMounted(() => {
+const router = useRouter();
+
+const loadMore = (category ='全部') => {
+  // 跳转到话题分析页面，并传递分类参数
+  router.push({
+    path: 'analysis', // 第二个页面的路由路径
+    query: { category } // 通过 query 参数传递分类
+  });
+};
+
+onMounted(async () => {
   resetAutoScroll()
+  await fetchHotSearchNews();
+  await initCategoryHotLists();
   fetchNews()
 })
 
@@ -486,6 +494,10 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 15px;
+  max-width: 251px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
 }
 
 .category-header {
@@ -493,6 +505,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .category-header h3 {
@@ -515,13 +528,19 @@ onBeforeUnmount(() => {
 
 .hot-list-content {
   border-top: 1px solid #f0f2f7;
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .hot-item {
   display: flex;
   align-items: center;
-  padding: 10px 0;
+  padding: 5px 0;
   border-bottom: 1px solid #f0f2f7;
+  overflow: hidden;
 }
 
 .hot-item:last-child {
@@ -537,6 +556,7 @@ onBeforeUnmount(() => {
   margin-right: 10px;
   font-size: 14px;
   color: #8590a6;
+  flex-shrink: 0;
 }
 
 .rank.rank-1 {
