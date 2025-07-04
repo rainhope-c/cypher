@@ -3,15 +3,17 @@ package com.example.Cypher.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.io.IOException;
 
+@Service
 public class JsonController {
-    private static String Filepath1;
-    private static String Filepath2;
+    //private static String Filepath1;
+    //private static String Filepath2;
 
-    public static void splitJsonArrayFile(String inputFilePath, String outputFilePath1, String outputFilePath2) throws IOException {
+    public void splitJsonArrayFile(String inputFilePath, String outputFilePath1, String outputFilePath2) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         // 读取原始 JSON 数组文件
@@ -39,15 +41,6 @@ public class JsonController {
         // 写入两个输出文件
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(outputFilePath1), part1);
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(outputFilePath2), part2);
-        Filepath1=outputFilePath1;
-        Filepath2=outputFilePath2;
-    }
-
-    public String getFilepath1() {
-        return Filepath1;
-    }
-    public String getFilepath2() {
-        return Filepath2;
     }
 }
 

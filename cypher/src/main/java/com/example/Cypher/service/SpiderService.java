@@ -1,6 +1,7 @@
 package com.example.Cypher.service;
 
 import com.example.Cypher.config.MongoConfig;
+import com.example.Cypher.controller.JsonController;
 import com.example.Cypher.mongodb.MongoDBJsonImporter;
 import com.example.Cypher.spider.*;
 import com.mongodb.client.MongoClient;
@@ -33,6 +34,10 @@ public class SpiderService {
 
     @Autowired
     private AIAnalysisService aiAnalysisService;
+    @Autowired
+    private AITime aiTime;
+    @Autowired
+    private JsonController jsonController;
 
 
     @PostMapping("/start_Spider")
@@ -53,8 +58,12 @@ public class SpiderService {
             System.out.println( "<UNK>" + filepath4 );
             aiAnalysisService.testStructuredAnalysis(filepath4);*/
 
-            String filepath5 = weibo.toFile();
-            aiAnalysisService.testStructuredAnalysis(filepath5);
+            //String filepath5 = com.example.Cypher.spider.weibo.toFile();
+            //String temppath1=filepath5+"(1).json";
+            //String temppath2=filepath5+"(2).json";
+            //jsonController.splitJsonArrayFile(filepath5, temppath1, temppath2);
+            aiTime.testStructuredAnalysis("src/main/resources/weiboHot20250704.json(1).json");
+            //aiTime.testStructuredAnalysis(temppath2);
 
             return ResponseEntity.ok(result);
         } catch (Exception e) {

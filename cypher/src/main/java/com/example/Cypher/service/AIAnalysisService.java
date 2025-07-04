@@ -36,8 +36,6 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-// AIAnalysisResult 是你自定义的类，假设它有 setSummary 方法
-// public class AIAnalysisResult { private String summary; public void setSummary(String summary) { this.summary = summary; } @Override public String toString() { return "AIAnalysisResult [summary=" + summary + "]"; } }
 
 @Service
 public class AIAnalysisService {
@@ -105,7 +103,7 @@ public class AIAnalysisService {
 
         // 构造 Prompt（结构清晰）
         String prompt = """
-                请对以下所有事件内容进行分析，并严格按照以下JSON格式返回结果,输入数据可能有两种格式，请依照不同格式给出不同结果：
+                请对以下所有事件内容进行分析，并严格按照以下JSON格式返回结果：
                 
                 输入数据格式1：
                 [
@@ -155,42 +153,7 @@ public class AIAnalysisService {
                     },
                     ...
                 ]
-                
-                输入数据格式2：
-                [
-                    {
-                        "name": "事件标题",
-                        "summary": "分析内容，大概率按照时间轴划分"
-                    },
-                    ...
-                ]
-                
-                输出要求：
-                1.如果summary按照时间划分了各个时间段的情况，请生成输出，否则可以忽略
-                2.summary可能有爬虫下来的冗余文字，帮我整理一下，并按照一下内容输出
-                3.严格按照json数组格式输出内容
-                
-                输出格式示例2：
-                    [
-                      {
-                        "title": "事件集名称",  // 事件集名称1
-                        "events": [
-                          {
-                            "stage": "第一阶段",
-                            "time": "time1",
-                            "summary": "结合传入的summarry来总结，一句话即可"
-                          },
-                          {
-                            "stage": "第二阶段",
-                            "time": "time2",
-                            "summary": "……"
-                          },
-                           ……
-                        ]
-                      }
-                      ...
-                    ]
-                
+               
                 重要指令：
                 1. 只输出JSON格式结果，不要任何说明文字
                 2. 如遇截断风险，优先保证至少前20条完整输出
@@ -210,7 +173,7 @@ public class AIAnalysisService {
                 .bodyValue(jsonRequestBody)
                 .retrieve()
                 .bodyToMono(JsonNode.class)
-                .timeout(Duration.ofSeconds(30)) // 加个超时限制
+                .timeout(Duration.ofSeconds(10000)) // 加个超时限制
                 .retryWhen(
                         Retry.fixedDelay(3, Duration.ofSeconds(2))
                                 .filter(throwable -> {
