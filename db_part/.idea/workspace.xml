@@ -10,17 +10,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/people.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/News.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/SpiderNews.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/chinaNews.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/ifeng.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/ifeng.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/paper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/paper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/people.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/people.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/sina.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/sina.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/ai-2025-07-01_10-22-18.json" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/controller/JsonController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/weibo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/weibo.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Crawler/webCrawler/src/main/java/weibo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/config/LLMConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/config/LLMConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/sina.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/sina.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/resources/cnNews20250703.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/resources/cnNews20250703.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -126,6 +121,7 @@
       <workItem from="1751352805748" duration="2398000" />
       <workItem from="1751355613896" duration="1174000" />
       <workItem from="1751356803919" duration="2303000" />
+      <workItem from="1751609609769" duration="598000" />
     </task>
     <servers />
   </component>

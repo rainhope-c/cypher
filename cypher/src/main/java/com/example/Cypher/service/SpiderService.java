@@ -2,10 +2,7 @@ package com.example.Cypher.service;
 
 import com.example.Cypher.config.MongoConfig;
 import com.example.Cypher.mongodb.MongoDBJsonImporter;
-import com.example.Cypher.spider.chinaNews;
-import com.example.Cypher.spider.ifeng;
-import com.example.Cypher.spider.people;
-import com.example.Cypher.spider.sina;
+import com.example.Cypher.spider.*;
 import com.mongodb.client.MongoClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -32,6 +29,7 @@ public class SpiderService {
     private ifeng ifeng;
     private sina sina;
     private people people;
+    private weibo weibo;
 
     @Autowired
     private AIAnalysisService aiAnalysisService;
@@ -42,7 +40,7 @@ public class SpiderService {
         Map<String, Object> result = new HashMap<>();
         try {
             // 调用爬虫服务
-            String filepath1 = chinaNews.update();
+            /*String filepath1 = chinaNews.update();
             System.out.println( "<UNK>" + filepath1 );
             aiAnalysisService.testStructuredAnalysis(filepath1);
             String filepath2 = ifeng.update();
@@ -53,7 +51,10 @@ public class SpiderService {
             aiAnalysisService.testStructuredAnalysis(filepath3);
             String filepath4 = people.update();
             System.out.println( "<UNK>" + filepath4 );
-            aiAnalysisService.testStructuredAnalysis(filepath4);
+            aiAnalysisService.testStructuredAnalysis(filepath4);*/
+
+            String filepath5 = weibo.toFile();
+            aiAnalysisService.testStructuredAnalysis(filepath5);
 
             return ResponseEntity.ok(result);
         } catch (Exception e) {

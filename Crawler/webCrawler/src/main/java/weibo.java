@@ -81,10 +81,7 @@ public class weibo {
         }
         return hots;
     }
-<<<<<<< HEAD
-    //
 
-=======
     private static Answer getAIanswer(String name,String html){
         Document doc= Jsoup.parse(html);
         Elements body=doc.getElementsByClass("summarize_text_content");
@@ -97,7 +94,6 @@ public class weibo {
         System.out.println(summary);
         return new Answer(name,summary);
     }
->>>>>>> wr
     public static void toFile(){
 
         WebDriver driver = null;
