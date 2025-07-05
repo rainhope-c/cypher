@@ -37,15 +37,43 @@ public class DataImportService {
             System.err.println("News导入失败: " + result.getError());
         }
     }
+    /**
+     * 导入时间线数据到MongoDB（自动跳过重复title的文档）
+     * @param jsonFilePath JSON文件路径（支持单个对象或数组格式）
+     */
     public void importTimelineData(String jsonFilePath) {
-        String collectionName = "timeline";
+        final String collectionName = "timeline";
 
+        // 1. 执行导入
         TimelineJsonImporter.ImportResult result = timelineImporter.importJson(collectionName, jsonFilePath);
 
+        // 2. 处理导入结果
         if (result.isSuccess()) {
-            System.out.println("timeline成功导入 " + result.getDocumentCount() + " 条数据到 " + collectionName + " 集合");
+            String msg = String.format(
+                    "✅ 时间线数据导入成功\n" +
+                            "───────────────────────\n" +
+                            "文件路径: %s\n" +
+                            "导入集合: %s\n" +
+                            "成功导入: %d 条数据\n" +
+                            "跳过重复: %s\n" +
+                            "───────────────────────",
+                    result.getFilePath(),
+                    collectionName,
+                    result.getDocumentCount(),
+                    result.getError() != null ? result.getError() : "0 条"
+            );
+            System.out.println(msg);
         } else {
-            System.err.println("timeline导入失败: " + result.getError());
+            String errMsg = String.format(
+                    "❌ 时间线导入失败\n" +
+                            "───────────────────────\n" +
+                            "文件路径: %s\n" +
+                            "错误原因: %s\n" +
+                            "───────────────────────",
+                    result.getFilePath(),
+                    result.getError()
+            );
+            System.err.println(errMsg);
         }
     }
 }
