@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { runDatabaseUpdate } from '@/utils/updateData'
+import { runDatabaseUpdate } from '@/api/updateData.js'
 
 // State refs
 const loading = ref(false)

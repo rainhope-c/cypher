@@ -2,7 +2,7 @@
 
 //更新定时器
 import {onMounted} from "vue";
-import { runDatabaseUpdate } from '@/utils/updateData'
+import { runDatabaseUpdate } from '@/api/updateData.js'
 
 const startDailyUpdateChecker = () => {
   setInterval(async () => {
