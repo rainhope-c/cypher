@@ -110,7 +110,7 @@ public class sina_optimized {
         }
     }
     
-    public static News getDetails(String link, String htmltext) throws IOException {
+    public static SpiderNews getDetails(String link, String htmltext) throws IOException {
         if (htmltext.isEmpty()) {
             return null;
         }
@@ -151,7 +151,7 @@ public class sina_optimized {
                 if (body.length() > 80) {
                     body = body.substring(0, 80);
                 }
-                return new News(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
+                return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
             }
         }
         
@@ -186,7 +186,7 @@ public class sina_optimized {
                 if (body.length() > 80) {
                     body = body.substring(0, 80);
                 }
-                return new News(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
+                return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
             }
             
             Element content2 = article2.getElementById("artibody");
@@ -195,7 +195,7 @@ public class sina_optimized {
                 if (body.length() > 80) {
                     body = body.substring(0, 80);
                 }
-                return new News(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
+                return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, body, linkOfNews);
             }
         }
         
@@ -203,13 +203,13 @@ public class sina_optimized {
     }
     
     // 并发处理新闻链接
-    private static List<News> processNewsLinksConcurrently(List<String> links) {
-        List<Future<News>> futures = new ArrayList<>();
-        List<News> results = new ArrayList<>();
+    private static List<SpiderNews> processNewsLinksConcurrently(List<String> links) {
+        List<Future<SpiderNews>> futures = new ArrayList<>();
+        List<SpiderNews> results = new ArrayList<>();
         
         // 提交所有任务到线程池
         for (String link : links) {
-            Future<News> future = executor.submit(() -> {
+            Future<SpiderNews> future = executor.submit(() -> {
                 WebDriver driver = getDriver();
                 try {
                     String htmltext = getPageWithSmartWait(driver, link);
@@ -225,9 +225,9 @@ public class sina_optimized {
         }
         
         // 收集结果
-        for (Future<News> future : futures) {
+        for (Future<SpiderNews> future : futures) {
             try {
-                News news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
+                SpiderNews news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
                 if (news != null) {
                     results.add(news);
                 }
@@ -241,9 +241,9 @@ public class sina_optimized {
         return results;
     }
     
-    public static List<News> getSinaNews(String url) throws IOException {
+    public static List<SpiderNews> getSinaNews(String url) throws IOException {
         System.out.println("开始爬取: " + url);
-        List<News> newsList = new ArrayList<>();
+        List<SpiderNews> newsList = new ArrayList<>();
         List<String> allLinks = new ArrayList<>();
         
         WebDriver driver = getDriver();
@@ -346,7 +346,7 @@ public class sina_optimized {
             
             System.out.println("开始并发爬取: " + amUrl + " 和 " + pmUrl);
             
-            Future<List<News>> amFuture = executor.submit(() -> {
+            Future<List<SpiderNews>> amFuture = executor.submit(() -> {
                 try {
                     return getSinaNews(amUrl);
                 } catch (IOException e) {
@@ -355,7 +355,7 @@ public class sina_optimized {
                 }
             });
             
-            Future<List<News>> pmFuture = executor.submit(() -> {
+            Future<List<SpiderNews>> pmFuture = executor.submit(() -> {
                 try {
                     return getSinaNews(pmUrl);
                 } catch (IOException e) {
@@ -365,11 +365,11 @@ public class sina_optimized {
             });
             
             // 等待两个任务完成
-            List<News> amNews = amFuture.get(5, TimeUnit.MINUTES);
-            List<News> pmNews = pmFuture.get(5, TimeUnit.MINUTES);
+            List<SpiderNews> amNews = amFuture.get(5, TimeUnit.MINUTES);
+            List<SpiderNews> pmNews = pmFuture.get(5, TimeUnit.MINUTES);
             
             // 合并结果
-            List<News> allNews = new ArrayList<>();
+            List<SpiderNews> allNews = new ArrayList<>();
             allNews.addAll(amNews);
             allNews.addAll(pmNews);
             allNews.removeIf(Objects::isNull);
@@ -386,7 +386,7 @@ public class sina_optimized {
         return null;
     }
     
-    private static void saveNewsToFile(List<News> newsList, String filePath) {
+    private static void saveNewsToFile(List<SpiderNews> newsList, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -394,17 +394,17 @@ public class sina_optimized {
             }
             
             ObjectMapper objectMapper = new ObjectMapper();
-            List<News> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingNewsList = new ArrayList<>();
             
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
             
             Set<String> existingUrls = existingNewsList.stream()
-                    .map(News::getUrl)
+                    .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
             
-            List<News> newNewsList = newsList.stream()
+            List<SpiderNews> newNewsList = newsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
             
@@ -425,7 +425,7 @@ public class sina_optimized {
         String url = "https://news.sina.com.cn/";
         
         try {
-            List<News> update_news = getSinaNews(url);
+            List<SpiderNews> update_news = getSinaNews(url);
             String filePath = "src/main/resources/sinaNews" + dateStr + ".json";
             saveNewsToFile(update_news, filePath);
             return filePath;

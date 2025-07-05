@@ -109,7 +109,7 @@ public class ifeng_optimized {
         }
     }
     
-    private static News getDetails(String link, String html) {
+    private static SpiderNews getDetails(String link, String html) {
         if (html.isEmpty()) {
             return null;
         }
@@ -148,7 +148,7 @@ public class ifeng_optimized {
             if (text != null && text.length() > 80) {
                 text = text.substring(0, 80);
             }
-            return new News(titleOfNews, sourceOfNews, dateOfNews, text, link);
+            return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, text, link);
         }
         
         // 第二种页面结构
@@ -178,20 +178,20 @@ public class ifeng_optimized {
             if (text != null && text.length() > 80) {
                 text = text.substring(0, 80);
             }
-            return new News(titleOfNews, sourceOfNews, dateOfNews, text, link);
+            return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, text, link);
         }
         
         return null;
     }
     
     // 并发处理新闻链接
-    private static List<News> processNewsLinksConcurrently(List<String> links) {
-        List<Future<News>> futures = new ArrayList<>();
-        List<News> results = new ArrayList<>();
+    private static List<SpiderNews> processNewsLinksConcurrently(List<String> links) {
+        List<Future<SpiderNews>> futures = new ArrayList<>();
+        List<SpiderNews> results = new ArrayList<>();
         
         // 提交所有任务到线程池
         for (String link : links) {
-            Future<News> future = executor.submit(() -> {
+            Future<SpiderNews> future = executor.submit(() -> {
                 WebDriver driver = getDriver();
                 try {
                     String html = getPageWithSmartWait(driver, link);
@@ -207,9 +207,9 @@ public class ifeng_optimized {
         }
         
         // 收集结果
-        for (Future<News> future : futures) {
+        for (Future<SpiderNews> future : futures) {
             try {
-                News news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
+                SpiderNews news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
                 if (news != null) {
                     results.add(news);
                 }
@@ -257,8 +257,8 @@ public class ifeng_optimized {
         return links;
     }
     
-    private static List<News> getIfengNews() {
-        List<News> newsList = new ArrayList<>();
+    private static List<SpiderNews> getIfengNews() {
+        List<SpiderNews> newsList = new ArrayList<>();
         String url = "https://www.ifeng.com/";
         
         WebDriver driver = getDriver();
@@ -282,7 +282,7 @@ public class ifeng_optimized {
         return newsList;
     }
     
-    private static void saveNewsToFile(List<News> newsList, String filePath) {
+    private static void saveNewsToFile(List<SpiderNews> newsList, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -290,17 +290,17 @@ public class ifeng_optimized {
             }
             
             ObjectMapper objectMapper = new ObjectMapper();
-            List<News> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingNewsList = new ArrayList<>();
             
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
             
             Set<String> existingUrls = existingNewsList.stream()
-                    .map(News::getUrl)
+                    .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
             
-            List<News> newNewsList = newsList.stream()
+            List<SpiderNews> newNewsList = newsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
             
@@ -323,7 +323,7 @@ public class ifeng_optimized {
             System.out.println("开始爬取凤凰网新闻...");
             long startTime = System.currentTimeMillis();
             
-            List<News> update_news = getIfengNews();
+            List<SpiderNews> update_news = getIfengNews();
             update_news.removeIf(Objects::isNull);
             
             String filePath = "src/main/resources/ifengNews" + dateStr + ".json";
