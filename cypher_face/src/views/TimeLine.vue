@@ -19,7 +19,7 @@
             <div class="event-footer">
               <span class="time-range">
                 <el-icon><Clock /></el-icon>
-                {{ formatDate(event.startTime) }} 至 {{ formatDate(event.endTime) }}
+                {{event.startTime }} 至 {{ event.endTime}}
               </span>
             </div>
           </div>
@@ -60,11 +60,11 @@
             <el-timeline-item
                 v-for="(node, index) in selectedEvent.timeline"
                 :key="index"
-                :timestamp="formatDetailDate(node.time)"
                 placement="top"
                 :color="getRandomColor(index + selectedEvent.id)"
                 :hollow="index === selectedEvent.timeline.length - 1">
               <el-card shadow="hover">
+                <div class="time-text">{{node.time}}</div>
                 <h4>{{ node.title }}</h4>
                 <p>{{ node.description }}</p>
               </el-card>
@@ -116,14 +116,12 @@ const handlePageChange = (page) => {
   currentPage.value = page
 }
 
-const formatDate = dateStr => dateStr || ''
-const formatDetailDate = dateStr => dateStr || ''
 onMounted(async ()=>{
   try {
     const rawData = await TimelineService.getAllTimelines()
 
     events.value = rawData.map((item,idx)=>({
-      id: `timeline-${item.id || idx}`,
+      id: `timeline-${idx}`,
       title: item.title || `时间线 ${idx + 1}`,
       description: `共 ${item.events.length} 条事件`,
       startTime: item.events[0]?.time || '',

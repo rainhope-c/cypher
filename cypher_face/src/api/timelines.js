@@ -88,15 +88,51 @@ function normalizeTimelineItem(item) {
 
 // 时间格式化
 function formatDate(dateString) {
+    if (!dateString || typeof dateString !== 'string') return ''
+
+    const simpleDateRegex = /^\d{4}-\d{2}-\d{2}$/ // 匹配 YYYY-MM-DD 格式
+    const chineseDateRegex = /^(\d{4})年(\d{1,2})月(\d{1,2})日$/ // 匹配 2025年7月4日
+
     try {
-        const date = new Date(dateString)
-        return date.toLocaleDateString('zh-CN', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit'
-        })
+        if (simpleDateRegex.test(dateString)) {
+            // 直接格式化标准 ISO 日期
+            const date = new Date(dateString)
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            })
+        }
+
+        if (chineseDateRegex.test(dateString)) {
+            // 解析中文年月日
+            const match = dateString.match(chineseDateRegex)
+            const year = parseInt(match[1])
+            const month = parseInt(match[2]) - 1 // 注意：JS 中月份从 0 开始
+            const day = parseInt(match[3])
+            const date = new Date(year, month, day)
+
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            })
+        }
+
+        // 对于格式不规范但仍可解析的，例如 2023/01/01 或 2023.01.01
+        const forceDate = new Date(dateString)
+        if (!isNaN(forceDate.getTime())) {
+            return forceDate.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+            })
+        }
+
+        // 对于明显不能转为日期的值（如“无具体时间”、“1950–1970年代”等），直接返回原值
+        return dateString
     } catch (e) {
-        console.warn('日期转换失败：', dateString)
+        console.warn('❗ 日期转换失败:', dateString)
         return dateString
     }
 }
