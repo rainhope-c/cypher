@@ -4,11 +4,10 @@
     <div class="top-section">
       <!-- 滚动图片栏 -->
       <div class="ticker-wrapper">
-        <div class="news-ticker">
+
           <div class="image-container">
             <img :src="news" alt="头条图片" class="news-image" />
           </div>
-        </div>
       </div>
 
       <!-- 热搜榜 -->
@@ -159,7 +158,7 @@ onMounted(async () => {
 
 <style scoped>
 .news-container {
-  max-width: 1200px;
+width: 95%;
   margin: 0 auto;
   padding: 20px;
 }
@@ -201,7 +200,7 @@ onMounted(async () => {
 /* 图片容器设置 - 固定高度，图片自适应 */
 .image-container {
   width: 100%;
-  height: 360px; /* 图片框固定高度 */
+  height: 420px; /* 图片框固定高度 */
   margin: 10px auto 15px ;
   overflow: hidden;
   border-radius: 4px;
@@ -277,7 +276,7 @@ onMounted(async () => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
-  max-width: 500px;
+  width: 700px;
   max-height: 390px;
 }
 
@@ -408,7 +407,6 @@ onMounted(async () => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 15px;
-  max-width: 251px;
   height: 210px;
   display: flex;
   flex-direction: column;
@@ -490,11 +488,14 @@ onMounted(async () => {
 
 .title {
   flex: 1;
+max-width: 100%;
+  width: 1px;
   font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: color 0.2s;
+  display: block;
 }
 
 .title:hover {
