@@ -130,13 +130,13 @@ const changeViewMode = (mode) => {
 
 // 调整字体大小
 const increaseFontSize = () => {
-  if (fontSize.value < 20) {
+  if (fontSize.value < 18) {
     fontSize.value += 1
   }
 }
 
 const decreaseFontSize = () => {
-  if (fontSize.value > 12) {
+  if (fontSize.value > 10) {
     fontSize.value -= 1
   }
 }
