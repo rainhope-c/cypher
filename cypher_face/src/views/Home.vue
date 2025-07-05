@@ -203,11 +203,11 @@ width: 95%;
 /* 图片容器设置 - 固定高度，图片自适应 */
 .image-container {
   width: 100%;
-  height: 420px; /* 图片框固定高度 */
+  height: 100%;
   margin: 10px auto 15px ;
   overflow: hidden;
   border-radius: 4px;
-  flex-grow: 1;
+
 }
 
 .news-image {
