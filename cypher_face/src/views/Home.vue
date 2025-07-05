@@ -97,7 +97,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import news from '@/assets/images/news3.png'
+import news from '@/assets/images/news.png'
 import { useHotSearchData } from '@/composables/useHotSearchData'
 import {useHotContentData} from '@/composables/useHotContentData'
 import SomeNewsService from '@/api/somenews'
