@@ -6,7 +6,7 @@
       <div class="ticker-wrapper">
 
           <div class="image-container">
-            <img :src="news" alt="头条图片" class="news-image" />
+            <img :src="news" alt="头条图片" class="news-image" @click="loadMoreto" />
           </div>
       </div>
 
