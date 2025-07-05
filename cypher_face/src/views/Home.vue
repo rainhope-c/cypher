@@ -5,10 +5,6 @@
       <!-- 滚动图片栏 -->
       <div class="ticker-wrapper">
         <div class="news-ticker">
-          <div class="ticker-header">
-            <div class="ticker-title">最新头条</div>
-            <a href="#" class="ticker-more" @click.prevent="loadMoreto">更多 ></a>
-          </div>
           <div class="image-container">
             <img :src="news" alt="头条图片" class="news-image" />
           </div>
@@ -205,7 +201,7 @@ onMounted(async () => {
 /* 图片容器设置 - 固定高度，图片自适应 */
 .image-container {
   width: 100%;
-  height: 320px; /* 图片框固定高度 */
+  height: 360px; /* 图片框固定高度 */
   margin: 10px auto 15px ;
   overflow: hidden;
   border-radius: 4px;

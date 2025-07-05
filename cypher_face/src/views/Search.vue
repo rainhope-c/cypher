@@ -201,8 +201,8 @@ onMounted(async () => {
 .stats-cards {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 10px;
+
 }
 
 .stat-card {
@@ -232,7 +232,7 @@ onMounted(async () => {
 .tab-container {
   background-color: #fff;
   border-radius: 4px;
-  padding: 20px;
+  padding: 10px;
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 
