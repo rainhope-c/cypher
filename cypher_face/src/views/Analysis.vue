@@ -261,7 +261,7 @@ const changeCategory = async (categoryId) => {
 // 更新趋势数据
 const updateTrendData = async (tag) => {
   try {
-    const trendResponse = await TrendDataService.getTrendData(tag === '全部' ? '' : tag);
+    const trendResponse = await TrendDataService.getTrendData(tag );
     const dates = Object.keys(trendResponse).sort(); // 按日期排序
     const values = dates.map(date => trendResponse[date]);
     trendData.value = [dates, values];
