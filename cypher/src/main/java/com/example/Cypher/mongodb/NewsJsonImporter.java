@@ -1,8 +1,11 @@
 package com.example.Cypher.mongodb;
 
+import com.mongodb.MongoBulkWriteException;
+import com.mongodb.bulk.BulkWriteError;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.InsertManyOptions;
 import org.bson.Document;
 import org.springframework.stereotype.Component;
 import org.json.JSONArray;
@@ -40,9 +43,31 @@ public class NewsJsonImporter {
 
             List<Document> documents = readJsonFile(jsonFilePath);
             if (!documents.isEmpty()) {
-                collection.insertMany(documents);
-                result.setSuccess(true);
-                result.setDocumentCount(documents.size());
+                InsertManyOptions options = new InsertManyOptions().ordered(false);
+                try {
+                    collection.insertMany(documents, options);
+                    result.setSuccess(true);
+                    result.setDocumentCount(documents.size());
+                } catch (MongoBulkWriteException e) {
+                    int successCount = documents.size() - e.getWriteErrors().size();
+                    result.setSuccess(true); // 部分成功，也算导入成功
+                    result.setDocumentCount(successCount);
+
+                    // 输出重复的文档信息
+                    for (BulkWriteError error : e.getWriteErrors()) {
+                        if (error.getCode() == 11000) {
+                            int dupIndex = error.getIndex();
+                            String dupTitle = (dupIndex >= 0 && dupIndex < documents.size())
+                                    ? documents.get(dupIndex).getString("title")
+                                    : "未知标题";
+                            System.out.println("跳过重复标题: " + dupTitle);
+                        } else {
+                            System.err.println("非重复错误: " + error);
+                            result.setSuccess(false);
+                            result.setError(error.getMessage());
+                        }
+                    }
+                }
             }
         } catch (Exception e) {
             result.setSuccess(false);

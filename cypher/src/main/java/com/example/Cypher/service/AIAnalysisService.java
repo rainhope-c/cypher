@@ -217,7 +217,7 @@ public class AIAnalysisService {
             if (contentNode != null && contentNode.isTextual()) {
                 String content = contentNode.asText().trim();
                 // 打印原始返回内容
-                System.out.println("原始返回内容:\n" + content);
+                //System.out.println("原始返回内容:\n" + content);
 
                 // 如果是 markdown 代码块，去掉前后的 ```json 或 ```
                 if (content.startsWith("```")) {
