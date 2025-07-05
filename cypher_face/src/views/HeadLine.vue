@@ -60,8 +60,9 @@
         <div class="content">
           <div class="title-line">
             <span class="title">{{ item.title }}</span>
+            <span class="desc">{{ item.time}}</span>
           </div>
-          <p class="desc">{{ item.time}}</p>
+
         </div>
       </div>
     </div>
@@ -129,13 +130,13 @@ const changeViewMode = (mode) => {
 
 // 调整字体大小
 const increaseFontSize = () => {
-  if (fontSize.value < 20) {
+  if (fontSize.value < 18) {
     fontSize.value += 1
   }
 }
 
 const decreaseFontSize = () => {
-  if (fontSize.value > 12) {
+  if (fontSize.value > 10) {
     fontSize.value -= 1
   }
 }
@@ -152,7 +153,7 @@ onMounted(async () => {
 
 <style scoped>
 .hot-search-container {
-  width: 800px;
+  width: 1150px;
   margin: 0 auto;
   background-color: #fff;
   border-radius: 8px;
@@ -241,27 +242,37 @@ onMounted(async () => {
 }
 
 .content {
-  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-grow: 1;
 }
 
 .title-line {
   display: flex;
   align-items: center;
-  margin-bottom: 6px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  width:100%;
 }
 
 .title {
-  font-size: 1em;
-  font-weight: 500;
+  font-size: 1.4em;
+  font-weight: 600;
   color: #1a1a1a;
-  margin-right: 10px;
+  margin-right: 12px;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .desc {
-  font-size: 0.85em;
-  color: #646464;
-  margin: 8px 0;
-  line-height: 1.5;
+  flex: 0 0 auto;
+  font-size: 1em;
+  color: #8590a6;
+  margin-left: auto;
+  white-space: nowrap;
+
 }
 
 /* 卡片视图样式 */
@@ -271,7 +282,7 @@ onMounted(async () => {
 
 .cards-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
   gap: 16px;
   margin-bottom: 16px;
 }
@@ -280,6 +291,11 @@ onMounted(async () => {
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
 }
 
 .hot-card:hover {
@@ -323,7 +339,7 @@ onMounted(async () => {
 }
 
 .card-title {
-  font-size: 1em;
+  font-size: 1.4em;
   font-weight: 500;
   color: #1a1a1a;
   margin-bottom: 8px;
@@ -332,7 +348,7 @@ onMounted(async () => {
 }
 
 .card-time {
-  font-size: 0.85em;
+  font-size: 1em;
   color: #8590a6;
   margin-top: 20px;
 }

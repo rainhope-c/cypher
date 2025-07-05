@@ -66,10 +66,12 @@ const WordCloudService = {
     async getWordValue({ tag, keyword } = {}) {
         try {
             let response
+            let maxWords = 60
 
             if (keyword) {
                 // 🔍 关键词推荐模式
                 response = await WordcloudClient.get('/relatedKeywords', { params: { keyword } })
+                maxWords = 15
             } else if (isAllTag(tag)) {
                 // 📊 全部热点词
                 response = await WordcloudClient.get('/allKeywordStats')
@@ -90,7 +92,7 @@ const WordCloudService = {
             const transformed = Object.entries(rawData)
                 .map(([key, value]) => ({ name: key, value }))
                 .sort((a, b) => b.value - a.value)
-                .slice(0, 30) // 最多前30个词
+                .slice(0, maxWords) // 最多前30个词
 
             return transformed
         } catch (error) {

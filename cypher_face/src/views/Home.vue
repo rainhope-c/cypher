@@ -4,11 +4,10 @@
     <div class="top-section">
       <!-- 滚动图片栏 -->
       <div class="ticker-wrapper">
-        <div class="news-ticker">
+
           <div class="image-container">
-            <img :src="news" alt="头条图片" class="news-image" />
+            <img :src="news" alt="头条图片" class="news-image" @click="loadMoreto" />
           </div>
-        </div>
       </div>
 
       <!-- 热搜榜 -->
@@ -22,7 +21,7 @@
         <div class="hot-search-list">
           <div class="hot-search-item" v-for="(item, index) in hotList" :key="item.id">
             <span class="search-rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-            <a href="#" class="search-link">{{ item.title }}</a>
+            <a href="#" class="search-link" @click="loadto(item)">{{ item.title }}</a>
             <span class="search-hot" v-if="index < 3">热</span>
           </div>
         </div>
@@ -42,7 +41,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in financeHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -56,7 +55,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in entertainmentHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -70,7 +69,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in techHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -84,7 +83,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in civilHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -98,7 +97,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import news from '@/assets/images/news3.png'
+import news from '@/assets/images/news.png'
 import { useHotSearchData } from '@/composables/useHotSearchData'
 import {useHotContentData} from '@/composables/useHotContentData'
 import SomeNewsService from '@/api/somenews'
@@ -140,6 +139,9 @@ const loadMoreto = () => {
 }
 
 const router = useRouter();
+const loadto =(item)=>{
+  window.open(item.url)
+}
 
 const loadMore = (category ='全部') => {
   // 跳转到话题分析页面，并传递分类参数
@@ -159,7 +161,7 @@ onMounted(async () => {
 
 <style scoped>
 .news-container {
-  max-width: 1200px;
+width: 95%;
   margin: 0 auto;
   padding: 20px;
 }
@@ -201,11 +203,11 @@ onMounted(async () => {
 /* 图片容器设置 - 固定高度，图片自适应 */
 .image-container {
   width: 100%;
-  height: 360px; /* 图片框固定高度 */
+  height: 100%;
   margin: 10px auto 15px ;
   overflow: hidden;
   border-radius: 4px;
-  flex-grow: 1;
+
 }
 
 .news-image {
@@ -277,7 +279,7 @@ onMounted(async () => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
-  max-width: 500px;
+  width: 700px;
   max-height: 390px;
 }
 
@@ -408,7 +410,6 @@ onMounted(async () => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 15px;
-  max-width: 251px;
   height: 210px;
   display: flex;
   flex-direction: column;
@@ -490,11 +491,14 @@ onMounted(async () => {
 
 .title {
   flex: 1;
+max-width: 100%;
+  width: 1px;
   font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: color 0.2s;
+  display: block;
 }
 
 .title:hover {
