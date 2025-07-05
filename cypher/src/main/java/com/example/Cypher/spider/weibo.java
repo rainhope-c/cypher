@@ -32,9 +32,6 @@ public class weibo {
         public String getSummary() {
             return summary;
         }
-
-        public Answer() {
-        }
     }
 
     private String name;
@@ -71,7 +68,7 @@ public class weibo {
         return cookies;
     }
     private static List<String> getHot(String html){
-       List<String> hots = new ArrayList<>();
+        List<String> hots = new ArrayList<>();
         Document doc= Jsoup.parse(html);
         Elements topics=doc.getElementsByTag("tr");
         for(Element topic:topics){
@@ -109,7 +106,7 @@ public class weibo {
             // 打开微博首页
             driver.get(" https://weibo.com/favicon.ico");
             // 加载并设置之前保存的 Cookie
-            Set<Cookie> cookies = getCookies();  // 假设你从文件或数据库加载了 cookies
+            Set<Cookie> cookies = getCookies();
             // 注入每个 Cookie
             for (Cookie cookie : cookies) {
                 driver.manage().addCookie(cookie);
@@ -129,23 +126,23 @@ public class weibo {
         int index=0;
         for (String hot:hots){
             index++;
+            if(index>15){
+                break;
+            }
             System.out.println(index);
             System.out.println(hot);
-            System.out.println("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
             driver.get("https://s.weibo.com/aisearch?q="+hot+"&Refer=weibo_aisearch");
-         try{
-             Thread.sleep(2000);
-         }catch (Exception e){
-             e.printStackTrace();
-         }
+            try{
+                Thread.sleep(2000);
+            }catch (Exception e){
+                e.printStackTrace();
+            }
 
             html=driver.getPageSource();
             answers.add(getAIanswer(hot,html));
         }
         for(Answer answer:answers){
             System.out.println(answer.name);
-            if (answer.summary.isEmpty()) continue;
-            System.out.println(answer.summary);
         }
         driver.quit();
         // 使用 Jackson 序列化 List 为 JSON 并写入文件
@@ -153,14 +150,15 @@ public class weibo {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
         try {
-            String filePath = "src/main/resources/" + "weiboHot" + dateStr + ".json";
+            String filePath = "src/main/resources/" + "weiboHot" + dateStr+"_1" + ".json";
             File file = new File(filePath);
-
-            // 检查文件是否存在，如果不存在，则创建
-            if (!file.exists()) {
-                file.createNewFile();
+            int cont=1;
+            while(file.exists()){
+                cont++;
+                System.out.println(cont);
+                filePath="src/main/resources/" + "weiboHot" + dateStr+ "_"+cont+ ".json";
+                file = new File(filePath);
             }
-
             ObjectMapper objectMapper = new ObjectMapper();
             List<Answer> existingNewsList = new ArrayList<>();
 
@@ -184,13 +182,11 @@ public class weibo {
 
             // 最后统一写入，防止前面覆盖
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
-            System.out.println("Data written to file: " + filePath);
             return filePath;
         } catch (Exception e) {
             e.printStackTrace();
-            return null;
         }
-
+        return null;
     }
 
     /*public static void main(String[] args) {
