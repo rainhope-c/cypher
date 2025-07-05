@@ -268,10 +268,6 @@ const updateTrendData = async (tag) => {
     initCharts();
   } catch (error) {
     console.error('获取趋势数据失败:', error);
-    trendData.value = [
-      ['07月04日', '07月03日', '07月02日', '07月01日', '06月30日', '06月29日', '06月28日'],
-      [0, 0, 0, 0, 0, 0, 0]
-    ];
     initCharts();
   }
 }

@@ -74,7 +74,7 @@ const handleAccessRequest = async () => {
 .nav-container {
   background-color: #fff;
   border-bottom: 1px solid #e6e6e6;
-  padding: 8px 20px;
+  padding: 8px 10px;
 }
 
 .nav-items {
