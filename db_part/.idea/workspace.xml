@@ -10,10 +10,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/resources/cnNews20250705.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/resources/cnNews20250705.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/resources/ifengNews20250705.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/resources/ifengNews20250705.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/resources/sinaNews20250705.json" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/resources/sinaNews20250705.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

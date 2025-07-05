@@ -3,8 +3,6 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -110,7 +108,7 @@ public class people_optimized {
         }
     }
     
-    private static News getDetails(String link, String html) {
+    private static SpiderNews getDetails(String link, String html) {
         if (html.isEmpty()) {
             return null;
         }
@@ -152,17 +150,17 @@ public class people_optimized {
         if (text.length() > 80) {
             text = text.substring(0, 80);
         }
-        return new News(titleOfNews, sourceOfNews, dateOfNews, text, linkOfNews);
+        return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, text, linkOfNews);
     }
     
     // 并发处理新闻链接
-    private static List<News> processNewsLinksConcurrently(List<String> links) {
-        List<Future<News>> futures = new ArrayList<>();
-        List<News> results = new ArrayList<>();
+    private static List<SpiderNews> processNewsLinksConcurrently(List<String> links) {
+        List<Future<SpiderNews>> futures = new ArrayList<>();
+        List<SpiderNews> results = new ArrayList<>();
         
         // 提交所有任务到线程池
         for (String link : links) {
-            Future<News> future = executor.submit(() -> {
+            Future<SpiderNews> future = executor.submit(() -> {
                 WebDriver driver = getDriver();
                 try {
                     String html = getPageWithSmartWait(driver, link);
@@ -178,11 +176,11 @@ public class people_optimized {
         }
         
         // 收集结果
-        for (Future<News> future : futures) {
+        for (Future<SpiderNews> future : futures) {
             try {
-                News news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
-                if (news != null) {
-                    results.add(news);
+                SpiderNews spiderNews = future.get(45, TimeUnit.SECONDS); // 增加超时时间
+                if (spiderNews != null) {
+                    results.add(spiderNews);
                 }
             } catch (TimeoutException e) {
                 System.err.println("获取结果超时: " + e.getMessage());
@@ -228,8 +226,8 @@ public class people_optimized {
         return links;
     }
     
-    private static List<News> getPeople() {
-        List<News> peopleNews = new ArrayList<>();
+    private static List<SpiderNews> getPeople() {
+        List<SpiderNews> peopleNews = new ArrayList<>();
         String url = "http://www.people.com.cn/";
         
         WebDriver driver = getDriver();
@@ -253,7 +251,7 @@ public class people_optimized {
         return peopleNews;
     }
     
-    private static void saveNewsToFile(List<News> newsList, String filePath) {
+    private static void saveNewsToFile(List<SpiderNews> spiderNewsList, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -261,24 +259,24 @@ public class people_optimized {
             }
             
             ObjectMapper objectMapper = new ObjectMapper();
-            List<News> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
             
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
             
-            Set<String> existingUrls = existingNewsList.stream()
-                    .map(News::getUrl)
+            Set<String> existingUrls = existingSpiderNewsList.stream()
+                    .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
             
-            List<News> newNewsList = newsList.stream()
+            List<SpiderNews> newSpiderNewsList = spiderNewsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
             
-            existingNewsList.addAll(newNewsList);
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            existingSpiderNewsList.addAll(newSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
             
-            System.out.println("保存了 " + newNewsList.size() + " 条新人民网新闻到 " + filePath);
+            System.out.println("保存了 " + newSpiderNewsList.size() + " 条新人民网新闻到 " + filePath);
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -294,7 +292,7 @@ public class people_optimized {
             System.out.println("开始爬取人民网新闻...");
             long startTime = System.currentTimeMillis();
             
-            List<News> update_news = getPeople();
+            List<SpiderNews> update_news = getPeople();
             update_news.removeIf(Objects::isNull);
             
             String filePath = "src/main/resources/peopleNews" + dateStr + ".json";

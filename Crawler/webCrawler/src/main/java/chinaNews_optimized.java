@@ -40,7 +40,7 @@ public class chinaNews_optimized {
         return null;
     }
     
-    public static News getDetails(String link) {
+    public static SpiderNews getDetails(String link) {
         String htmltext = "";
         try {
             Document doc = Jsoup.connect(link)
@@ -89,17 +89,17 @@ public class chinaNews_optimized {
         if (bodyText.length() > 80) {
             bodyText = bodyText.substring(0, 80);
         }
-        return new News(titleOfNews, sourceOfNews, dateOfNews, bodyText, linkOfNews);
+        return new SpiderNews(titleOfNews, sourceOfNews, dateOfNews, bodyText, linkOfNews);
     }
     
     // 并发处理新闻链接
-    private static List<News> processNewsLinksConcurrently(List<String> links) {
-        List<Future<News>> futures = new ArrayList<>();
-        List<News> results = new ArrayList<>();
+    private static List<SpiderNews> processNewsLinksConcurrently(List<String> links) {
+        List<Future<SpiderNews>> futures = new ArrayList<>();
+        List<SpiderNews> results = new ArrayList<>();
         
         // 提交所有任务到线程池
         for (String link : links) {
-            Future<News> future = executor.submit(() -> {
+            Future<SpiderNews> future = executor.submit(() -> {
                 try {
                     return getDetails(link);
                 } catch (Exception e) {
@@ -111,11 +111,11 @@ public class chinaNews_optimized {
         }
         
         // 收集结果
-        for (Future<News> future : futures) {
+        for (Future<SpiderNews> future : futures) {
             try {
-                News news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
-                if (news != null) {
-                    results.add(news);
+                SpiderNews spiderNews = future.get(45, TimeUnit.SECONDS); // 增加超时时间
+                if (spiderNews != null) {
+                    results.add(spiderNews);
                 }
             } catch (TimeoutException e) {
                 System.err.println("获取结果超时: " + e.getMessage());
@@ -161,8 +161,8 @@ public class chinaNews_optimized {
         return links;
     }
     
-    public static List<News> getCnNews(String url) {
-        List<News> newsList = new ArrayList<>();
+    public static List<SpiderNews> getCnNews(String url) {
+        List<SpiderNews> spiderNewsList = new ArrayList<>();
         
         try {
             Document doc = Jsoup.connect(url)
@@ -175,13 +175,13 @@ public class chinaNews_optimized {
             System.out.println("找到 " + allLinks.size() + " 个中国新闻网新闻链接");
             
             // 并发处理所有链接
-            newsList = processNewsLinksConcurrently(allLinks);
+            spiderNewsList = processNewsLinksConcurrently(allLinks);
 
         } catch (Exception e) {
             e.printStackTrace();
         }
         
-        return newsList;
+        return spiderNewsList;
     }
     
     public static String getPastNews(String date) {
@@ -200,17 +200,17 @@ public class chinaNews_optimized {
             // 爬取上午的新闻
             String amUrl = "https://www.chinanews.com.cn/history/index/" + yearStr + "/" + monthStr + "/" + dateStr + "indexam.shtml";
             System.out.println(amUrl);
-            List<News> newsList = getCnNews(amUrl);
+            List<SpiderNews> spiderNewsList = getCnNews(amUrl);
             
             // 爬取下午的新闻
             String pmUrl = "https://www.chinanews.com.cn/history/index/" + yearStr + "/" + monthStr + "/" + dateStr + "indexpm.shtml";
-            List<News> newsList2 = getCnNews(pmUrl);
+            List<SpiderNews> spiderNewsList2 = getCnNews(pmUrl);
             
             // 合并两个list
-            newsList.addAll(newsList2);
+            spiderNewsList.addAll(spiderNewsList2);
             
             String filePath = "src/main/resources/cnNews" + dateStr + ".json";
-            saveNewsToFile(newsList, filePath);
+            saveNewsToFile(spiderNewsList, filePath);
             
             return filePath;
         } catch (Exception e) {
@@ -219,7 +219,7 @@ public class chinaNews_optimized {
         return null;
     }
     
-    private static void saveNewsToFile(List<News> newsList, String filePath) {
+    private static void saveNewsToFile(List<SpiderNews> spiderNewsList, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -227,30 +227,30 @@ public class chinaNews_optimized {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<News> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingNewsList.stream()
-                    .map(News::getUrl)
+            Set<String> existingUrls = existingSpiderNewsList.stream()
+                    .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<News> newNewsList = newsList.stream()
+            List<SpiderNews> newSpiderNewsList = spiderNewsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingNewsList.addAll(newNewsList);
+            existingSpiderNewsList.addAll(newSpiderNewsList);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
             
-            System.out.println("保存了 " + newNewsList.size() + " 条新中国新闻网新闻到 " + filePath);
+            System.out.println("保存了 " + newSpiderNewsList.size() + " 条新中国新闻网新闻到 " + filePath);
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -267,7 +267,7 @@ public class chinaNews_optimized {
             System.out.println("开始爬取中国新闻网新闻...");
             long startTime = System.currentTimeMillis();
             
-            List<News> update_news = getCnNews(url);
+            List<SpiderNews> update_news = getCnNews(url);
             String filePath = "src/main/resources/cnNews" + dateStr + ".json";
             saveNewsToFile(update_news, filePath);
             
