@@ -1,12 +1,8 @@
 package com.example.Cypher.service;
 
-import com.example.Cypher.config.MongoConfig;
 import com.example.Cypher.controller.JsonController;
 import com.example.Cypher.spider.*;
-import com.mongodb.client.MongoClient;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -14,8 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -44,25 +38,25 @@ public class SpiderService {
         Map<String, Object> result = new HashMap<>();
         try {
             // 调用爬虫服务
-            /*String filepath1 = chinaNews.update();
+            String filepath1 = com.example.Cypher.spider.chinaNews.update();
             System.out.println( "<UNK>" + filepath1 );
             aiAnalysisService.testStructuredAnalysis(filepath1);
-            String filepath2 = ifeng.update();
+            String filepath2 = com.example.Cypher.spider.ifeng.update();
             System.out.println( "<UNK>" + filepath2 );
             aiAnalysisService.testStructuredAnalysis(filepath2);
-            String filepath3 = sina.update();
+            String filepath3 = com.example.Cypher.spider.sina.update();
             System.out.println( "<UNK>" + filepath3 );
             aiAnalysisService.testStructuredAnalysis(filepath3);
-            String filepath4 = people.update();
+            String filepath4 = com.example.Cypher.spider.people.update();
             System.out.println( "<UNK>" + filepath4 );
-            aiAnalysisService.testStructuredAnalysis(filepath4);*/
+            aiAnalysisService.testStructuredAnalysis(filepath4);
 
-            //String filepath5 = com.example.Cypher.spider.weibo.toFile();
-            //String temppath1=filepath5+"(1).json";
-            //String temppath2=filepath5+"(2).json";
-            //jsonController.splitJsonArrayFile(filepath5, temppath1, temppath2);
-            aiTime.testStructuredAnalysis("src/main/resources/weiboHot20250704.json(1).json");
-            //aiTime.testStructuredAnalysis(temppath2);
+            String filepath5 = com.example.Cypher.spider.weibo.toFile();
+            String temp_path1=filepath5+"(1).json";
+            String temp_path2 =filepath5+"(2).json";
+            jsonController.splitJsonArrayFile(filepath5, temp_path1, temp_path2);
+            aiTime.testStructuredAnalysis(temp_path1);
+            aiTime.testStructuredAnalysis(temp_path2);
 
             return ResponseEntity.ok(result);
         } catch (Exception e) {
