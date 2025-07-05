@@ -84,6 +84,7 @@ button {
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  white-space: nowrap;
 }
 button[disabled] {
   opacity: 0.6;

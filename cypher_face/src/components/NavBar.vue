@@ -87,13 +87,13 @@ const handleAccessRequest = async () => {
   width: 88px;
 }
 .nav-spacer-big{
-  width: 900px;
+  width: 850px;
 }
 
 .nav-item {
-  padding: 8px 16px;
+  white-space: nowrap;
+  padding: 6px 20px;
   cursor: pointer;
-  border-radius: 4px;
   color: #333;
 }
 
