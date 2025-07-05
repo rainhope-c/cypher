@@ -21,7 +21,7 @@
         <div class="hot-search-list">
           <div class="hot-search-item" v-for="(item, index) in hotList" :key="item.id">
             <span class="search-rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-            <a href="#" class="search-link">{{ item.title }}</a>
+            <a href="#" class="search-link" @click="loadto(item)">{{ item.title }}</a>
             <span class="search-hot" v-if="index < 3">热</span>
           </div>
         </div>
@@ -41,7 +41,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in financeHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -55,7 +55,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in entertainmentHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in techHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@
           <div class="hot-list-content">
             <div class="hot-item" v-for="(item, index) in civilHotList.slice(-4).reverse()" :key="item.id">
               <span class="rank" :class="getRankClass(index + 1)">{{ index + 1 }}</span>
-              <a href="#" class="title">{{ item.title }}</a>
+              <a href="#" class="title" @click="loadto(item)">{{ item.title }}</a>
             </div>
           </div>
         </div>
@@ -139,6 +139,9 @@ const loadMoreto = () => {
 }
 
 const router = useRouter();
+const loadto =(item)=>{
+  window.open(item.url)
+}
 
 const loadMore = (category ='全部') => {
   // 跳转到话题分析页面，并传递分类参数
