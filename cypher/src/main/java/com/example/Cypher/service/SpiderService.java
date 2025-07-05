@@ -38,7 +38,7 @@ public class SpiderService {
         Map<String, Object> result = new HashMap<>();
         try {
             // 调用爬虫服务
-            String filepath1 = com.example.Cypher.spider.chinaNews.update();
+            /*String filepath1 = com.example.Cypher.spider.chinaNews.update();
             System.out.println( "<UNK>" + filepath1 );
             aiAnalysisService.testStructuredAnalysis(filepath1);
             String filepath2 = com.example.Cypher.spider.ifeng.update();
@@ -56,7 +56,7 @@ public class SpiderService {
             String temp_path2 =filepath5+"(2).json";
             jsonController.splitJsonArrayFile(filepath5, temp_path1, temp_path2);
             aiTime.testStructuredAnalysis(temp_path1);
-            aiTime.testStructuredAnalysis(temp_path2);
+            aiTime.testStructuredAnalysis(temp_path2);*/
 
             return ResponseEntity.ok(result);
         } catch (Exception e) {
