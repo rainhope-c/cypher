@@ -18,7 +18,7 @@ const TrendDataService = {
     async getTrendData(tag) {
         try {
             const response = await apiClient.get('/api/elastic/getDocCountLast7DaysByTag', {
-                params: { tag: tag || '' }, // 如果 tag 是 '全部'，传递空字符串
+                params: { tag: tag || '全部' }, // 如果 tag 是 '全部'，传递空字符串
             });
             return response.data;
         } catch (error) {
