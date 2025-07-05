@@ -6,7 +6,7 @@
     </div>
 
     <div class="two_button">
-      <el-button @click="goBackHome" style="background: #0084ff">
+      <el-button @click="goBackHome" style="background: #0084ff;color: white">
         返回首页
       </el-button>
       <el-button :loading="loading" @click="fetchData">

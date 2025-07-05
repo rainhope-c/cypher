@@ -62,8 +62,8 @@ const handleAccessRequest = async () => {
         {{ item.name }}
       </div>
       <div class="nav-spacer-big"></div>
-      <RefreshButton/>
-      <el-button type="large" style="margin-left:10px;color: #1a1a1a;background: #0084ff"  @click="handleAccessRequest">
+      <RefreshButton />
+      <el-button type="large" style="margin-left:10px;color: white;background: #0084ff"  @click="handleAccessRequest">
         管理员入口
       </el-button>
     </div>
@@ -87,7 +87,7 @@ const handleAccessRequest = async () => {
   width: 88px;
 }
 .nav-spacer-big{
-  width: 600px;
+  width: 900px;
 }
 
 .nav-item {
