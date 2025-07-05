@@ -3,7 +3,6 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -17,7 +16,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class people {
-    private static News getDetails(String link,String html) {
+    private static SpiderNews getDetails(String link, String html) {
         System.out.println(link);
         String dateOfNews = "";
         String sourceOfNews = "";
@@ -44,10 +43,10 @@ public class people {
         if(text.length()>80) {
            text=text.substring(0,80);
         }
-        return new News(titleOfNews,sourceOfNews,dateOfNews,text,linkOfNews);
+        return new SpiderNews(titleOfNews,sourceOfNews,dateOfNews,text,linkOfNews);
     }
-    private static List<News> getPeople(){
-        List<News> peopleNews=new ArrayList<>();
+    private static List<SpiderNews> getPeople(){
+        List<SpiderNews> peopleNews=new ArrayList<>();
         String url="http://www.people.com.cn/";
         WebDriver driver = null;
         //webDriver
@@ -124,7 +123,7 @@ public class people {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd");
         String dateStr = formatter.format(date);
         try {
-            List<News> update_news = getPeople();
+            List<SpiderNews> update_news = getPeople();
             update_news.removeIf(Objects::isNull);
             String filePath = "src/main/resources/" + "peopleNews" + dateStr + ".json";
             File file = new File(filePath);
@@ -135,28 +134,28 @@ public class people {
             }
 
             ObjectMapper objectMapper = new ObjectMapper();
-            List<News> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
 
             // 如果文件非空，先读取已有内容
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, News[].class)));
+                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
 
             // 提取已存在的 URL
-            Set<String> existingUrls = existingNewsList.stream()
-                    .map(News::getUrl)
+            Set<String> existingUrls = existingSpiderNewsList.stream()
+                    .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
 
             // 过滤出新内容
-            List<News> newNewsList = update_news.stream()
+            List<SpiderNews> newSpiderNewsList = update_news.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
 
             // 合并新内容
-            existingNewsList.addAll(newNewsList);
+            existingSpiderNewsList.addAll(newSpiderNewsList);
 
             // 最后统一写入，防止前面覆盖
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
             return filePath;
         } catch (Exception e) {
             e.printStackTrace();

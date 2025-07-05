@@ -27,7 +27,7 @@ import java.util.List;
         "keywords",
         "sentiment",
         "tag",
-        "trend"
+        "event_analysis"
 })
 public class News {
 
@@ -58,8 +58,8 @@ public class News {
     @Field("tag")
     private String tag;
 
-    @Field("trend")
-    private String trend;
+    @Field("event_analysis")
+    private String event_analysis;
 
 
 
@@ -74,7 +74,7 @@ public class News {
         this.keywords = keywords;
         this.sentiment = sentiment;
         this.tag = tag;
-        this.trend = trend;
+        this.event_analysis = event_analysis;
     }
 
     private boolean isValidObjectId(String id) {

@@ -53,7 +53,7 @@
               <h3>情感分布</h3>
             </div>
           </template>
-          <SentimentChart :data="sentimentChartData" :height="250"/>
+          <SentimentChart :tag="currentCategory?.name" :height="250"/>
         </el-card>
 
         <el-card class="analysis-card half">
@@ -77,7 +77,7 @@
 
         <div class="hot-content-list">
           <div
-              v-for="item in filteredTopics.slice(-10)"
+              v-for="item in hotTopics.slice(-10).reverse()"
               :key="item.id"
               class="content-item"
               @click="load(item)"
@@ -88,12 +88,13 @@
                 <el-tag
                     size="small"
                     effect="plain"
-                    :type="getCategoryTagType(item.category)"
+                    :type="getCategoryTagType(item.tag)"
+                    style="margin-top: -6px"
                 >
-                  {{ item.category }}
+                  {{ item.tag}}
                 </el-tag>
               </div>
-              <p>{{ item.content }}</p>
+              <p>{{ item.desc }}</p>
               <div class="content-footer">
                 <span class="time">{{ item.time }}</span>
                 <el-tag
@@ -117,21 +118,23 @@ import { ref, onMounted, nextTick, computed } from 'vue'
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
-import { useSentimentData } from "@/composables/useSentimentData.js";
+
 import { useHotContentData } from "@/composables/useHotContentData.js";
 import {useStore} from "vuex";
-import ElasticServiceforSentiment from "@/api/setimentvalue.js";
 import SomeNewsService from "@/api/somenews.js";
+import {useRouter,useRoute} from "vue-router";
+import TrendDataService from "@/api/TrendDataService.js";
 
 const store = useStore()
 const lastUpdateTime = computed(() => store.getters.lastUpdateTime)
 
 const rightPanel = ref(null)
 // 使用 composable 函数
-const { sentimentChartData, updateSentimentData } = useSentimentData()
+
 const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotContentData()
 
-
+const router =useRouter()
+const route = useRoute()
 
 // 分类数据（包含分类映射关系）
 const categories = ref([
@@ -165,28 +168,8 @@ const getCategoryTagType = (category) => {
   return typeMap[category] || ''
 }
 
-// 格式化热门话题数据
-const formattedHotTopics = computed(() => {
-  return hotTopics.value.map(topic => ({
-    id: topic.id,
-    title: topic.title,
-    content: topic.desc,
-    author: topic.author || '系统话题',
-    sentiment: topic.sentiment,
-    time: topic.time,
-    category: topic.tag || '未分类', // 确保有分类字段
-    url:topic.url
-  }))
-})
 
-// 筛选后的主题数据
-const filteredTopics = computed(() => {
-  if (activeCategory.value === '全部') {
-    return formattedHotTopics.value
-  }
-  const currentType = categories.value.find(c => c.id === activeCategory.value)?.type
-  return formattedHotTopics.value.filter(item => item.category === currentType)
-})
+
 
 // 初始化每个分类的总条数（通过情感分布统计 + hotTopics）
 const initCategoryCounts = () => {
@@ -205,10 +188,7 @@ const load = (item) =>{
   window.open(item.url)
 }
 // 趋势数据
-const trendData = ref([
-  ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
-  [120, 200, 150, 80, 70, 110, 130]
-])
+const trendData = ref([])
 
 // 图表引用
 const trendChart = ref(null)
@@ -254,38 +234,44 @@ const changeCategory = async (categoryId) => {
 
   const currentType = currentCategory.value?.type || '';
 
-  // 👇 加载内容数据
+  window.scrollTo(0,0)
+  rightPanel.value.scrollTo(0,0)
+
   if (currentType === '全部') {
-    // “全部”默认使用 fetchNews 中的数据（hotTopics 就是全部内容）
-    await fetchNews()
+    // ✅ 在切换到“全部”时，查看是否已经有缓存
+    if (topicCache.value["全部"]) {
+      hotTopics.value = topicCache.value["全部"]
+    } else {
+      const allData = await fetchNews()
+      topicCache.value["全部"] = allData
+    }
   } else {
     if (!topicCache.value[currentType]) {
-      const news = await SomeNewsService.getSomeNews(currentType)
+      const news = await SomeNewsService.getSomeNews({tag:currentType})
       topicCache.value[currentType] = news
     }
 
     hotTopics.value = topicCache.value[currentType]
   }
+  await updateTrendData(currentType);
 
-  // 👇 加载对应情感数据
-  const sentimentArray = await ElasticServiceforSentiment.getSentimentStatsByTag(currentType)
-  updateSentimentData({
-    positive: sentimentArray[0],
-    negative: sentimentArray[1],
-    neutral: sentimentArray[2]
-  })
 
-  refreshCharts()
-  window.scrollTo(0,0)
-  rightPanel.value.scrollTo(0,0)
 }
 
-// 刷新图表
-const refreshCharts = () => {
-  nextTick(() => {
-    initCharts()
-  })
+// 更新趋势数据
+const updateTrendData = async (tag) => {
+  try {
+    const trendResponse = await TrendDataService.getTrendData(tag );
+    const dates = Object.keys(trendResponse).sort(); // 按日期排序
+    const values = dates.map(date => trendResponse[date]);
+    trendData.value = [dates, values];
+    initCharts();
+  } catch (error) {
+    console.error('获取趋势数据失败:', error);
+    initCharts();
+  }
 }
+
 
 
 // 获取标签类型
@@ -296,23 +282,21 @@ const getTagType = (count) => {
   return 'info'
 }
 
+// 根据路由参数切换分类
+const initCategoryFromRoute = async () => {
+  const categoryFromRoute = route.query.category || '全部'; // 从路由参数中获取分类，默认为“全部”
+  const matchedCategory = categories.value.find((c) => c.type === categoryFromRoute);
+  if (matchedCategory) {
+    await changeCategory(matchedCategory.id); // 切换到对应的分类
+  }
+};
 // 初始化
 onMounted(async () => {
-  await fetchNews()
-  hotTopics.value = hotTopics.value
+  const allData = await fetchNews()
+  topicCache.value["全部"] = allData
   await initCategoryCounts()
-  currentCategory.value = categories.value.find(c => c.id === activeCategory.value)
-  initCharts()
-
-  // 初始化情感数据（默认分类类型）
-  const defaultType = currentCategory.value?.type || ''
-  const defaultSentiment = await ElasticServiceforSentiment.getSentimentStatsByTag(defaultType)
-  updateSentimentData({
-    positive: defaultSentiment[0],
-    negative: defaultSentiment[1],
-    neutral: defaultSentiment[2]
-  })
-
+  await initCategoryFromRoute()
+  await initCharts()
 })
 
 </script>
@@ -320,7 +304,7 @@ onMounted(async () => {
 <style scoped>
 .topic-analysis-container {
   display: flex;
-  height: 100vh;
+  height: 100%;
   background-color: #f5f7fa;
 }
 
@@ -403,10 +387,6 @@ onMounted(async () => {
   margin: 0;
 }
 
-.total-count {
-  font-size: 14px;
-  color: #909399;
-}
 
 .chart-container {
   width: 100%;

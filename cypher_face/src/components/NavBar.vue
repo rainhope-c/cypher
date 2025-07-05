@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import RefreshButton from "@/components/RefreshButton.vue";
+import { ElMessageBox, ElMessage } from 'element-plus'
 
 const router = useRouter()
 const route = useRoute()
@@ -18,6 +19,31 @@ const navItems = [
 
 const navigateTo = (path) => {
   router.push(path)
+}
+const ACCESS_CODE = 'cypher123'
+
+const handleAccessRequest = async () => {
+  try {
+    const { value } = await ElMessageBox.prompt(
+        '请输入管理员申请码，以进入后台管理系统',
+        '身份验证',
+        {
+          confirmButtonText: '确认',
+          cancelButtonText: '取消',
+          inputPattern: /^.+$/,
+          inputErrorMessage: '申请码不能为空'
+        }
+    )
+
+    if (value === ACCESS_CODE) {
+      ElMessage.success('验证成功，正在跳转...')
+      router.push('/back')
+    } else {
+      ElMessage.error('申请码错误，请重试')
+    }
+  } catch (error) {
+    console.log('取消或关闭验证框')
+  }
 }
 </script>
 
@@ -36,7 +62,10 @@ const navigateTo = (path) => {
         {{ item.name }}
       </div>
       <div class="nav-spacer-big"></div>
-      <RefreshButton/>
+      <RefreshButton />
+      <el-button type="large" style="margin-left:10px;color: white;background: #0084ff"  @click="handleAccessRequest">
+        管理员入口
+      </el-button>
     </div>
   </div>
 </template>
@@ -45,7 +74,7 @@ const navigateTo = (path) => {
 .nav-container {
   background-color: #fff;
   border-bottom: 1px solid #e6e6e6;
-  padding: 10px 20px;
+  padding: 8px 10px;
 }
 
 .nav-items {
@@ -58,13 +87,13 @@ const navigateTo = (path) => {
   width: 88px;
 }
 .nav-spacer-big{
-  width: 600px;
+  width: 800px;
 }
 
 .nav-item {
-  padding: 8px 16px;
+  white-space: nowrap;
+  padding: 6px 20px;
   cursor: pointer;
-  border-radius: 4px;
   color: #333;
 }
 

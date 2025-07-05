@@ -56,16 +56,28 @@ function isAllTag(tag) {
 }
 
 const WordCloudService = {
-    async getWordValue(tag) {
+    /**
+     * 获取词云数据，自动根据 tag/keyword 选择对应接口
+     * @param {Object} params - 可选对象参数
+     * @param {string} [params.tag] - 标签参数，仅传1个
+     * @param {string} [params.keyword] - 关键词参数，仅传1个
+     * @returns {Promise<Array<{ name: string, value: number }>>}
+     */
+    async getWordValue({ tag, keyword } = {}) {
         try {
             let response
 
-            if (isAllTag(tag)) {
-                // ✅ 全部：调用 /allKeywordStats，不带参数
+            if (keyword) {
+                // 🔍 关键词推荐模式
+                response = await WordcloudClient.get('/relatedKeywords', { params: { keyword } })
+            } else if (isAllTag(tag)) {
+                // 📊 全部热点词
                 response = await WordcloudClient.get('/allKeywordStats')
-            } else {
-                // ✅ 指定标签：调用 /keywordStats，必须带参数
+            } else if (tag) {
+                // 📁 指定标签
                 response = await WordcloudClient.get('/keywordStats', { params: { tag } })
+            } else {
+                throw new Error('请求参数缺失，必须提供 tag 或 keyword')
             }
 
             const rawData = response.data
@@ -74,11 +86,11 @@ const WordCloudService = {
                 throw new Error('后端返回的词云数据格式不正确')
             }
 
-            // 转换为 echarts 所需格式：{ name, value }
+            // 转换为 echarts 所需格式 { name, value }
             const transformed = Object.entries(rawData)
                 .map(([key, value]) => ({ name: key, value }))
                 .sort((a, b) => b.value - a.value)
-                .slice(0, 30)
+                .slice(0, 30) // 最多前30个词
 
             return transformed
         } catch (error) {

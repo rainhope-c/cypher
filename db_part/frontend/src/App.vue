@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import NewsManager from './views/NewsManager.vue'
+import NewsManager from '../../../cypher_face/src/views/NewsManager.vue'
 
 export default {
   components: {

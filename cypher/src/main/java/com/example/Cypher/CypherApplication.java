@@ -1,9 +1,7 @@
 package com.example.Cypher;
 
-import com.example.Cypher.mongodb.MongoDBJsonImporter;
 import com.example.Cypher.service.AIAnalysisService;
 import com.example.Cypher.service.SpiderService;
-import com.mongodb.client.MongoClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -25,7 +23,7 @@ public class CypherApplication implements CommandLineRunner {
 	@Bean
 	public CommandLineRunner testStructuredAnalysis(AIAnalysisService aiService) {
 		return args -> {
-			aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
+			//aiService.testStructuredAnalysis();  // 调用刚写的 test 方法
 		};
 	}
 
@@ -35,7 +33,7 @@ public class CypherApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) {
-		//spiderService.Spider();
-		//System.out.println("启动自动爬虫任务" );
+		spiderService.Spider();
+		System.out.println("启动自动爬虫任务" );
 	}
 }

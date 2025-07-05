@@ -1,8 +1,8 @@
 package com.example.Cypher.service;
 
-import com.example.Cypher.spider.sina;
+import com.example.Cypher.controller.JsonController;
+import com.example.Cypher.spider.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -10,36 +10,54 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.example.Cypher.spider.chinaNews.getDayNews;
 
 @Service
 @RestController
 @CrossOrigin(origins = "*")
 @RequestMapping("/api")
 public class SpiderService {
-    @Autowired
+    private chinaNews chinaNews;
+    private ifeng ifeng;
     private sina sina;
+    private people people;
+    private weibo weibo;
+
+    @Autowired
+    private AIAnalysisService aiAnalysisService;
+    @Autowired
+    private AITime aiTime;
+    @Autowired
+    private JsonController jsonController;
+
 
     @PostMapping("/start_Spider")
     public ResponseEntity<Map<String, Object>> Spider() {
         Map<String, Object> result = new HashMap<>();
         try {
-            // 构建昨天和今天的时间区间
-            LocalDate today = LocalDate.now();
-            LocalDate yesterday = today.minusDays(1);
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
-            String startDate = yesterday.format(formatter);
-            String endDate = today.format(formatter);
-
             // 调用爬虫服务
-            getDayNews(startDate, endDate);
-            //com.example.Cypher.spider.sina.Spider_Sina(startDate, endDate);
+            /*String filepath1 = com.example.Cypher.spider.chinaNews.update();
+            System.out.println( "<UNK>" + filepath1 );
+            aiAnalysisService.testStructuredAnalysis(filepath1);
+            String filepath2 = com.example.Cypher.spider.ifeng.update();
+            System.out.println( "<UNK>" + filepath2 );
+            aiAnalysisService.testStructuredAnalysis(filepath2);
+            String filepath3 = com.example.Cypher.spider.sina.update();
+            System.out.println( "<UNK>" + filepath3 );
+            aiAnalysisService.testStructuredAnalysis(filepath3);
+            String filepath4 = com.example.Cypher.spider.people.update();
+            System.out.println( "<UNK>" + filepath4 );
+            aiAnalysisService.testStructuredAnalysis(filepath4);
+
+            String filepath5 = com.example.Cypher.spider.weibo.toFile();
+            String temp_path1=filepath5+"(1).json";
+            String temp_path2 =filepath5+"(2).json";
+            jsonController.splitJsonArrayFile(filepath5, temp_path1, temp_path2);
+            aiTime.testStructuredAnalysis(temp_path1);
+            aiTime.testStructuredAnalysis(temp_path2);*/
+
             return ResponseEntity.ok(result);
         } catch (Exception e) {
             e.printStackTrace(); // 建议用 Logger 替代

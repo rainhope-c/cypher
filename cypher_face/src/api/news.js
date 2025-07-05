@@ -79,6 +79,7 @@ function normalizeNewsItem(item) {
         keywords: Array.isArray(item.keywords) ? item.keywords : [],
         sentiment: item.sentiment || '中性',
         tag: item.tag || '未分类',
+        analysis: item.event_analysis || '暂无分析',
     };
 }
 
@@ -112,8 +113,15 @@ const NewsService = {
             console.error('[getAllNews Failed]', error);
             throw new Error(`获取新闻失败: ${error.message}`);
         }
-    }
-
+    },
+    async deleteNewsByTitle(title) {
+        const res = await axios.delete('/api/news/manager/delete', {
+            params: {
+                title // ?title=...
+            }
+        })
+        return res.data // 👉 这里是字符串
+    },
 };
 
 

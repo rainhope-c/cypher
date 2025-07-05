@@ -4,6 +4,7 @@
         <h1>新闻数据管理系统</h1>
       </div>
     <div class="two_button">
+      <!-- <button onclick="console.log('test')">测试</button> -->
       <button class="slice_button" @click="fetchData" :disabled="loading">
         {{ loading ? '加载中...' : '🔄 刷新数据' }}
       </button>

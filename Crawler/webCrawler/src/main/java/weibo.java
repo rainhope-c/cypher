@@ -81,6 +81,7 @@ public class weibo {
         }
         return hots;
     }
+
     private static Answer getAIanswer(String name,String html){
         Document doc= Jsoup.parse(html);
         Elements body=doc.getElementsByClass("summarize_text_content");

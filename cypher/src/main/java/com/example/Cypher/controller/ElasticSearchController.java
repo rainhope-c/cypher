@@ -87,4 +87,25 @@ public class ElasticSearchController {
     public Map<String, Long> getRelatedKeywords(@RequestParam String keyword) throws IOException {
         return keywordDataAnalysisService.getRelatedKeywords(keyword);
     }
+    // es聚合查询tag - 获取7天内的文档数
+    //输入tag
+    //tag下的七天内的文档数
+    @GetMapping("/getDocCountLast7DaysByTag")
+    public Map<String, Long> getDocumentCountLast7DaysByTag(@RequestParam("tag") String tag) throws IOException {
+        return tagDataAnalysisService.getDocumentCountLast7DaysByTag(tag);
+    }
+
+    //下面两个接口用于测试 请勿调用
+    @GetMapping("/getCountByTime")
+    public long getDocumentCountByTagAndTime(
+            @RequestParam String tag,
+            @RequestParam String time) throws IOException {
+        return tagDataAnalysisService.getDocumentCountByTagAndTime(tag, time);
+    }
+    @GetMapping("/getCountByTag")
+    public long getDocumentCountByTagAndTime(@RequestParam String tag) throws IOException {
+        return tagDataAnalysisService.getTodayDocumentCountByTag(tag);
+    }
+
+
 }
