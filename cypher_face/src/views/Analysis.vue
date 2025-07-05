@@ -261,17 +261,13 @@ const changeCategory = async (categoryId) => {
 // 更新趋势数据
 const updateTrendData = async (tag) => {
   try {
-    const trendResponse = await TrendDataService.getTrendData(tag === '全部' ? '' : tag);
+    const trendResponse = await TrendDataService.getTrendData(tag );
     const dates = Object.keys(trendResponse).sort(); // 按日期排序
     const values = dates.map(date => trendResponse[date]);
     trendData.value = [dates, values];
     initCharts();
   } catch (error) {
     console.error('获取趋势数据失败:', error);
-    trendData.value = [
-      ['07月04日', '07月03日', '07月02日', '07月01日', '06月30日', '06月29日', '06月28日'],
-      [0, 0, 0, 0, 0, 0, 0]
-    ];
     initCharts();
   }
 }

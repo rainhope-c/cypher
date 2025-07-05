@@ -57,8 +57,8 @@ onUnmounted(() => {
 
 <style scoped>
 .time-warning {
-  padding: 12px;
-  margin-top: 20px;
+  padding: 6px;
+  margin-top: 5px;
   background-color: #fff3cd;
   color: #856404;
   border: 1px solid #ffeeba;

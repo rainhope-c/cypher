@@ -99,8 +99,8 @@ import { useHotContentData } from "@/composables/useHotContentData";
 import SomeNewsService from "@/api/somenews.js";
 
 //搜索框输入
-const inputKeyword = ref('习近平')  //输入框实时值
-const searchKeyword = ref('习近平') //展示用关键词
+const inputKeyword = ref('特朗普')  //输入框实时值
+const searchKeyword = ref('特朗普') //展示用关键词
 
 // 热门内容数据
 const {
@@ -201,8 +201,8 @@ onMounted(async () => {
 .stats-cards {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 10px;
+
 }
 
 .stat-card {
@@ -232,7 +232,7 @@ onMounted(async () => {
 .tab-container {
   background-color: #fff;
   border-radius: 4px;
-  padding: 20px;
+  padding: 10px;
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 

@@ -6,7 +6,7 @@
     </div>
 
     <div class="two_button">
-      <el-button @click="goBackHome" style="background: #0084ff">
+      <el-button @click="goBackHome" style="background: #0084ff;color: white">
         返回首页
       </el-button>
       <el-button :loading="loading" @click="fetchData">
@@ -62,10 +62,10 @@
         height="800px"
         style="width: 100%"
     >
-      <el-table-column type="index" label="ID" width="80" align="center" />
-      <el-table-column prop="time" label="日期" width="180" />
+      <el-table-column type="index" label="ID" width="60" align="center" />
+      <el-table-column prop="time" label="日期" width="220" />
       <el-table-column prop="title" label="标题" min-width="200" />
-      <el-table-column prop="from" label="来源" width="180" />
+      <el-table-column prop="from" label="来源" width="280" />
       <el-table-column label="URL" width="100" align="center">
         <template #default="{ row }">
           <a :href="row.url" target="_blank">查看</a>
