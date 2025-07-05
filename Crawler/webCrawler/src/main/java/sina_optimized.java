@@ -64,15 +64,36 @@ public class sina_optimized {
     // 归还WebDriver
     private static void returnDriver(WebDriver driver) {
         if (driver != null && driverPool.size() < MAX_DRIVERS) {
-            driverPool.offer(driver);
+            try {
+                // 检查WebDriver是否还活着
+                driver.getCurrentUrl();
+                driverPool.offer(driver);
+            } catch (Exception e) {
+                // 如果WebDriver已经死掉，直接关闭
+                try {
+                    driver.quit();
+                } catch (Exception quitException) {
+                    // 忽略关闭时的异常
+                    System.err.println("关闭WebDriver时出现异常: " + quitException.getMessage());
+                }
+            }
         } else if (driver != null) {
-            driver.quit();
+            try {
+                driver.quit();
+            } catch (Exception e) {
+                // 忽略关闭时的异常
+                System.err.println("关闭WebDriver时出现异常: " + e.getMessage());
+            }
         }
     }
     
     // 智能等待页面加载
     private static String getPageWithSmartWait(WebDriver driver, String url) {
         try {
+            // 设置页面加载超时
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
+            driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(10));
+            
             driver.get(url);
             
             // 使用WebDriverWait智能等待页面加载完成
@@ -80,7 +101,7 @@ public class sina_optimized {
             wait.until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
             
             // 等待一小段时间确保动态内容加载
-            Thread.sleep(500);
+            Thread.sleep(1000);
             
             return driver.getPageSource();
         } catch (Exception e) {
@@ -206,10 +227,12 @@ public class sina_optimized {
         // 收集结果
         for (Future<News> future : futures) {
             try {
-                News news = future.get(30, TimeUnit.SECONDS); // 30秒超时
+                News news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
                 if (news != null) {
                     results.add(news);
                 }
+            } catch (TimeoutException e) {
+                System.err.println("获取结果超时: " + e.getMessage());
             } catch (Exception e) {
                 System.err.println("获取结果失败: " + e.getMessage());
             }
@@ -414,19 +437,29 @@ public class sina_optimized {
     
     // 关闭资源
     public static void shutdown() {
+        // 关闭线程池
         executor.shutdown();
         try {
-            if (!executor.awaitTermination(60, TimeUnit.SECONDS)) {
+            if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
                 executor.shutdownNow();
+                if (!executor.awaitTermination(10, TimeUnit.SECONDS)) {
+                    System.err.println("线程池无法完全关闭");
+                }
             }
         } catch (InterruptedException e) {
             executor.shutdownNow();
+            Thread.currentThread().interrupt();
         }
         
         // 关闭所有WebDriver
         WebDriver driver;
         while ((driver = driverPool.poll()) != null) {
-            driver.quit();
+            try {
+                driver.quit();
+            } catch (Exception e) {
+                // 忽略关闭时的异常
+                System.err.println("关闭WebDriver时出现异常: " + e.getMessage());
+            }
         }
     }
     
