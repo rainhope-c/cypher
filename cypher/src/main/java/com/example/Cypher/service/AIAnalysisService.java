@@ -57,7 +57,7 @@ public class AIAnalysisService {
 
         HttpClient httpClient = HttpClient.create(provider)
                 .compress(true) // 启用 gzip 压缩
-                .responseTimeout(Duration.ofSeconds(30)) // 响应超时
+                .responseTimeout(Duration.ofSeconds(300)) // 响应超时
                 .keepAlive(true); // 长连接
 
         this.webClient = WebClient.builder()
