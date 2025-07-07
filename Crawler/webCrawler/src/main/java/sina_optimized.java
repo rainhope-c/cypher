@@ -227,9 +227,9 @@ public class sina_optimized {
         // 收集结果
         for (Future<SpiderNews> future : futures) {
             try {
-                SpiderNews news = future.get(45, TimeUnit.SECONDS); // 增加超时时间
-                if (news != null) {
-                    results.add(news);
+                SpiderNews spiderNews = future.get(45, TimeUnit.SECONDS); // 增加超时时间
+                if (spiderNews != null) {
+                    results.add(spiderNews);
                 }
             } catch (TimeoutException e) {
                 System.err.println("获取结果超时: " + e.getMessage());
@@ -243,7 +243,7 @@ public class sina_optimized {
     
     public static List<SpiderNews> getSinaNews(String url) throws IOException {
         System.out.println("开始爬取: " + url);
-        List<SpiderNews> newsList = new ArrayList<>();
+        List<SpiderNews> spiderNewsList = new ArrayList<>();
         List<String> allLinks = new ArrayList<>();
         
         WebDriver driver = getDriver();
@@ -257,7 +257,7 @@ public class sina_optimized {
             System.out.println("找到 " + allLinks.size() + " 个新闻链接");
             
             // 并发处理所有链接
-            newsList = processNewsLinksConcurrently(allLinks);
+            spiderNewsList = processNewsLinksConcurrently(allLinks);
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -265,7 +265,7 @@ public class sina_optimized {
             returnDriver(driver);
         }
         
-        return newsList;
+        return spiderNewsList;
     }
     
     // 收集所有新闻链接
@@ -386,7 +386,7 @@ public class sina_optimized {
         return null;
     }
     
-    private static void saveNewsToFile(List<SpiderNews> newsList, String filePath) {
+    private static void saveNewsToFile(List<SpiderNews> spiderNewsList, String filePath) {
         try {
             File file = new File(filePath);
             if (!file.exists()) {
@@ -394,24 +394,24 @@ public class sina_optimized {
             }
             
             ObjectMapper objectMapper = new ObjectMapper();
-            List<SpiderNews> existingNewsList = new ArrayList<>();
+            List<SpiderNews> existingSpiderNewsList = new ArrayList<>();
             
             if (file.length() > 0) {
-                existingNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
+                existingSpiderNewsList = new ArrayList<>(Arrays.asList(objectMapper.readValue(file, SpiderNews[].class)));
             }
             
-            Set<String> existingUrls = existingNewsList.stream()
+            Set<String> existingUrls = existingSpiderNewsList.stream()
                     .map(SpiderNews::getUrl)
                     .collect(Collectors.toSet());
             
-            List<SpiderNews> newNewsList = newsList.stream()
+            List<SpiderNews> newSpiderNewsList = spiderNewsList.stream()
                     .filter(news -> !existingUrls.contains(news.getUrl()))
                     .toList();
             
-            existingNewsList.addAll(newNewsList);
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingNewsList);
+            existingSpiderNewsList.addAll(newSpiderNewsList);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, existingSpiderNewsList);
             
-            System.out.println("保存了 " + newNewsList.size() + " 条新新闻到 " + filePath);
+            System.out.println("保存了 " + newSpiderNewsList.size() + " 条新新闻到 " + filePath);
             
         } catch (Exception e) {
             e.printStackTrace();
