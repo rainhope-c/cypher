@@ -16,7 +16,6 @@ import java.util.Map;
 
 @Service
 @RestController
-@CrossOrigin(origins = "*")
 @RequestMapping("/api")
 public class SpiderService {
     private chinaNews chinaNews;
