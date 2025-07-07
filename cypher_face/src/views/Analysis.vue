@@ -68,6 +68,23 @@
 
       <!-- 内容 -->
       <el-card class="analysis-card">
+        <!-- 搜索栏 -->
+        <template v-if="isAllCategory">
+          <div style="margin-bottom: 10px; display: flex; align-items: center;">
+            <el-input
+                v-model="searchKeyword"
+                placeholder="输入关键词查找标题"
+                clearable
+                style="width: 250px"
+            >
+              <template #prefix>
+                🔍
+              </template>
+            </el-input>
+            <el-button type="primary" @click="handleSearch">搜索</el-button>
+            <el-button @click="handleReset" type="default">重置</el-button>
+          </div>
+        </template>
         <template #header>
           <div class="card-header">
             <h3>{{ currentCategory?.name }}最新内容</h3>
@@ -77,7 +94,7 @@
 
         <div class="hot-content-list">
           <div
-              v-for="item in hotTopics.slice(-10).reverse()"
+              v-for="item in paginatedTopics"
               :key="item.id"
               class="content-item"
               @click="load(item)"
@@ -107,6 +124,14 @@
             </div>
           </div>
         </div>
+        <el-pagination
+            v-model:current-page="currentPage"
+            background
+            layout="prev, pager, next"
+            :page-size="pageSize"
+            :total="filteredTopics.length"
+            style="margin-top: 20px; text-align: center; justify-content: center"
+        />
       </el-card>
     </div>
   </div>
@@ -114,7 +139,7 @@
 
 <script setup>
 import WordCloud from '@/components/WordCloud.vue'
-import { ref, onMounted, nextTick, computed } from 'vue'
+import { ref, onMounted, nextTick, computed, watch} from 'vue'
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
 import SentimentChart from "@/components/SentimentChart.vue";
@@ -234,6 +259,43 @@ const initCharts = () => {
   })
 }
 
+const pageSize = ref(5);
+const currentPage = ref(1);
+const searchKeyword =ref('');
+const appliedKeyword =ref('');
+
+const handleSearch = () => {
+  appliedKeyword.value = searchKeyword.value.trim().toLowerCase();
+  currentPage.value = 1; // 重置到第一页
+};
+
+const handleReset = () => {
+  searchKeyword.value = '';
+  appliedKeyword.value = '';
+  currentPage.value = 1;
+};
+
+const filteredTopics = computed(() => {
+  const keyword = appliedKeyword.value;
+
+  if (!isAllCategory.value) {
+    // 非“全部”分类不筛选，直接返回 hotTopics
+    return hotTopics.value;
+  }
+
+  // 全部分类下启用搜索功能
+  if (!keyword) return hotTopics.value;
+
+  return hotTopics.value.filter(item =>
+      item.title.toLowerCase().includes(keyword)
+  );
+});
+
+const paginatedTopics = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value;
+  const end = start + pageSize.value;
+  return filteredTopics.value.slice(start, end);
+});
 // 切换分类
 const changeCategory = async (categoryId) => {
   activeCategory.value = categoryId;
@@ -244,6 +306,9 @@ const changeCategory = async (categoryId) => {
   window.scrollTo(0,0)
   rightPanel.value.scrollTo(0,0)
 
+  if (currentType !== '全部') {
+    searchKeyword.value = '';  // ✅ 清空搜索关键字
+  }
   if (currentType === '全部') {
     // ✅ 在切换到“全部”时，查看是否已经有缓存
     if (topicCache.value["全部"]) {
@@ -279,7 +344,7 @@ const updateTrendData = async (tag) => {
   }
 }
 
-
+const isAllCategory = computed(()=> activeCategory.value ==='全部')
 
 // 获取标签类型
 const getTagType = (count) => {
@@ -297,6 +362,9 @@ const initCategoryFromRoute = async () => {
     await changeCategory(matchedCategory.id); // 切换到对应的分类
   }
 };
+watch(searchKeyword, () => {
+  currentPage.value = 1;
+});
 // 初始化
 onMounted(async () => {
   const allData = await fetchNews()

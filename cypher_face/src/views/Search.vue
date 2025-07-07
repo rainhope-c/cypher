@@ -33,7 +33,7 @@
       <div class="stats-cards">
         <el-card class="stat-card">
           <div class="stat-title">相关数据量</div>
-          <div class="stat-value">{{ formatNumber(sentimentTotal) }}</div>
+          <div class="stat-value">{{ formatNumber(totalCount) }}</div>
           <div class="stat-compare">
           </div>
         </el-card>
@@ -58,7 +58,7 @@
         <el-tab-pane label="热门话题" name="topics">
           <div class="topic-list">
             <el-card
-                v-for="topic in hotTopics.slice(-6)"
+                v-for="topic in paginatedTopics"
                 :key="topic.id"
                 class="topic-card"
                 shadow="hover"
@@ -79,6 +79,16 @@
                 </div>
 
             </el-card>
+          </div>
+          <div class="pagination">
+            <el-pagination
+                v-model:current-page="currentPage"
+                :page-size="pageSize"
+                :total="hotTopics.length"
+                background
+                layout="prev, pager, next"
+                style="justify-content: center; text-align: center"
+            />
           </div>
         </el-tab-pane>
 
@@ -101,7 +111,7 @@ import {useRoute} from "vue-router";
 
 const route = useRoute()
 
-
+const totalCount = computed(()=>hotTopics.value.length)
 
 //搜索框输入
 const inputKeyword = ref('特朗普')  //输入框实时值
@@ -125,7 +135,13 @@ const sentimentTotal = computed(() => {
   return sentimentNumbers.value.reduce((sum, val) => sum + val, 0)
 })
 
-const totalCount = ref(12543)
+const pageSize = ref(6)
+const currentPage = ref(1)
+const paginatedTopics = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return hotTopics.value.slice(start, end)
+})
 
 const switchtoweb = (topic)=>{
   window.open(topic.url)
@@ -143,7 +159,7 @@ const handleSearch = async () => {
   if(!trimmed) return
 
   searchKeyword.value = inputKeyword.value
-
+  currentPage.value =1
   try {
     const data = await SomeNewsService.getSomeNews({ keyword: searchKeyword.value })
 
