@@ -163,7 +163,7 @@ const handleSearch = async () => {
   try {
     const data = await SomeNewsService.getSomeNews({ keyword: searchKeyword.value })
 
-    hotTopics.value = data // 将结果放入用于展现的变量
+    hotTopics.value = data.reverse() // 将结果放入用于展现的变量
   } catch (err) {
     console.error('关键词搜索失败：', err.message)
     hotTopics.value = [] // 显示空状态

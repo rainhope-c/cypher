@@ -278,17 +278,16 @@ const handleReset = () => {
 const filteredTopics = computed(() => {
   const keyword = appliedKeyword.value;
 
-  if (!isAllCategory.value) {
-    // 非“全部”分类不筛选，直接返回 hotTopics
-    return hotTopics.value;
+  let filtered = hotTopics.value;
+
+  if (isAllCategory.value && keyword) {
+    filtered = hotTopics.value.filter(item =>
+        item.title.toLowerCase().includes(keyword)
+    );
   }
 
-  // 全部分类下启用搜索功能
-  if (!keyword) return hotTopics.value;
-
-  return hotTopics.value.filter(item =>
-      item.title.toLowerCase().includes(keyword)
-  );
+  // ✅ 倒序！最新内容在前（基于 time 排序或数组顺序）
+  return filtered.slice().reverse();
 });
 
 const paginatedTopics = computed(() => {
