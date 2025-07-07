@@ -56,10 +56,10 @@
     <!-- 表格内容 -->
     <el-table
         v-if="articles.length && !loading"
-        :data="articles"
+        :data="paginatedArticles"
         border
         stripe
-        height="800px"
+        height="700px"
         style="width: 100%"
     >
       <el-table-column type="index" label="ID" width="60" align="center" />
@@ -89,6 +89,15 @@
       </el-table-column>
     </el-table>
 
+    <el-pagination
+        v-if="articles.length"
+        v-model:current-page="currentPage"
+        :page-size="pageSize"
+        :total="articles.length"
+        layout="prev, pager, next"
+        background
+        style="margin-top: 20px; display: flex; justify-content: center;"
+    />
     <div v-else-if="loading" class="loading-indicator">
       加载中...
     </div>
@@ -98,7 +107,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted ,computed} from 'vue'
 import NewsForm from '@/components/NewsForm.vue'
 import NewsService from '@/api/news.js'
 import {ElMessage,ElMessageBox} from "element-plus";
@@ -153,6 +162,13 @@ const handleUpdateSuccess = (updatedData)=>{
   fetchData()
 }
 
+const currentPage = ref(1)
+const pageSize = ref(40)
+const paginatedArticles = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return articles.value.slice(start, end)
+})
 //编辑弹窗控制
 const showEditForm = ref(false)
 
