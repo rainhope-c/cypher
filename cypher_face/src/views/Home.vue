@@ -561,4 +561,7 @@ max-width: 100%;
   font-size: 12px;
   color: #8590a6;
 }
+a{
+  text-decoration: none;
+}
 </style>

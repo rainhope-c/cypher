@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
-import{onMounted, ref,watch} from "vue";
+import{onMounted, ref,watch,defineEmits} from "vue";
 import WordCloudService from '@/api/wordcloudvalue';
+
+const emit = defineEmits(['word-clicked'])
 
 const wordCloudChart = ref(null)
 
@@ -56,6 +58,11 @@ const updateChart = () => {
       },
       data: wordCloudData.value
     }]
+  })
+
+  wordCloudInstance.value.off('click')
+  wordCloudInstance.value.on('click',e=>{
+    emit('word-clicked',e.name)
   })
 }
 

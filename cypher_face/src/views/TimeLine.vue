@@ -120,7 +120,7 @@ onMounted(async ()=>{
   try {
     const rawData = await TimelineService.getAllTimelines()
 
-    events.value = rawData.map((item,idx)=>({
+    events.value = rawData.slice(-27).map((item,idx)=>({
       id: `timeline-${idx}`,
       title: item.title || `时间线 ${idx + 1}`,
       description: `共 ${item.events.length} 条事件`,
