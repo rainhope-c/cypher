@@ -10,14 +10,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f9e5dcc8-4cb0-401f-8b0b-6fa5fe23c99a" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/../cypher/cnNews20250630.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/cnNews20250701.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/cnNews20250702.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/CypherApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/CypherApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/AIAnalysisService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/service/SpiderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/SpiderNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/SpiderNews.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" beforeDir="false" afterPath="$PROJECT_DIR$/../cypher/src/main/java/com/example/Cypher/spider/chinaNews.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -123,6 +115,8 @@
       <workItem from="1751352805748" duration="2398000" />
       <workItem from="1751355613896" duration="1174000" />
       <workItem from="1751356803919" duration="2303000" />
+      <workItem from="1751609609769" duration="598000" />
+      <workItem from="1751677265778" duration="1668000" />
     </task>
     <servers />
   </component>
