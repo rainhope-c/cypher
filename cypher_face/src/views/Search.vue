@@ -47,7 +47,7 @@
         </el-card>
         <el-card class="stat-card">
           <div class="stat-title">相关词云</div>
-          <word-cloud style="height: 150px" :keyword="searchKeyword"/>
+          <word-cloud style="height: 150px" :keyword="searchKeyword" @word-clicked="handleWordClick"/>
         </el-card>
       </div>
     </div>
@@ -97,6 +97,11 @@ import WordCloud from "@/components/WordCloud.vue";
 import SentimentChart from "@/components/SentimentChart.vue";
 import { useHotContentData } from "@/composables/useHotContentData";
 import SomeNewsService from "@/api/somenews.js";
+import {useRoute} from "vue-router";
+
+const route = useRoute()
+
+
 
 //搜索框输入
 const inputKeyword = ref('特朗普')  //输入框实时值
@@ -126,6 +131,11 @@ const switchtoweb = (topic)=>{
   window.open(topic.url)
 }
 
+const handleWordClick = (word) =>{
+  inputKeyword.value = word
+  handleSearch()
+}
+
 // 处理搜索
 const handleSearch = async () => {
   const trimmed = inputKeyword.value.trim()
@@ -152,7 +162,13 @@ const formatNumber = (num) => {
 
 // 初始化
 onMounted(async () => {
-   await handleSearch()
+  const keywordFromRoute = route.query.keyword
+  if (keywordFromRoute) {
+    inputKeyword.value = keywordFromRoute
+    await handleSearch()
+  } else {
+    await handleSearch()
+  }
 })
 
 

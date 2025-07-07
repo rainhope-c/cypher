@@ -42,7 +42,7 @@
             <h3>热门词云</h3>
           </div>
         </template>
-        <word-cloud style="height: 300px" :tag="currentCategory?.name"/>
+        <word-cloud style="height: 300px" :tag="currentCategory?.name" @word-clicked="handleWordClick"/>
       </el-card>
 
       <!-- 情感分析 -->
@@ -135,6 +135,13 @@ const { hotTopics, getSentimentText, getSentimentLabel ,fetchNews} = useHotConte
 
 const router =useRouter()
 const route = useRoute()
+
+const handleWordClick = (word) =>{
+  router.push({
+    path:'/search',
+    query:{keyword:word}
+  })
+}
 
 // 分类数据（包含分类映射关系）
 const categories = ref([
